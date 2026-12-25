@@ -29,6 +29,7 @@
 .oddlatch-card .oddlatch-tally { display: flex; gap: 6px; width: 100%; padding: 3px 6px; border-radius: 3px; text-align: left; }
 .oddlatch-tally strong { min-width: 2em; color: #def; font-weight: 600; text-align: right; }
 .oddlatch-tally[data-kind="performance"] strong { color: #00e054; }
+.oddlatch-tally[data-kind="host"] strong { color: #b48cff; }
 .oddlatch-tally[data-kind="self"] strong { color: #ff8000; }
 .oddlatch-tally[data-kind="unknown"] strong { color: #40bcf4; }
 .oddlatch-card .oddlatch-tally[aria-pressed="true"] strong { color: #fff; }
@@ -39,15 +40,18 @@
 
 /* Saved settings */
 html:not([data-oddlatch-only])[data-oddlatch-self="hide"] li[data-oddlatch-kind="self"],
+html:not([data-oddlatch-only])[data-oddlatch-host="hide"] li[data-oddlatch-kind="host"],
 html:not([data-oddlatch-only])[data-oddlatch-unknown="hide"] li[data-oddlatch-kind="unknown"],
 /* Temporary "only these" view */
 html[data-oddlatch-only="performance"] li[data-oddlatch-kind]:not([data-oddlatch-kind="performance"]),
+html[data-oddlatch-only="host"] li[data-oddlatch-kind]:not([data-oddlatch-kind="host"]),
 html[data-oddlatch-only="self"] li[data-oddlatch-kind]:not([data-oddlatch-kind="self"]),
 html[data-oddlatch-only="unknown"] li[data-oddlatch-kind]:not([data-oddlatch-kind="unknown"]),
 html[data-oddlatch-only="changed"] li[data-oddlatch-kind]:not([data-oddlatch-changed]) {
   display: none !important;
 }
 html:not([data-oddlatch-only])[data-oddlatch-self="fade"] li[data-oddlatch-kind="self"],
+html:not([data-oddlatch-only])[data-oddlatch-host="fade"] li[data-oddlatch-kind="host"],
 html:not([data-oddlatch-only])[data-oddlatch-unknown="fade"] li[data-oddlatch-kind="unknown"] {
   opacity: .25; transition: opacity .15s;
 }
@@ -57,6 +61,7 @@ li[data-oddlatch-kind] { position: relative; }
 
 /* Letterboxd's hover label, rebuilt. Orange, green and blue are the same as in the icon. */
 .twipsy.oddlatch-hover { --oddlatch-kind: #00e054; width: max-content; pointer-events: none; }
+.twipsy.oddlatch-hover[data-kind="host"] { --oddlatch-kind: #b48cff; }
 .twipsy.oddlatch-hover[data-kind="self"] { --oddlatch-kind: #ff8000; }
 .twipsy.oddlatch-hover[data-kind="unknown"] { --oddlatch-kind: #40bcf4; }
 .twipsy.oddlatch-hover.in { opacity: 1; }
