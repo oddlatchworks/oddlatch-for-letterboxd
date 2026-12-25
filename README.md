@@ -25,10 +25,10 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 ### Actor pages
 
-- **Role filter.** A **Roles** card in the right column shows, fades or hides films where the actor appears as themselves, as a documentary narrator, or in archive footage. Films with no role listed have their own setting. Click a count to see only those films, along with your progress for that group.
+- **Role filter.** A **Roles** card in the right column shows, fades or hides films where the actor appears as themselves, as a narrator, or in archive footage. Hosting and films with no role listed each have their own setting. Click a count to see only those films, along with your progress for that group.
 - **True completion.** See how much of an actor's work you have watched, counting performances only.
 - **Poster buttons.** Hover over a poster to count a film as a performance or take it out. Your choices always win and can be undone.
-- **Hover label.** Point at a poster and the character is front and center. The color shows how the film is counted: green for a performance, orange for self, narrator or archive, and blue for no role listed.
+- **Hover label.** Point at a poster and the character is front and center. The color shows how the film is counted: green for a performance, orange for self, narrator or archive, purple for host or presenter, and blue for no role listed.
 
 ### Browsing
 
@@ -55,10 +55,13 @@ Click the Oddlatch icon at the top of Letterboxd to slide the settings in from t
 | Credit | Documentary | Not a documentary |
 |---|---|---|
 | A character | Performance | Performance |
-| Self, or archive footage | Self, narrator & archive | Self, narrator & archive |
-| Narrator | Self, narrator & archive | Performance |
+| Self, narrator, or archive footage | Self, narrator & archive | Self, narrator & archive |
+| Host or presenter | Host or presenter | Host or presenter |
+| The actor's own name | Self, narrator & archive | Performance |
 | Role cut short by Letterboxd | Self, narrator & archive | Performance, unless the visible part says "Self" |
 | No role listed | Self, narrator & archive | No role listed |
+
+A character who is only called "Narrator", like the lead in Fight Club, still counts as a performance. If Oddlatch gets another one wrong, the button on the poster fixes it.
 
 ## Privacy
 
