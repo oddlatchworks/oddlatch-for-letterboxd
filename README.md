@@ -1,27 +1,27 @@
 # Oddlatch for Letterboxd
 
-See what an actor actually performed in.
+Oddlatch adds the small things Letterboxd is missing, each with its own on and off switch.
 
-Letterboxd's actor pages list everything a person is credited in, including documentaries, archive footage and behind-the-scenes shorts. If you are working through a filmography, those can keep you from ever reaching 100%. Oddlatch sorts them out and shows your real progress.
+It started with actor pages. They list everything a person is credited in, including documentaries, archive footage and behind-the-scenes shorts, which can keep you from ever reaching 100% of a filmography. Oddlatch sorts those out and shows your real progress.
 
 Oddlatch is in early development. It works in Firefox today, and a Chrome version is planned.
 
-## What it does
+## Features
 
-On any Letterboxd actor page, Oddlatch adds a **Roles** card to the right column:
+### Actor pages
 
-- **Filter by role.** Show, fade or hide films where the actor appears as themselves, as a documentary narrator, or in archive footage. Films with no role listed have their own setting.
+- **Role filter.** A **Roles** card in the right column shows, fades or hides films where the actor appears as themselves, as a documentary narrator, or in archive footage. Films with no role listed have their own setting. Click a count to see only those films, along with your progress for that group.
 - **True completion.** See how much of an actor's work you have watched, counting performances only.
-- **Clickable counts.** Click a count to see only those films, along with your progress for that group.
-- **Your call.** Hover over a poster to count a film as a performance or take it out. Your choices always win and can be undone.
+- **Poster buttons.** Hover over a poster to count a film as a performance or take it out. Your choices always win and can be undone.
+- **Hover label.** Point at a poster and the character is front and center. The color shows how the film is counted: green for a performance, orange for self, narrator or archive, and blue for no role listed.
 
-Point at a poster and the **hover label** puts the character front and center. Its color shows how the film is counted: green for a performance, orange for self, narrator or archive, and blue for no role listed.
+### Film pages
 
-On film pages, the **film length** is also shown in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
+- **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
 
 ## Settings
 
-Click the Oddlatch icon at the top of Letterboxd to slide the settings in from the right. Every feature has its own switch, and changes show right away without a refresh. You can hide the icon and use the Oddlatch button in the browser toolbar instead.
+Click the Oddlatch icon at the top of Letterboxd to slide the settings in from the right. Changes show right away without a refresh. You can hide the icon and use the Oddlatch button in the browser toolbar instead.
 
 ## How films are sorted
 
