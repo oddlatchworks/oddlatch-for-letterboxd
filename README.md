@@ -15,6 +15,10 @@ Oddlatch is in early development. It works in Firefox today, and a Chrome versio
 - **Poster buttons.** Hover over a poster to count a film as a performance or take it out. Your choices always win and can be undone.
 - **Hover label.** Point at a poster and the character is front and center. The color shows how the film is counted: green for a performance, orange for self, narrator or archive, and blue for no role listed.
 
+### Browsing
+
+- **Official lists.** The **Rating** menu on the Films page gets more of Letterboxd's official top lists: most fans, highest heart rate, and the best by decade, director, format and genre. Each official list also gets a card in the right column with all of them, so you can go straight from one to the next.
+
 ### Film pages
 
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
