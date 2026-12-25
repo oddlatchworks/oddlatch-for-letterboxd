@@ -126,5 +126,22 @@
 
   const showIcon = ({ menu }) => { if (header) header.hidden = !menu; };
   OddlatchFeatures.watch(showIcon);
+
+  // The open search bar pushes the menu left, so the icon steps aside to keep it off the logo.
+  const SEARCH = '#search-q, header input[name="q"], header input[type="search"]';
+  const isShown = (box) => box.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+    && box.getBoundingClientRect().width > 1;
+  const makeRoom = (away) => header?.classList.toggle('oddlatch-header-away', away);
+  const box = document.querySelector(SEARCH);
+  // When the bar opens from a button, it can stay open after you click elsewhere.
+  const opens = Boolean(box) && !isShown(box);
+  const searching = () => {
+    const focused = document.activeElement;
+    return Boolean(focused?.matches?.(SEARCH)) || (opens && box.isConnected && isShown(box));
+  };
+  document.addEventListener('focusin', () => makeRoom(searching()));
+  for (const type of ['focusout', 'click', 'transitionend']) {
+    document.addEventListener(type, () => setTimeout(() => makeRoom(searching())));
+  }
   showIcon(await OddlatchFeatures.load());
 })().catch((error) => console.warn('Oddlatch could not add its settings:', error));
