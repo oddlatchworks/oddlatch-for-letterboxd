@@ -23,6 +23,10 @@ Oddlatch is in early development. It works in Firefox today, and a Chrome versio
 
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
 
+### Header
+
+- **Search suggestions.** See matching films as you type in the search bar at the top, and go straight to the one you want.
+
 ### Writing
 
 - **Text toolbar.** Format a review with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview it before you save.
@@ -52,7 +56,7 @@ Firefox removes temporary add-ons when it closes.
 
 ## Privacy
 
-Oddlatch has no server, no analytics and no ads. Your settings and choices stay in your browser. See [PRIVACY.md](PRIVACY.md) for the details, including the two Letterboxd pages it may load.
+Oddlatch has no server, no analytics and no ads. Your settings and choices stay in your browser. See [PRIVACY.md](PRIVACY.md) for the details, including what it may load from Letterboxd.
 
 ## Development
 
