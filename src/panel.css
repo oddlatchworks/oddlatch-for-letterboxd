@@ -3,7 +3,7 @@
 .oddlatch-bolt { transform: translateX(4px); transition: transform .32s cubic-bezier(.35, 1.7, .5, 1); }
 .oddlatch-header-toggle[aria-expanded="true"] .oddlatch-bolt,
 .oddlatch-open .oddlatch-bolt { transform: none; }
-.oddlatch-header[hidden] { display: none !important; }
+.oddlatch-header[hidden], .oddlatch-header.oddlatch-header-away { display: none !important; }
 .oddlatch-header .oddlatch-header-toggle { cursor: pointer; }
 .oddlatch-header .oddlatch-icon { display: inline-block; width: 22px; height: 22px; vertical-align: middle; }
 
