@@ -93,6 +93,47 @@
     }
   }
 
+  // Rebuilds Letterboxd's own hover label: the film on top, the role below, and a color
+  // for how the film is counted. `label` is { box, item, bottom, center } from openLabel.
+  function fillLabel({ box, item, bottom, center }, learned) {
+    const [{ role, stillCut }] = readCredits([item], learned);
+    // A role that is only "…" was cut off before its first letter.
+    const text = /[^\s…]/.test(role) ? role : stillCut ? 'Role cut short' : 'No role listed';
+    const inner = box.querySelector('.twipsy-inner');
+    inner.replaceChildren(make('span', 'oddlatch-label-film', filmOf(item).dataset.itemName), make('strong', '', text));
+    if (item.hasAttribute('data-oddlatch-changed')) inner.append(make('span', 'oddlatch-label-changed', 'Changed by you'));
+    box.classList.add('oddlatch-hover');
+    box.dataset.kind = item.dataset.oddlatchKind;
+
+    // The size is different now, so line it up with the poster again and keep it on screen.
+    const room = document.documentElement.clientWidth - box.offsetWidth - 8;
+    const shift = Math.max(8, Math.min(center.screen - box.offsetWidth / 2, room)) - center.screen;
+    box.style.left = `${center.page + shift}px`;
+    if (bottom !== null) box.style.top = `${bottom - box.offsetHeight}px`;
+    const arrow = box.querySelector('.twipsy-arrow');
+    if (arrow) arrow.style.left = `${-shift}px`;
+  }
+
+  // Finds the poster a new label belongs to. Labels for anything else are left alone.
+  function openLabel(box) {
+    const text = box.querySelector('.twipsy-inner')?.textContent.trim();
+    const matches = findItems().filter((item) => item.dataset.oddlatchKind
+      && (item.getAttribute('data-original-title') || item.title).trim() === text);
+    const item = matches.find((match) => match.matches(':hover')) ?? matches[0];
+    if (!text || !item) return null;
+    const poster = item.getBoundingClientRect();
+    const screen = poster.left + poster.width / 2;
+    const place = box.getBoundingClientRect();
+    const top = parseFloat(box.style.top);
+    return {
+      box,
+      item,
+      // Never lower than the top of the poster, which can happen when the old text wrapped.
+      bottom: box.classList.contains('above') ? top + Math.min(box.offsetHeight, poster.top - place.top) : null,
+      center: { screen, page: parseFloat(box.style.left) + screen - place.left },
+    };
+  }
+
   let noteTimer;
   function showNote(text, onUndo) {
     document.querySelector('.oddlatch-note')?.remove();
@@ -170,6 +211,7 @@
 
   // Set once the page is ready. Applies the features as they are now.
   let refresh = null;
+  let labels = null;
 
   async function start(features) {
     const items = findItems();
@@ -179,6 +221,7 @@
     let overrides = {};
     let only = null;
     let tracker = null;
+    let label = null;
 
     async function load() {
       const saved = await api.storage.local.get([...SETTINGS.map(({ key }) => key), 'roles', 'genres', 'overrides']);
@@ -304,31 +347,18 @@
       card.querySelector('.oddlatch-clear').hidden = !only;
       card.querySelector('.oddlatch-tallies').hidden = !features.roleFilter;
       renderProgress();
+      if (label?.box.isConnected && features.hoverLabel) fillLabel(label, learned);
     }
 
-    place(card, grid);
-    let tracking = false;
-    refresh = () => {
-      render();
-      if (!features.completion || tracking) return;
-      tracking = true;
-      OddlatchWatched.track({ api, actor, grid, onChange: renderProgress })
-        .then((result) => { tracker = result; renderProgress(); })
-        .catch((error) => console.warn('Oddlatch could not count watched films:', error));
-    };
-    refresh();
-    new MutationObserver(render).observe(grid, { childList: true });
-    // Going back can restore the page as it was left, so pick up anything new.
-    addEventListener('pageshow', async (event) => {
-      if (!event.persisted) return;
-      await load();
-      render();
-    });
-
-    const unsettled = credits
-      .filter(({ slug, role, stillCut }) => slug && !(slug in genres) && OddlatchRoles.needsGenre(role, stillCut))
-      .map(({ slug }) => slug);
-    if (unsettled.length) {
+    // Checks for documentaries once, the first time a feature needs the kind of credit.
+    let settling = false;
+    async function settle() {
+      if (settling) return;
+      settling = true;
+      const unsettled = credits
+        .filter(({ slug, role, stillCut }) => slug && !(slug in genres) && OddlatchRoles.needsGenre(role, stillCut))
+        .map(({ slug }) => slug);
+      if (!unsettled.length) return;
       try {
         genres = { ...genres, ...await lookUpGenres(unsettled) };
         render();
@@ -340,12 +370,43 @@
         console.warn('Oddlatch could not check for documentaries:', error);
       }
     }
+
+    place(card, grid);
+    let tracking = false;
+    refresh = () => {
+      render();
+      if (features.roleFilter || features.completion) settle();
+      if (!features.completion || tracking) return;
+      tracking = true;
+      OddlatchWatched.track({ api, actor, grid, onChange: renderProgress })
+        .then((result) => { tracker = result; renderProgress(); })
+        .catch((error) => console.warn('Oddlatch could not count watched films:', error));
+    };
+    refresh();
+    new MutationObserver(render).observe(grid, { childList: true });
+    // Letterboxd adds its hover label to the end or start of the page each time it shows one.
+    labels = new MutationObserver((changes) => {
+      if (!features.hoverLabel) return;
+      for (const node of changes.flatMap(({ addedNodes }) => [...addedNodes])) {
+        if (!node.isConnected || !node.matches?.('.twipsy')) continue;
+        label = openLabel(node);
+        if (label) fillLabel(label, learned);
+      }
+    });
+    labels.observe(document.body, { childList: true });
+    // Going back can restore the page as it was left, so pick up anything new.
+    addEventListener('pageshow', async (event) => {
+      if (!event.persisted) return;
+      await load();
+      render();
+    });
   }
 
   function shutOff(error) {
     refresh = null;
+    labels?.disconnect();
     for (const name of ['oddlatchSelf', 'oddlatchUnknown', 'oddlatchOnly']) delete root.dataset[name];
-    document.querySelectorAll('.oddlatch-card, .oddlatch-switch, .oddlatch-note').forEach((element) => element.remove());
+    document.querySelectorAll('.oddlatch-card, .oddlatch-note, .oddlatch-switch').forEach((element) => element.remove());
     console.warn('Oddlatch turned itself off on this page:', error);
   }
 
@@ -355,7 +416,7 @@
     let started = false;
     const apply = () => {
       if (started) refresh?.();
-      else if (features.roleFilter || features.completion) {
+      else if (features.hoverLabel || features.roleFilter || features.completion) {
         started = true;
         start(features).catch(shutOff);
       }
