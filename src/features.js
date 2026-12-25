@@ -18,6 +18,8 @@ var OddlatchFeatures = (() => {
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
+    { id: 'textToolbar', group: 'Writing', name: 'Text toolbar',
+      about: 'Format your reviews with buttons for bold, italic, links and quotes, and preview them before you save.' },
   ];
 
   const api = globalThis.browser ?? globalThis.chrome;
