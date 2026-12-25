@@ -6,7 +6,7 @@ var OddlatchFeatures = (() => {
     { id: 'hoverLabel', group: 'Actor pages', name: 'Hover label',
       about: 'Point at a poster to see who the actor plays, colored by how the film is counted.' },
     { id: 'roleFilter', group: 'Actor pages', name: 'Role filter',
-      about: 'Show, fade or hide films where the actor appears as themselves, as a narrator or in archive footage.' },
+      about: 'Show, fade or hide films where the actor appears as themselves, as a host, as a narrator or in archive footage.' },
     { id: 'completion', group: 'Actor pages', name: 'True completion',
       about: 'See how many of an actor\'s performances you have watched. Needs you to be signed in.' },
     { id: 'posterButtons', group: 'Actor pages', name: 'Poster buttons',
