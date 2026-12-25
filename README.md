@@ -23,6 +23,10 @@ Oddlatch is in early development. It works in Firefox today, and a Chrome versio
 
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
 
+### Writing
+
+- **Text toolbar.** Format a review with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview it before you save.
+
 ## Settings
 
 Click the Oddlatch icon at the top of Letterboxd to slide the settings in from the right. Changes show right away without a refresh. You can hide the icon and use the Oddlatch button in the browser toolbar instead.
