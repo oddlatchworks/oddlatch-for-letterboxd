@@ -1,0 +1,77 @@
+.oddlatch-card {
+  clear: both; box-sizing: border-box; margin: 20px 0; padding: 12px;
+  border: 1px solid #303840; border-radius: 3px;
+  color: #9ab; font-size: 13px; line-height: 20px; text-align: left;
+}
+.oddlatch-card [hidden] { display: none !important; }
+.oddlatch-card button {
+  margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: inherit; font: inherit; text-transform: none; letter-spacing: normal; cursor: pointer;
+}
+.oddlatch-card button:focus-visible { outline: 2px solid #9ab; outline-offset: 1px; }
+.oddlatch-card .oddlatch-title {
+  margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid #303840;
+  color: #9ab; font-size: 11px; font-weight: 400; line-height: 16px;
+  letter-spacing: .075em; text-transform: uppercase;
+}
+.oddlatch-progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin-bottom: 14px; }
+.oddlatch-percent { color: #def; font-size: 24px; font-weight: 300; line-height: 28px; }
+.oddlatch-bar { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: #2c3440; overflow: hidden; }
+.oddlatch-bar > div { height: 100%; background: #40bcf4; }
+.oddlatch-setting { margin-bottom: 12px; }
+.oddlatch-label { margin-bottom: 4px; }
+.oddlatch-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-radius: 3px; overflow: hidden; }
+.oddlatch-card .oddlatch-modes button { padding: 4px 0; background: #2c3440; text-align: center; }
+.oddlatch-card .oddlatch-modes button:hover { background: #456; color: #fff; }
+.oddlatch-card .oddlatch-modes button:focus-visible { outline-offset: -2px; }
+.oddlatch-card .oddlatch-modes button[aria-pressed="true"] { background: #567; color: #fff; }
+.oddlatch-tallies { margin: 0 -6px -6px; padding-top: 6px; }
+.oddlatch-card .oddlatch-tally { display: flex; gap: 6px; width: 100%; padding: 3px 6px; border-radius: 3px; text-align: left; }
+.oddlatch-tally strong { min-width: 2em; color: #def; font-weight: 600; text-align: right; }
+.oddlatch-card .oddlatch-tally:hover { background: #2c3440; color: #fff; }
+.oddlatch-card .oddlatch-tally[aria-pressed="true"] { background: #567; color: #fff; }
+.oddlatch-card .oddlatch-clear { padding: 3px 6px; color: #def; text-decoration: underline; }
+.oddlatch-card .oddlatch-clear:hover { color: #fff; }
+
+/* Saved settings */
+html:not([data-oddlatch-only])[data-oddlatch-self="hide"] li[data-oddlatch-kind="self"],
+html:not([data-oddlatch-only])[data-oddlatch-unknown="hide"] li[data-oddlatch-kind="unknown"],
+/* Temporary "only these" view */
+html[data-oddlatch-only="performance"] li[data-oddlatch-kind]:not([data-oddlatch-kind="performance"]),
+html[data-oddlatch-only="self"] li[data-oddlatch-kind]:not([data-oddlatch-kind="self"]),
+html[data-oddlatch-only="unknown"] li[data-oddlatch-kind]:not([data-oddlatch-kind="unknown"]),
+html[data-oddlatch-only="changed"] li[data-oddlatch-kind]:not([data-oddlatch-changed]) {
+  display: none !important;
+}
+html:not([data-oddlatch-only])[data-oddlatch-self="fade"] li[data-oddlatch-kind="self"],
+html:not([data-oddlatch-only])[data-oddlatch-unknown="fade"] li[data-oddlatch-kind="unknown"] {
+  opacity: .25; transition: opacity .15s;
+}
+html:not([data-oddlatch-only]) li[data-oddlatch-kind]:is(:hover, :focus-within) { opacity: 1; }
+
+/* Button on each poster */
+li[data-oddlatch-kind] { position: relative; }
+.oddlatch-switch {
+  position: absolute; top: 5px; right: 5px; z-index: 20;
+  display: grid; place-items: center; width: 18px; height: 18px; margin: 0; padding: 0;
+  border: 1px solid rgb(255 255 255 / .35); border-radius: 50%;
+  background: rgb(20 24 28 / .9); color: #fff; font: 600 12px/1 sans-serif;
+  opacity: 0; cursor: pointer; transition: opacity .15s;
+}
+.oddlatch-switch:hover { background: #456; }
+.oddlatch-switch:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+li[data-oddlatch-kind]:hover > .oddlatch-switch,
+li[data-oddlatch-changed] > .oddlatch-switch,
+.oddlatch-switch:focus-visible { opacity: 1; }
+@media (hover: none) { .oddlatch-switch { opacity: .75; } }
+
+.oddlatch-note {
+  position: fixed; left: 50%; bottom: 24px; z-index: 1000; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; box-sizing: border-box; max-width: calc(100vw - 32px);
+  padding: 10px 14px; border-radius: 4px; background: #456; color: #fff;
+  font-size: 13px; line-height: 18px; box-shadow: 0 2px 12px rgb(0 0 0 / .45);
+}
+.oddlatch-note button {
+  margin: 0; padding: 2px 4px; border: 0; background: none; color: #fff;
+  font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer;
+}
