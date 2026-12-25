@@ -11,7 +11,36 @@ var OddlatchSettings = (() => {
   async function build() {
     const list = make('div', 'oddlatch-settings');
     const switches = new Map();
-    const show = (features) => switches.forEach((row, id) => row.setAttribute('aria-checked', String(features[id])));
+    const choices = [];
+    const show = (features) => {
+      switches.forEach((row, id) => row.setAttribute('aria-checked', String(features[id])));
+      for (const { id, choice, buttons } of choices) {
+        buttons.parentElement.hidden = !features[id];
+        for (const button of buttons.children) {
+          button.setAttribute('aria-pressed', String(button.dataset.value === features[choice.id]));
+        }
+      }
+    };
+    // The buttons under a switch that pick between styles. They only show while it is on.
+    function addChoice({ id, name, choice }, row) {
+      const buttons = make('span', 'oddlatch-setting-options');
+      buttons.setAttribute('role', 'group');
+      buttons.setAttribute('aria-label', `${name} style`);
+      for (const [value, text] of choice.options) {
+        const button = make('button', '', text);
+        button.type = 'button';
+        button.dataset.value = value;
+        button.addEventListener('click', () => {
+          OddlatchFeatures.set(choice.id, value)
+            .catch((error) => console.warn('Oddlatch could not save that setting:', error));
+        });
+        buttons.append(button);
+      }
+      const box = make('div', 'oddlatch-setting-choice');
+      box.append(buttons);
+      row.after(box);
+      choices.push({ id, choice, buttons });
+    }
     const byName = (a, b) => a.localeCompare(b, 'en');
 
     for (const group of [...new Set(OddlatchFeatures.LIST.map((feature) => feature.group))].sort(byName)) {
@@ -19,7 +48,8 @@ var OddlatchSettings = (() => {
       const features = OddlatchFeatures.LIST
         .filter((feature) => feature.group === group)
         .sort((a, b) => byName(a.name, b.name));
-      for (const { id, name, about } of features) {
+      for (const feature of features) {
+        const { id, name, about } = feature;
         const row = make('button', 'oddlatch-setting-row');
         row.type = 'button';
         row.setAttribute('role', 'switch');
@@ -38,6 +68,7 @@ var OddlatchSettings = (() => {
         });
         switches.set(id, row);
         list.append(row);
+        if (feature.choice) addChoice(feature, row);
       }
     }
     show(await OddlatchFeatures.load());
