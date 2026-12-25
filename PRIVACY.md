@@ -6,12 +6,12 @@ Oddlatch does not collect, sell or share your data. It has no server, no analyti
 
 Everything below is saved in your browser's extension storage and never sent anywhere by Oddlatch:
 
-- Your filter settings
+- Your settings, including which features are on
 - Films you moved in or out of performances
 - Roles and documentary checks for actors you have opened, so they are not looked up again
 - Your Letterboxd username and which of an actor's films you have watched, used to work out your completion
 
-The count you last clicked for an actor is remembered until you close the tab. Removing Oddlatch deletes its extension storage.
+The count you last clicked for an actor is remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks and watched films, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
 
 ## What it loads
 
@@ -25,4 +25,4 @@ Oddlatch does not contact any other website.
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Roles card to actor pages and reads roles on film pages.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, and reads roles on film pages.
