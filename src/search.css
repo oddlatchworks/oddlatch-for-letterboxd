@@ -1,0 +1,18 @@
+.oddlatch-search {
+  position: fixed; z-index: 9999; box-sizing: border-box; padding: 4px; overflow: hidden auto; overscroll-behavior: contain;
+  border: 1px solid #456; border-radius: 4px; background: #2c3440; box-shadow: 0 6px 20px rgb(0 0 0 / .5);
+  font-size: 13px; line-height: 18px; text-align: left; scrollbar-width: thin; scrollbar-color: #678 transparent;
+}
+.oddlatch-search:focus { outline: none; }
+.oddlatch-search[hidden] { display: none !important; }
+.oddlatch-search .oddlatch-search-film {
+  display: block; padding: 6px 10px; border-radius: 3px; color: #fff; text-decoration: none;
+}
+.oddlatch-search .oddlatch-search-film[aria-selected="true"] { background: #567; }
+.oddlatch-search-title, .oddlatch-search-director {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.oddlatch-search-title { font-weight: 700; }
+.oddlatch-search-year { color: #9ab; font-weight: 400; }
+.oddlatch-search-director { color: #9ab; font-size: 12px; line-height: 16px; }
+.oddlatch-search-film[aria-selected="true"] :is(.oddlatch-search-year, .oddlatch-search-director) { color: #def; }
