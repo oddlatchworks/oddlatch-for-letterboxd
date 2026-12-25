@@ -4,8 +4,8 @@
   const api = globalThis.browser ?? globalThis.chrome;
   const slug = location.pathname.match(/^\/film\/([^/]+)\/?$/)?.[1];
   if (!slug) return;
-  const { roleFilter, completion } = await OddlatchFeatures.load();
-  if (!roleFilter && !completion) return;
+  const { completion, hoverLabel, roleFilter } = await OddlatchFeatures.load();
+  if (!completion && !hoverLabel && !roleFilter) return;
   const { wanted = {}, roles = {} } = await api.storage.local.get(['wanted', 'roles']);
   let changed = false;
   for (const link of document.querySelectorAll('a[href*="/actor/"]')) {
