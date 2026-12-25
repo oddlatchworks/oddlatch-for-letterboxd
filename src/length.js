@@ -20,7 +20,7 @@
       length.splitText(match[0].length);
       const box = OddlatchSettings.make('span', ON);
       length.replaceWith(box);
-      box.append(length, style === 'hover' ? tooltip(box, text) : ` (${text.replace(' ', ' ')})`);
+      box.append(length, style === 'hover' ? tooltip(box, text) : ` (${text.replace(' ', '\u00a0')})`);
       return;
     }
   }
