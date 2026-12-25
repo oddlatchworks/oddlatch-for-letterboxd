@@ -5,15 +5,19 @@
   const actor = location.pathname.split('/')[2];
   // Remembers a clicked count for this actor until the tab is closed.
   const GENRE_DAYS = 90;
+  const GENRE_VERSION = 2; // Goes up when saved answers need checking again.
   const ONLY_KEY = `oddlatch-only:${actor}`;
 
   // Each setting controls one kind of credit and is saved under its key.
   const SETTINGS = [
-    { kind: 'self', key: 'selfMode', label: 'Self, narrator & archive', initial: 'hide' },
+    { kind: 'host', key: 'hostMode', label: 'Host or presenter', initial: 'show' },
     { kind: 'unknown', key: 'unknownMode', label: 'No role listed', initial: 'fade' },
+    { kind: 'self', key: 'selfMode', label: 'Self, narrator & archive', initial: 'hide' },
   ];
   const TALLIES = [
     { kind: 'performance', one: 'performance', many: 'performances', noun: ['performance', 'performances'] },
+    { kind: 'host', one: 'as host or presenter', many: 'as host or presenter',
+      noun: ['film as host or presenter', 'films as host or presenter'] },
     { kind: 'self', one: 'self, narrator or archive', many: 'self, narrator or archive',
       noun: ['self, narrator or archive film', 'self, narrator or archive films'] },
     { kind: 'unknown', one: 'with no role listed', many: 'with no role listed',
@@ -48,10 +52,10 @@
   // Labels every poster with its kind of credit and returns the totals.
   // `overrides` holds the films you sorted yourself, which always win.
   function tag(credits, genres, overrides) {
-    const count = { self: 0, performance: 0, unknown: 0, changed: 0 };
+    const count = { self: 0, host: 0, performance: 0, unknown: 0, changed: 0 };
     for (const { item, slug, key, role, stillCut } of credits) {
       const chosen = overrides[key];
-      const kind = chosen ?? OddlatchRoles.classifyWithGenre(role, stillCut, genres[slug]);
+      const kind = chosen ?? OddlatchRoles.classifyWithGenre(role, stillCut, genres[slug], key);
       item.toggleAttribute('data-oddlatch-changed', Boolean(chosen));
       if (chosen) count.changed += 1;
       item.dataset.oddlatchKind = kind;
@@ -60,12 +64,17 @@
     return count;
   }
 
-  // Loads this actor's documentary list, one page, only when a role can't be settled without it.
+  // Loads this actor's documentary list, usually one page, only when a role can't be settled without it.
   // The answers are saved, so the same actor isn't loaded again for GENRE_DAYS days.
   async function lookUpGenres(slugs) {
-    const page = await OddlatchWatched.loadPage(`/actor/${actor}/genre/documentary/by/name/`);
-    const documentaries = new Set(
-      [...page.querySelectorAll('li.griditem [data-item-slug]')].map((film) => film.dataset.itemSlug));
+    const documentaries = new Set();
+    for (let number = 1; number <= 5; number += 1) {
+      const more = number > 1 ? `page/${number}/` : '';
+      const page = await OddlatchWatched.loadPage(`/actor/${actor}/genre/documentary/by/name/${more}`);
+      const before = documentaries.size;
+      for (const film of page.querySelectorAll('li.griditem [data-item-slug]')) documentaries.add(film.dataset.itemSlug);
+      if (documentaries.size === before || !page.querySelector('a.next')) break;
+    }
     return Object.fromEntries(slugs.map((slug) => [slug, documentaries.has(slug)]));
   }
 
@@ -157,6 +166,52 @@
     } catch { /* Storage blocked: the view just won't be remembered. */ }
   }
 
+  // Scrolls up past the films you were looking at, then fades to the new ones at the top.
+  // `swap` changes the films. It always runs, even if you take over the scrolling.
+  let endGlide = null;
+  function glide(grid, swap) {
+    endGlide?.(false);
+    const from = scrollY;
+    const length = Math.min(1400, 500 + from / 5);
+    const takeOver = ['wheel', 'touchmove', 'keydown'];
+    let frame;
+    let fade;
+    let begin;
+    const fadeTo = (opacity, duration) => grid.animate(
+      { opacity: [1 - opacity, opacity] }, { duration, easing: 'ease', fill: 'forwards' });
+    const end = (swapNow = true) => {
+      cancelAnimationFrame(frame);
+      fade?.cancel();
+      for (const type of takeOver) removeEventListener(type, takeIt, true);
+      endGlide = null;
+      if (swapNow) swap();
+    };
+    const takeIt = () => end();
+    const arrive = () => {
+      end();
+      fadeTo(1, 260).onfinish = ({ target }) => target.cancel();
+    };
+    endGlide = end;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      scrollTo({ top: 0, behavior: 'instant' });
+      end();
+      return;
+    }
+    for (const type of takeOver) addEventListener(type, takeIt, true);
+    const step = (now) => {
+      begin ??= now;
+      const time = now - begin;
+      const part = from > 0 ? Math.min(1, time / length) : 1;
+      if (from > 0) scrollTo({ top: from * (1 + Math.cos(Math.PI * part)) / 2, behavior: 'instant' });
+      // The old films fade as the scroll settles.
+      const left = from > 0 ? length - time : 0;
+      if (!fade && left <= 140) fade = fadeTo(0, 140);
+      if (part < 1 || fade.playState !== 'finished') frame = requestAnimationFrame(step);
+      else arrive();
+    };
+    frame = requestAnimationFrame(step);
+  }
+
   function buildCard({ onMode, onOnly }) {
     const card = make('section', 'oddlatch-card');
     card.setAttribute('aria-label', 'Oddlatch role filters');
@@ -231,7 +286,7 @@
       learned = saved.roles ?? {};
       overrides = saved.overrides ?? {};
       const known = saved.genres?.[actor];
-      if (known && Date.now() - known.at < GENRE_DAYS * 864e5) genres = known.films;
+      if (known?.version === GENRE_VERSION && Date.now() - known.at < GENRE_DAYS * 864e5) genres = known.films;
       const last = readOnly();
       only = TALLIES.some(({ kind }) => kind === last) ? last : null;
     }
@@ -253,6 +308,7 @@
     const grid = items[0].parentElement;
     const card = buildCard({
       onMode(kind, mode) {
+        endGlide?.();
         modes[kind] = mode;
         only = null;
         saveOnly(null);
@@ -262,9 +318,8 @@
       onOnly(kind) {
         only = only === kind ? null : kind;
         saveOnly(only);
+        glide(grid, showFilms);
         render();
-        // A short list can end above the visible area, so bring it back into view.
-        if (grid.getBoundingClientRect().bottom < 200) grid.scrollIntoView();
       },
     });
 
@@ -312,6 +367,15 @@
         () => setOverride(key, before));
     }
 
+    // Tells the styles which films to show.
+    function showFilms() {
+      root.dataset.oddlatchSelf = features.roleFilter ? modes.self : 'show';
+      root.dataset.oddlatchHost = features.roleFilter ? modes.host : 'show';
+      root.dataset.oddlatchUnknown = features.roleFilter ? modes.unknown : 'show';
+      if (view()) root.dataset.oddlatchOnly = only;
+      else delete root.dataset.oddlatchOnly;
+    }
+
     function render() {
       const current = readCredits(findItems(), learned);
       const totals = tag(current, genres, overrides);
@@ -324,10 +388,7 @@
         only = null;
         saveOnly(null);
       }
-      root.dataset.oddlatchSelf = features.roleFilter ? modes.self : 'show';
-      root.dataset.oddlatchUnknown = features.roleFilter ? modes.unknown : 'show';
-      if (view()) root.dataset.oddlatchOnly = only;
-      else delete root.dataset.oddlatchOnly;
+      if (!endGlide) showFilms(); // Otherwise the films change when the scroll arrives.
 
       for (const group of card.querySelectorAll('.oddlatch-setting')) {
         const { kind } = group.dataset;
@@ -356,14 +417,14 @@
       if (settling) return;
       settling = true;
       const unsettled = credits
-        .filter(({ slug, role, stillCut }) => slug && !(slug in genres) && OddlatchRoles.needsGenre(role, stillCut))
+        .filter(({ slug, role, stillCut }) => slug && !(slug in genres) && OddlatchRoles.needsGenre(role, stillCut, actor))
         .map(({ slug }) => slug);
       if (!unsettled.length) return;
       try {
         genres = { ...genres, ...await lookUpGenres(unsettled) };
         render();
         const { genres: all = {} } = await api.storage.local.get('genres');
-        all[actor] = { at: Date.now(), films: genres };
+        all[actor] = { version: GENRE_VERSION, at: Date.now(), films: genres };
         await api.storage.local.set({ genres: all });
       } catch (error) {
         // The filter still works, just without the genre check.
@@ -404,8 +465,9 @@
 
   function shutOff(error) {
     refresh = null;
+    endGlide?.(false);
     labels?.disconnect();
-    for (const name of ['oddlatchSelf', 'oddlatchUnknown', 'oddlatchOnly']) delete root.dataset[name];
+    for (const name of ['oddlatchSelf', 'oddlatchHost', 'oddlatchUnknown', 'oddlatchOnly']) delete root.dataset[name];
     document.querySelectorAll('.oddlatch-card, .oddlatch-note, .oddlatch-switch').forEach((element) => element.remove());
     console.warn('Oddlatch turned itself off on this page:', error);
   }
