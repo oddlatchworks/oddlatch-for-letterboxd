@@ -6,6 +6,21 @@ It started with actor pages. They list everything a person is credited in, inclu
 
 Oddlatch is in early development. It works in Firefox today, and a Chrome version is planned.
 
+## Install
+
+Oddlatch is not in the Firefox store yet, so for now you load it by hand. It takes about a minute, and you need Firefox 142 or newer on a computer.
+
+1. **[Download oddlatch.zip](https://github.com/oddlatchworks/oddlatch-for-letterboxd/releases/latest/download/oddlatch.zip)** and leave it zipped.
+2. Open a new tab, paste `about:debugging#/runtime/this-firefox` into the address bar and press Enter.
+3. Click **Load Temporary Add-on** and choose the `oddlatch.zip` you downloaded.
+4. Open [Letterboxd](https://letterboxd.com). The Oddlatch icon is in the menu at the top.
+
+**Good to know**
+
+- Firefox removes add-ons loaded this way when it closes. To get Oddlatch back, repeat steps 2 and 3.
+- To update, download the zip again and repeat the steps.
+- If Firefox says the file "does not contain a valid manifest", you have the source code from the green **Code** button. Use the link in step 1 instead.
+
 ## Features
 
 ### Actor pages
@@ -44,15 +59,6 @@ Click the Oddlatch icon at the top of Letterboxd to slide the settings in from t
 | Narrator | Self, narrator & archive | Performance |
 | Role cut short by Letterboxd | Self, narrator & archive | Performance, unless the visible part says "Self" |
 | No role listed | Self, narrator & archive | No role listed |
-
-## Try it
-
-1. Download this project with **Code > Download ZIP** and unzip it.
-2. In Firefox 142 or newer, open `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on** and choose `src/manifest.json`.
-4. Open an actor page on Letterboxd.
-
-Firefox removes temporary add-ons when it closes.
 
 ## Privacy
 
