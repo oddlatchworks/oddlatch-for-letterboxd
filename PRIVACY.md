@@ -25,4 +25,4 @@ Oddlatch does not contact any other website.
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, and reads roles and the film length on film pages.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the text toolbar to the review box, and reads roles and the film length on film pages. What you write is never saved or sent by Oddlatch.
