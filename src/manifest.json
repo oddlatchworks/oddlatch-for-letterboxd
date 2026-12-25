@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Oddlatch for Letterboxd",
-  "version": "0.15.1",
+  "version": "0.15.5",
   "description": "See what an actor actually performed in. Filters \"Self\" and archive footage credits on Letterboxd actor pages.",
   "icons": {
     "48": "icon.svg",
