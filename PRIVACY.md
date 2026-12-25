@@ -20,9 +20,11 @@ Oddlatch reads the Letterboxd actor and film pages you open. When you open an ac
 - **The actor's documentary list**, when a role is unclear. The answer is kept for 90 days.
 - **Your own list of watched films with that actor**, when you are signed in. This happens at most once a day per actor unless your watched count changes. The list can span up to five pages.
 
+When you type in the search bar at the top, Oddlatch sends what you type to Letterboxd's own film lookup to get suggestions. They are forgotten when you leave the page.
+
 Oddlatch does not contact any other website.
 
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the text toolbar to the review box, and reads roles and the film length on film pages. What you write is never saved or sent by Oddlatch.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the text toolbar to the review box, adds suggestions to the search bar, and reads roles and the film length on film pages. What you write in a review is never saved or sent by Oddlatch.
