@@ -1,0 +1,27 @@
+.oddlatch-settings .oddlatch-settings-group {
+  margin: 24px 0 0; padding: 0 0 6px; border: 0; border-bottom: 1px solid #456;
+  color: #9ab; font-family: inherit; font-size: 11px; font-weight: 400; line-height: 16px;
+  letter-spacing: .075em; text-transform: uppercase;
+}
+.oddlatch-settings .oddlatch-settings-group:first-child { margin-top: 0; }
+.oddlatch-settings .oddlatch-setting-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; box-sizing: border-box;
+  float: none; width: 100%; height: auto; margin: 0; padding: 12px 0;
+  border: 0; border-bottom: 1px solid #2c3440; border-radius: 0; background: none; box-shadow: none; color: #9ab;
+  font-family: inherit; font-size: 13px; font-weight: 400; line-height: 18px;
+  letter-spacing: normal; text-align: left; text-transform: none; white-space: normal; cursor: pointer;
+}
+.oddlatch-setting-name { color: #fff; font-size: 15px; font-weight: 600; line-height: 20px; }
+.oddlatch-setting-about { grid-column: 1; }
+.oddlatch-setting-switch {
+  grid-column: 2; grid-row: 1 / span 2; position: relative; width: 36px; height: 20px;
+  border-radius: 10px; background: #456; transition: background .15s;
+}
+.oddlatch-setting-switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px;
+  border-radius: 50%; background: #fff; transition: transform .15s;
+}
+.oddlatch-setting-row:hover .oddlatch-setting-switch { background: #567; }
+.oddlatch-setting-row[aria-checked="true"] .oddlatch-setting-switch { background: #00a878; }
+.oddlatch-setting-row[aria-checked="true"] .oddlatch-setting-switch::after { transform: translateX(16px); }
+.oddlatch-settings .oddlatch-setting-row:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
