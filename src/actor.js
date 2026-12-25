@@ -168,7 +168,10 @@
     else grid.before(card);
   }
 
-  async function start() {
+  // Set once the page is ready. Applies the features as they are now.
+  let refresh = null;
+
+  async function start(features) {
     const items = findItems();
     const modes = {};
     let learned = {};
@@ -222,15 +225,19 @@
       },
     });
 
+    // The clicked count, which only matters while the filter is on.
+    const view = () => (features.roleFilter ? only : null);
+
     // Your completion: performances normally, or the group whose count you clicked.
     function renderProgress() {
       const section = card.querySelector('.oddlatch-progress');
-      const group = only ?? 'performance';
+      const group = view() ?? 'performance';
       const items = findItems().filter((item) => (group === 'changed'
         ? item.hasAttribute('data-oddlatch-changed')
         : item.dataset.oddlatchKind === group));
       const [one, many] = TALLIES.find(({ kind }) => kind === group).noun;
-      section.hidden = !tracker || !items.length;
+      section.hidden = !features.completion || !tracker || !items.length;
+      card.hidden = section.hidden && !features.roleFilter;
       if (section.hidden) return;
       const { films, exact } = tracker.read();
       const done = items.filter((item) => films.has(filmOf(item).dataset.itemSlug)).length;
@@ -265,19 +272,23 @@
     function render() {
       const current = readCredits(findItems(), learned);
       const totals = tag(current, genres, overrides);
-      addSwitches(current, overrides, switchFilm);
+      if (features.posterButtons && (features.roleFilter || features.completion)) {
+        addSwitches(current, overrides, switchFilm);
+      } else {
+        grid.querySelectorAll('.oddlatch-switch').forEach((button) => button.remove());
+      }
       if (only && !totals[only]) { // That group is empty now, so leave the view.
         only = null;
         saveOnly(null);
       }
-      root.dataset.oddlatchSelf = modes.self;
-      root.dataset.oddlatchUnknown = modes.unknown;
-      if (only) root.dataset.oddlatchOnly = only;
+      root.dataset.oddlatchSelf = features.roleFilter ? modes.self : 'show';
+      root.dataset.oddlatchUnknown = features.roleFilter ? modes.unknown : 'show';
+      if (view()) root.dataset.oddlatchOnly = only;
       else delete root.dataset.oddlatchOnly;
 
       for (const group of card.querySelectorAll('.oddlatch-setting')) {
         const { kind } = group.dataset;
-        group.hidden = totals[kind] === 0;
+        group.hidden = !features.roleFilter || totals[kind] === 0;
         for (const button of group.querySelectorAll('button')) {
           button.setAttribute('aria-pressed', String(!only && button.dataset.mode === modes[kind]));
         }
@@ -291,15 +302,22 @@
         button.querySelector('span').textContent = totals[kind] === 1 ? one : many;
       }
       card.querySelector('.oddlatch-clear').hidden = !only;
+      card.querySelector('.oddlatch-tallies').hidden = !features.roleFilter;
       renderProgress();
     }
 
     place(card, grid);
-    render();
+    let tracking = false;
+    refresh = () => {
+      render();
+      if (!features.completion || tracking) return;
+      tracking = true;
+      OddlatchWatched.track({ api, actor, grid, onChange: renderProgress })
+        .then((result) => { tracker = result; renderProgress(); })
+        .catch((error) => console.warn('Oddlatch could not count watched films:', error));
+    };
+    refresh();
     new MutationObserver(render).observe(grid, { childList: true });
-    OddlatchWatched.track({ api, actor, grid, onChange: renderProgress })
-      .then((result) => { tracker = result; renderProgress(); })
-      .catch((error) => console.warn('Oddlatch could not count watched films:', error));
     // Going back can restore the page as it was left, so pick up anything new.
     addEventListener('pageshow', async (event) => {
       if (!event.persisted) return;
@@ -324,9 +342,28 @@
     }
   }
 
-  start().catch((error) => {
+  function shutOff(error) {
+    refresh = null;
     for (const name of ['oddlatchSelf', 'oddlatchUnknown', 'oddlatchOnly']) delete root.dataset[name];
     document.querySelectorAll('.oddlatch-card, .oddlatch-switch, .oddlatch-note').forEach((element) => element.remove());
     console.warn('Oddlatch turned itself off on this page:', error);
-  });
+  }
+
+  // Starts when a feature here is on, and follows the switches from then on.
+  (async () => {
+    const features = await OddlatchFeatures.load();
+    let started = false;
+    const apply = () => {
+      if (started) refresh?.();
+      else if (features.roleFilter || features.completion) {
+        started = true;
+        start(features).catch(shutOff);
+      }
+    };
+    OddlatchFeatures.watch((next) => {
+      Object.assign(features, next);
+      apply();
+    });
+    apply();
+  })().catch(shutOff);
 })();
