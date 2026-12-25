@@ -11,6 +11,8 @@ var OddlatchFeatures = (() => {
       about: 'See how many of an actor\'s performances you have watched. Needs you to be signed in.' },
     { id: 'posterButtons', group: 'Actor pages', name: 'Poster buttons',
       about: 'Hover over a poster to count a film as a performance or take it out. Changes you already made still count when this is off.' },
+    { id: 'ratingLists', group: 'Browsing', name: 'Official lists',
+      about: 'Find Letterboxd\'s official top lists in the Rating menu on the Films page, and in a card on each official list.' },
     { id: 'filmLength', group: 'Film pages', name: 'Film length',
       about: 'See a film\'s length in hours and minutes, beside it or when you point at it.',
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
