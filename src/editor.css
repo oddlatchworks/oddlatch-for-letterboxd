@@ -1,0 +1,36 @@
+.oddlatch-editor { box-sizing: border-box; width: 100%; margin: 0 0 6px; font-size: 13px; line-height: 18px; text-align: left; }
+.oddlatch-editor [hidden], .oddlatch-editor-preview[hidden], textarea.oddlatch-editor-away { display: none !important; }
+.oddlatch-editor-tools, .oddlatch-editor-link { display: flex; align-items: center; gap: 4px; }
+.oddlatch-editor-link { margin-top: 6px; }
+.oddlatch-editor button {
+  box-sizing: border-box; flex: none; float: none; width: auto; min-width: 28px; height: 28px; margin: 0; padding: 0 9px;
+  border: 0; border-radius: 3px; background: #2c3440; box-shadow: none;
+  color: #bcd; font-family: inherit; font-size: 13px; font-style: normal; font-weight: 600; line-height: 28px; text-align: center;
+  text-transform: none; text-shadow: none; letter-spacing: normal; cursor: pointer;
+}
+.oddlatch-editor button:hover { background: #567; color: #fff; }
+.oddlatch-editor button:focus-visible { outline: 2px solid #def; outline-offset: 1px; }
+.oddlatch-editor button:disabled { opacity: .4; pointer-events: none; }
+.oddlatch-editor .oddlatch-editor-bold { font-weight: 800; }
+.oddlatch-editor .oddlatch-editor-italic { font-family: Georgia, serif; font-style: italic; }
+.oddlatch-editor .oddlatch-editor-look { margin-left: auto; }
+.oddlatch-editor .oddlatch-editor-look[aria-pressed="true"] { background: #def; color: #14181c; }
+.oddlatch-editor input {
+  box-sizing: border-box; flex: 1; width: auto; min-width: 0; height: 28px; margin: 0; padding: 0 8px;
+  border: 1px solid transparent; border-radius: 3px; background: #2c3440; box-shadow: none;
+  color: #fff; font: inherit;
+}
+.oddlatch-editor input::placeholder { color: #9ab; opacity: 1; }
+.oddlatch-editor input:focus { outline: 0; border-color: #9ab; }
+.oddlatch-editor input[aria-invalid="true"] { border-color: #ff8000; }
+.oddlatch-editor-preview {
+  box-sizing: border-box; width: 100%; min-height: 96px; margin: 0 0 10px; padding: 10px 12px; overflow: auto;
+  border-radius: 3px; background: #14181c;
+  color: #9ab; font-size: 15px; line-height: 22px; text-align: left; white-space: pre-line; overflow-wrap: anywhere;
+}
+.oddlatch-editor-preview:focus-visible { outline: 2px solid #9ab; }
+.oddlatch-editor-preview.oddlatch-editor-empty { color: #789; font-style: italic; }
+.oddlatch-editor-preview :is(b, strong) { font-weight: 700; }
+.oddlatch-editor-preview :is(i, em) { font-style: italic; }
+.oddlatch-editor-preview a[href] { color: #def; text-decoration: underline; }
+.oddlatch-editor-preview blockquote { margin: 12px 0; padding: 0 0 0 12px; border: 0; border-left: 3px solid #456; background: none; font-style: normal; }
