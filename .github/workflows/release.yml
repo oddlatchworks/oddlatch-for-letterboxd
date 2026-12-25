@@ -1,0 +1,21 @@
+# Builds oddlatch.zip from the src folder and publishes it as a release.
+# To run it: Actions > Release > Run workflow. Update the version in src/manifest.json first.
+name: Release
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Zip the extension and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version src/manifest.json)
+          (cd src && zip -r ../oddlatch.zip .)
+          gh release create "v$version" oddlatch.zip --target "$GITHUB_SHA" --title "Oddlatch $version" --notes "Download **oddlatch.zip** below, not the source code, and leave it zipped. The [README](https://github.com/$GITHUB_REPOSITORY#install) has the install steps."
