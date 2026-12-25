@@ -36,7 +36,7 @@ var OddlatchRoles = (() => {
   }
 
   // Letterboxd's address for a person: "Samuel L. Jackson" is "samuel-l-jackson".
-  const slugOf = (name) => name.normalize('NFD').replace(/[̀-ͯ.'’]/g, '')
+  const slugOf = (name) => name.normalize('NFD').replace(/[\p{M}.'’]/gu, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const partsOf = (role) => role
