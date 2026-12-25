@@ -1,5 +1,6 @@
 // Every feature that can be turned on or off. The settings sort these by name,
 // so new ones can be added in any order. A feature is on unless you turned it off.
+// `choice` adds a pick between styles, and its first option is the default.
 var OddlatchFeatures = (() => {
   const LIST = [
     { id: 'hoverLabel', group: 'Actor pages', name: 'Hover label',
@@ -10,13 +11,25 @@ var OddlatchFeatures = (() => {
       about: 'See how many of an actor\'s performances you have watched. Needs you to be signed in.' },
     { id: 'posterButtons', group: 'Actor pages', name: 'Poster buttons',
       about: 'Hover over a poster to count a film as a performance or take it out. Changes you already made still count when this is off.' },
+    { id: 'filmLength', group: 'Film pages', name: 'Film length',
+      about: 'See a film\'s length in hours and minutes, beside it or when you point at it.',
+      choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
   ];
 
   const api = globalThis.browser ?? globalThis.chrome;
 
-  const read = (features = {}) => Object.fromEntries(LIST.map(({ id }) => [id, features[id] !== false]));
+  function read(features = {}) {
+    const state = {};
+    for (const { id, choice } of LIST) {
+      state[id] = features[id] !== false;
+      if (!choice) continue;
+      const values = choice.options.map(([value]) => value);
+      state[choice.id] = values.includes(features[choice.id]) ? features[choice.id] : values[0];
+    }
+    return state;
+  }
 
   async function load() {
     return read((await api.storage.local.get('features')).features);
@@ -24,10 +37,10 @@ var OddlatchFeatures = (() => {
 
   // Saves run one after another, so quick clicks can't overwrite each other.
   let queue = Promise.resolve();
-  function set(id, on) {
+  function set(id, value) {
     const save = async () => {
       const { features = {} } = await api.storage.local.get('features');
-      await api.storage.local.set({ features: { ...features, [id]: on } });
+      await api.storage.local.set({ features: { ...features, [id]: value } });
     };
     queue = queue.then(save, save);
     return queue;
