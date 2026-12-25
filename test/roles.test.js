@@ -1,0 +1,17 @@
+const R=require('../src/roles.js'),A=require('assert');
+const c=(r,k,cut)=>A.equal(R.classify(r,cut),k,r);
+for(const r of ['Self','Self (archive footage)','Archive / Himself','Self - Presenter','Self - in Cannes','Self, Host','Harry Callahan (archive footage)','Narrator','Narrator (voice)','Self - Narrator (voice)','Self / Narrator'])c(r,'self');
+for(const r of ['Mike Milo','Clint Eastwood (uncredited)','Narrator / Bob','The Narrator','Selfish Giant','Self-Righteous Man','Archive Clerk'])c(r,'performance');
+for(const r of ['','(voice)','(uncredited)'])c(r,'unknown');
+c('Self…','self',true);c('Self (archi…','self',true);c('Se…','unknown',true);c('…','unknown',true);c('Luther Wh…','performance',true);c('Dirty Harry (archive fo…','self',true);
+const p=(t,n)=>R.parse(t,n), z="Don't Say No Until I Finish Talking: The Story of Richard D. Zanuck (2013)";
+A.deepEqual(p("Don't Say No Until I Finish Talking: The Story of Richard D.…",z),{role:'',cut:true});
+A.deepEqual(p('Denn sie (2006) as Se…','Denn sie (2006)'),{role:'Se…',cut:true});
+A.deepEqual(p('Casper (1995) as X','Casper (1995)'),{role:'X',cut:false});
+A.deepEqual(p('Wait… (1999) as X','Wait… (1999)'),{role:'X',cut:false});
+console.log('roles PASS');
+const g=(r,cut,d,k)=>A.equal(R.classifyWithGenre(r,cut,d),k,[r,cut,d].join());
+g('Narrator',false,true,'self');g('Narrator (voice)',false,false,'performance');g('Narrator',false,undefined,'self');
+g('Self - Narrator',false,false,'self');g('',false,true,'self');g('',false,false,'unknown');g('',true,false,'performance');g('',true,true,'self');
+g('Bob',false,true,'performance');g('Self',false,false,'self');g('(voice)',false,true,'self');g('Narrator (archive footage)',false,false,'self');
+console.log('genre PASS');
