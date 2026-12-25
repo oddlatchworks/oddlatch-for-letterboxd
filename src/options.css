@@ -1,0 +1,3 @@
+body { margin: 0; background: #14181c; color: #9ab; font: 15px/1.5 system-ui, sans-serif; }
+main { box-sizing: border-box; max-width: 560px; margin: 0 auto; padding: 48px 20px; }
+h1 { display: flex; align-items: center; gap: 12px; margin: 0 0 32px; color: #fff; font-size: 26px; line-height: 1.2; }
