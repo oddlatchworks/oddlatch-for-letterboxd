@@ -25,3 +25,16 @@
 .oddlatch-setting-row[aria-checked="true"] .oddlatch-setting-switch { background: #00a878; }
 .oddlatch-setting-row[aria-checked="true"] .oddlatch-setting-switch::after { transform: translateX(16px); }
 .oddlatch-settings .oddlatch-setting-row:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Style picker under a switch */
+.oddlatch-settings .oddlatch-setting-row:has(+ .oddlatch-setting-choice:not([hidden])) { border-bottom: 0; }
+.oddlatch-setting-choice { padding: 0 0 14px; border-bottom: 1px solid #2c3440; }
+.oddlatch-setting-choice[hidden] { display: none; }
+.oddlatch-setting-options { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 1px; border-radius: 3px; overflow: hidden; }
+.oddlatch-settings .oddlatch-setting-options button {
+  float: none; width: auto; height: auto; margin: 0; padding: 6px 4px; border: 0; border-radius: 0;
+  background: #2c3440; box-shadow: none; color: #9ab; font-family: inherit; font-size: 13px; font-weight: 400;
+  line-height: 18px; letter-spacing: normal; text-align: center; text-transform: none; cursor: pointer;
+}
+.oddlatch-settings .oddlatch-setting-options button:hover { background: #456; color: #fff; }
+.oddlatch-settings .oddlatch-setting-options button[aria-pressed="true"] { background: #567; color: #fff; }
+.oddlatch-settings .oddlatch-setting-options button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
