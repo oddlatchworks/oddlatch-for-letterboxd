@@ -1,17 +1,56 @@
-const R=require('../src/roles.js'),A=require('assert');
-const c=(r,k,cut)=>A.equal(R.classify(r,cut),k,r);
-for(const r of ['Self','Self (archive footage)','Archive / Himself','Self - Presenter','Self - in Cannes','Self, Host','Harry Callahan (archive footage)','Narrator','Narrator (voice)','Self - Narrator (voice)','Self / Narrator'])c(r,'self');
-for(const r of ['Mike Milo','Clint Eastwood (uncredited)','Narrator / Bob','The Narrator','Selfish Giant','Self-Righteous Man','Archive Clerk'])c(r,'performance');
-for(const r of ['','(voice)','(uncredited)'])c(r,'unknown');
-c('Self…','self',true);c('Self (archi…','self',true);c('Se…','unknown',true);c('…','unknown',true);c('Luther Wh…','performance',true);c('Dirty Harry (archive fo…','self',true);
-const p=(t,n)=>R.parse(t,n), z="Don't Say No Until I Finish Talking: The Story of Richard D. Zanuck (2013)";
-A.deepEqual(p("Don't Say No Until I Finish Talking: The Story of Richard D.…",z),{role:'',cut:true});
-A.deepEqual(p('Denn sie (2006) as Se…','Denn sie (2006)'),{role:'Se…',cut:true});
-A.deepEqual(p('Casper (1995) as X','Casper (1995)'),{role:'X',cut:false});
-A.deepEqual(p('Wait… (1999) as X','Wait… (1999)'),{role:'X',cut:false});
+const R = require('../src/roles.js');
+const A = require('assert');
+
+const check = (role, kind, cut) => A.equal(R.classify(role, cut), kind, role);
+for (const role of ['Self', 'Self (archive footage)', 'Archive / Himself', 'Self - in Cannes',
+  'Harry Callahan (archive footage)', 'Self / Narrator', 'Self - Narrator (voice)',
+  'Narrator', 'Narrator (voice)', 'Narrator (voice) (uncredited)', 'Supplemental Narrator (voice)', 'Trailer Narrator',
+  'Narrator "The Scorpion and the Frog"', 'Narrator: English version', 'Narrator #2', 'The Narrator (voice)',
+  'Voice of the Narrator', 'Opening Narration']) check(role, 'self');
+for (const role of ['Mike Milo', 'Clint Eastwood (uncredited)', 'Narrator / Bob', 'Narrator / Nag / Chuchundra (voice)',
+  'The Narrator', "Narrator's Wife", 'Selfish Giant', 'Self-Righteous Man', 'Archive Clerk', 'Voice On Tape',
+  'Robin Masters (voice)', 'Hostess', 'Host at Party', 'Host / Othello', 'Talk Show Host', 'Orson Welles']) check(role, 'performance');
+for (const role of ['Host', 'Self - Host', 'Self, Host', 'Self - Presenter', 'Host: Orson Welles', 'Co-Host', 'Self - Guest Host',
+  'Presenter / Narrator (voice)', 'Host (uncredited)']) check(role, 'host');
+check('Host (archive footage)', 'self');
+for (const role of ['', '(voice)', '(uncredited)']) check(role, 'unknown');
+check('Self…', 'self', true);
+check('Self (archi…', 'self', true);
+check('Dirty Harry (archive fo…', 'self', true);
+check('Supplemental Narrat…', 'self', true);
+check('Se…', 'unknown', true);
+check('Narr…', 'unknown', true);
+check('…', 'unknown', true);
+check('Luther Wh…', 'performance', true);
+
+const parse = (text, name, role, cut) => A.deepEqual(R.parse(text, name), { role, cut });
+const long = "Don't Say No Until I Finish Talking: The Story of Richard D. Zanuck (2013)";
+parse("Don't Say No Until I Finish Talking: The Story of Richard D.…", long, '', true);
+parse('Denn sie (2006) as Se…', 'Denn sie (2006)', 'Se…', true);
+parse('Casper (1995) as X', 'Casper (1995)', 'X', false);
+parse('Wait… (1999) as X', 'Wait… (1999)', 'X', false);
 console.log('roles PASS');
-const g=(r,cut,d,k)=>A.equal(R.classifyWithGenre(r,cut,d),k,[r,cut,d].join());
-g('Narrator',false,true,'self');g('Narrator (voice)',false,false,'performance');g('Narrator',false,undefined,'self');
-g('Self - Narrator',false,false,'self');g('',false,true,'self');g('',false,false,'unknown');g('',true,false,'performance');g('',true,true,'self');
-g('Bob',false,true,'performance');g('Self',false,false,'self');g('(voice)',false,true,'self');g('Narrator (archive footage)',false,false,'self');
+
+const genre = (role, cut, documentary, kind, key) =>
+  A.equal(R.classifyWithGenre(role, cut, documentary, key), kind, [role, cut, documentary, key].join());
+for (const documentary of [true, false, undefined]) {
+  genre('Narrator', false, documentary, 'self', 'orson-welles/twelfth-night');
+  genre('Narrator', false, documentary, 'performance', 'edward-norton/fight-club');
+  genre('Self', false, documentary, 'self');
+}
+genre('', false, true, 'self');
+genre('', false, false, 'unknown');
+genre('', true, false, 'performance');
+genre('', true, true, 'self');
+genre('(voice)', false, true, 'self');
+genre('Bob', false, true, 'performance');
+genre('Host', false, true, 'host');
+genre('Host', false, false, 'host');
+genre('Orson Welles', false, true, 'self', 'orson-welles/x');
+genre('Orson Welles (uncredited)', false, false, 'performance', 'orson-welles/x');
+genre('Samuel L. Jackson', false, true, 'self', 'samuel-l-jackson/x');
+genre('Penélope Cruz', false, true, 'self', 'penelope-cruz/x');
+A.equal(R.needsGenre('Narrator', false, 'x'), false);
+A.equal(R.needsGenre('Orson Welles', false, 'orson-welles'), true);
+A.equal(R.needsGenre('Harry Lime', false, 'orson-welles'), false);
 console.log('genre PASS');
