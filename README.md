@@ -15,6 +15,10 @@ On any Letterboxd actor page, Oddlatch adds a **Roles** card to the right column
 - **Clickable counts.** Click a count to see only those films, along with your progress for that group.
 - **Your call.** Hover over a poster to count a film as a performance or take it out. Your choices always win and can be undone.
 
+## Settings
+
+Click the Oddlatch icon at the top of Letterboxd to slide the settings in from the right. Every feature has its own switch, and changes show right away without a refresh. You can hide the icon and use the Oddlatch button in the browser toolbar instead.
+
 ## How films are sorted
 
 | Credit | Documentary | Not a documentary |
