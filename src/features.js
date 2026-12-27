@@ -5,7 +5,7 @@ var OddlatchFeatures = (() => {
   // After an update, open pages still hold what the last version added, and none of it works
   // any more. This script runs first, so it clears that away.
   const ADDED = ['browse', 'card', 'editor', 'editor-preview', 'follows', 'header',
-    'note', 'panel', 'picker', 'search', 'switch'];
+    'marks', 'note', 'panel', 'picker', 'search', 'switch'];
   document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
 
   const LIST = [
@@ -25,6 +25,8 @@ var OddlatchFeatures = (() => {
     { id: 'filmLength', group: 'Film pages', name: 'Film length',
       about: 'See a film\'s length in hours and minutes, beside it or when you point at it.',
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
+    { id: 'anniversary', group: 'Film pages', name: 'Release anniversary',
+      about: 'See how many years ago a film came out, under its poster. The cake turns gold on the anniversary.' },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
     { id: 'searchSuggestions', group: 'Header', name: 'Search suggestions',
