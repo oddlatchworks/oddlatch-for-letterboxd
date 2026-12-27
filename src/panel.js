@@ -66,7 +66,8 @@
   // Keep these in alphabetical order.
   actions.append(clear, link('Contribute (GitHub)', PROJECT), link('Report bug / Suggest feature', `${PROJECT}/issues`));
 
-  panel.append(top, await OddlatchSettings.build(), actions);
+  const version = make('p', 'oddlatch-panel-version', `Version ${api.runtime.getManifest().version}`);
+  panel.append(top, await OddlatchSettings.build(), actions, version);
   document.body.append(panel);
 
   // The header icon, lined up using the classes that Letterboxd's own plain links share.
