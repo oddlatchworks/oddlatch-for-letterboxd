@@ -43,6 +43,10 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 - **Search suggestions.** See matching films as you type in the search bar at the top, and go straight to the one you want.
 
+### Network
+
+- **Follows you.** See who follows you back, right beside their follower counts on Following and Followers pages.
+
 ### Writing
 
 - **Text toolbar.** Format a review with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview it before you save.
