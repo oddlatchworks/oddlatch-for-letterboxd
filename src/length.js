@@ -26,10 +26,10 @@
   }
 
   function tooltip(box, text) {
-    const label = OddlatchSettings.make('span', 'oddlatch-length-label', text);
+    const label = OddlatchSettings.make('span', 'oddlatch-tip', text);
     label.id = 'oddlatch-length-label';
     label.setAttribute('role', 'tooltip');
-    box.classList.add('oddlatch-length-hover');
+    box.classList.add('oddlatch-length-hover', 'oddlatch-has-tip');
     box.tabIndex = 0;
     box.setAttribute('aria-describedby', label.id);
     return label;
