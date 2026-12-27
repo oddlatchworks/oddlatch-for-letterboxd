@@ -1,5 +1,5 @@
 // Shows how many years ago a film came out, under the numbers below its poster.
-// The cake turns gold on the anniversary.
+// The cake changes color for big anniversaries, and glows on the day itself.
 (async () => {
   const { make } = OddlatchSettings;
   const ROW = 'oddlatch-marks';
@@ -21,26 +21,55 @@
     return year ? { year: Number(year) } : null;
   }
 
+  // The color for a film's age, if it has one. A film keeps it until its next birthday.
+  function milestone(years) {
+    if (years >= 100 && years % 25 === 0) return 'shimmer';
+    return { 25: 'silver', 50: 'gold', 75: 'diamond' }[years];
+  }
+
   // What to show on a given day, or null for a film that isn't out yet.
   function describe({ year, month, day }, now) {
     let years = now.getFullYear() - year;
-    if (!month) return years < 0 ? null : { years, text: `Came out in ${year}` };
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    // In a year without February 29, this lands on March 1.
-    const anniversary = new Date(now.getFullYear(), month - 1, day);
-    if (today < anniversary) years -= 1;
+    let today = false;
+    if (month) {
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      // In a year without February 29, this lands on March 1.
+      const anniversary = new Date(now.getFullYear(), month - 1, day);
+      if (midnight < anniversary) years -= 1;
+      today = midnight.getTime() === anniversary.getTime();
+  }
     if (years < 0) return null;
-    const ago = `${years} ${years === 1 ? 'year' : 'years'} ago`;
-    if (today.getTime() === anniversary.getTime()) {
-      return { years, gold: true, text: years ? `Came out ${ago} TODAY` : 'Comes out TODAY' };
-    }
-    return { years, text: `Came out ${day} ${MONTHS[month - 1]} ${year}` };
+
+    const count = `${years} ${years === 1 ? 'year' : 'years'}`;
+    const thisYear = year === now.getFullYear();
+    const color = thisYear ? 'new' : milestone(years) ?? (today ? 'gold' : null);
+    let age = `${count} old`;
+    if (!years) age = thisYear ? 'Released this year' : 'Under a year old';
+    if (!years && today) age = 'New today';
+    if (milestone(years)) age = `${years}th anniversary${today ? '' : ' year'}`;
+
+    let text = month ? `Came out ${day} ${MONTHS[month - 1]} ${year}` : `Came out in ${year}`;
+    if (today) text = years ? `Came out ${count} ago TODAY` : 'Comes out TODAY';
+    return { age, color, today, text };
   }
 
-  function cake({ years, gold, text }) {
-    let age = `${years} ${years === 1 ? 'year' : 'years'} old`;
-    if (!years) age = gold ? 'New today' : 'Under a year old';
-    const mark = make('a', `oddlatch-mark oddlatch-cake oddlatch-has-tip${gold ? ' oddlatch-gold' : ''}`);
+  // The colors for the 100 year cake, as an SVG gradient. release.css has the same ones for the text.
+  function rainbow() {
+    const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+    gradient.id = 'oddlatch-rainbow';
+    ['#ff9ec7', '#ffd98a', '#9df0c0', '#8fd0ff'].forEach((color, index) => {
+      const stop = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+      stop.setAttribute('offset', index / 3);
+      stop.setAttribute('stop-color', color);
+      gradient.append(stop);
+    });
+    return gradient;
+  }
+
+  function cake({ age, color, today, text }) {
+    const mark = make('a', 'oddlatch-mark oddlatch-cake oddlatch-has-tip');
+    if (color) mark.classList.add(`oddlatch-${color}`);
+    if (today) mark.classList.add('oddlatch-today');
     mark.href = `/film/${location.pathname.split('/')[2]}/releases/`;
     mark.setAttribute('aria-label', text);
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -49,6 +78,7 @@
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', CAKE);
     svg.append(path);
+    if (color === 'shimmer') svg.prepend(rainbow());
     mark.append(svg, make('span', 'oddlatch-mark-text', age), make('span', 'oddlatch-tip', text));
     return mark;
   }
