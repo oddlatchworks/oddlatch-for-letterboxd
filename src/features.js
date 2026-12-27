@@ -26,7 +26,7 @@ var OddlatchFeatures = (() => {
       about: 'See a film\'s length in hours and minutes, beside it or when you point at it.',
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
     { id: 'anniversary', group: 'Film pages', name: 'Release anniversary',
-      about: 'See how many years ago a film came out, under its poster. The cake turns gold on the anniversary.' },
+      about: 'See how many years ago a film came out, under its poster. The cake changes color for big anniversaries and glows on the day.' },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
     { id: 'searchSuggestions', group: 'Header', name: 'Search suggestions',
