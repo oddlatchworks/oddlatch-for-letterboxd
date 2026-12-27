@@ -2,6 +2,12 @@
 // so new ones can be added in any order. A feature is on unless you turned it off.
 // `choice` adds a pick between options. The default is `initial`, or else the first one.
 var OddlatchFeatures = (() => {
+  // After an update, open pages still hold what the last version added, and none of it works
+  // any more. This script runs first, so it clears that away.
+  const ADDED = ['browse', 'card', 'editor', 'editor-preview', 'follows', 'header',
+    'note', 'panel', 'picker', 'search', 'switch'];
+  document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
+
   const LIST = [
     { id: 'hoverLabel', group: 'Actor pages', name: 'Hover label',
       about: 'Point at a poster to see who the actor plays, colored by how the film is counted.' },
@@ -23,6 +29,8 @@ var OddlatchFeatures = (() => {
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
     { id: 'searchSuggestions', group: 'Header', name: 'Search suggestions',
       about: 'See matching films as you type in the search bar at the top of Letterboxd.' },
+    { id: 'followsYou', group: 'Network', name: 'Follows you',
+      about: 'See who follows you back on Following and Followers pages. Needs you to be signed in.' },
     { id: 'textToolbar', group: 'Writing', name: 'Text toolbar',
       about: 'Format your reviews with buttons for bold, italic, links and quotes, and preview them before you save.' },
   ];
