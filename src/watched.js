@@ -50,28 +50,30 @@ var OddlatchWatched = (() => {
     return slugs;
   }
 
-  // Asks Letterboxd which of these films you have watched, the same way its own posters do.
-  // Takes and returns ids such as "film:2702".
-  async function whichWatched(ids) {
+  // Asks Letterboxd which of these films or people something is true for, the same way
+  // its own pages do. `field` is what to ask about, and `answer` is where the reply lists them.
+  async function ask(field, ids, answer) {
     const found = new Set();
     for (let start = 0; start < ids.length; start += BATCH) {
       const plain = {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-        body: ids.slice(start, start + BATCH).map((id) => `productions=${encodeURIComponent(id)}`).join('&'),
+        body: ids.slice(start, start + BATCH).map((id) => `${field}=${encodeURIComponent(id)}`).join('&'),
       };
       const url = `${location.origin}/ajax/letterboxd-metadata/`;
       // Firefox keeps extension objects away from the page's own fetch unless they are copied over.
       const response = await (globalThis.content?.fetch
         ? globalThis.content.fetch(url, globalThis.cloneInto ? cloneInto(plain, globalThis.content) : plain)
         : fetch(url, plain));
-      if (!response.ok) throw new Error(`The watched check answered ${response.status}`);
-      const { result, watched } = JSON.parse(await response.text());
-      if (!result || !Array.isArray(watched)) throw new Error('The watched check gave an unexpected answer');
-      watched.forEach((id) => found.add(id));
+      if (!response.ok) throw new Error(`The lookup answered ${response.status}`);
+      const reply = JSON.parse(await response.text());
+      if (!reply.result || !Array.isArray(reply[answer])) throw new Error('The lookup gave an unexpected answer');
+      reply[answer].forEach((id) => found.add(id));
     }
     return found;
   }
+  // Takes and returns ids such as "film:2702".
+  const whichWatched = (ids) => ask('productions', ids, 'watched');
 
   // Calls onChange whenever the answer changes. Returns { read } for the current state.
   async function track({ api, actor, grid, onChange }) {
@@ -143,5 +145,5 @@ var OddlatchWatched = (() => {
     return { read };
   }
 
-  return { track, loadText, loadPage, username, whichWatched };
+  return { track, loadText, loadPage, username, ask, whichWatched };
 })();
