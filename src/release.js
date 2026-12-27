@@ -37,7 +37,7 @@
       const anniversary = new Date(now.getFullYear(), month - 1, day);
       if (midnight < anniversary) years -= 1;
       today = midnight.getTime() === anniversary.getTime();
-  }
+    }
     if (years < 0) return null;
 
     const count = `${years} ${years === 1 ? 'year' : 'years'}`;
