@@ -1,0 +1,22 @@
+.oddlatch-picker { clear: both; box-sizing: border-box; margin: 10px 0 20px; border-radius: 3px; overflow: hidden; background: #456; color: #bcd; font-size: 13px; line-height: 20px; text-align: center; }
+.oddlatch-picker [hidden] { display: none !important; }
+.oddlatch-picker button {
+  margin: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  color: inherit; font: inherit; text-transform: none; letter-spacing: normal; cursor: pointer;
+}
+.oddlatch-picker button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.oddlatch-picker .oddlatch-picker-button { display: block; width: 100%; padding: 8px 12px; }
+.oddlatch-picker .oddlatch-picker-button:hover { background: #567; color: #fff; }
+.oddlatch-picker .oddlatch-picker-button:disabled { cursor: default; opacity: .7; }
+.oddlatch-picker-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-top: 1px solid #2c3440; }
+.oddlatch-picker .oddlatch-picker-options button { padding: 4px 0; background: #2c3440; color: #9ab; font-size: 12px; }
+.oddlatch-picker .oddlatch-picker-options button:hover { color: #fff; }
+.oddlatch-picker .oddlatch-picker-options button[aria-pressed="true"] { background: #567; color: #fff; }
+.oddlatch-picker-result { padding: 10px 12px; border-top: 1px solid #2c3440; background: #1c2228; color: #9ab; overflow-wrap: anywhere; }
+.oddlatch-picker .oddlatch-picker-result a { display: block; color: #fff; font-size: 14px; text-decoration: none; }
+.oddlatch-picker .oddlatch-picker-result strong { font-weight: 700; }
+.oddlatch-picker-poster { display: block; box-sizing: border-box; width: 150px; height: 225px; margin: 2px auto 10px; border-radius: 4px; overflow: hidden; background: #2c3440; box-shadow: inset 0 0 0 1px rgb(221 238 255 / .15); }
+.oddlatch-picker-poster img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s; }
+.oddlatch-picker-poster.-ready img { opacity: 1; }
+.oddlatch-picker .oddlatch-picker-result a:hover .oddlatch-picker-poster { box-shadow: 0 0 0 3px #40bcf4; }
+.oddlatch-picker .oddlatch-picker-result a:hover { color: #40bcf4; }
