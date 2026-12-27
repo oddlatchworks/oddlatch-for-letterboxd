@@ -25,7 +25,7 @@ var OddlatchSettings = (() => {
     function addChoice({ id, name, choice }, row) {
       const buttons = make('span', 'oddlatch-setting-options');
       buttons.setAttribute('role', 'group');
-      buttons.setAttribute('aria-label', `${name} style`);
+      buttons.setAttribute('aria-label', `${name} options`);
       for (const [value, text] of choice.options) {
         const button = make('button', '', text);
         button.type = 'button';
