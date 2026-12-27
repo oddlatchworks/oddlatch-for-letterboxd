@@ -1,6 +1,6 @@
 // Every feature that can be turned on or off. The settings sort these by name,
 // so new ones can be added in any order. A feature is on unless you turned it off.
-// `choice` adds a pick between styles, and its first option is the default.
+// `choice` adds a pick between options. The default is `initial`, or else the first one.
 var OddlatchFeatures = (() => {
   const LIST = [
     { id: 'hoverLabel', group: 'Actor pages', name: 'Hover label',
@@ -13,6 +13,9 @@ var OddlatchFeatures = (() => {
       about: 'Hover over a poster to count a film as a performance or take it out. Changes you already made still count when this is off.' },
     { id: 'ratingLists', group: 'Browsing', name: 'Official lists',
       about: 'Find Letterboxd\'s official top lists in the Rating menu on the Films page, and in a card on each official list.' },
+    { id: 'randomFilm', group: 'Browsing', name: 'Random film',
+      about: 'Pick a random film on your watchlist, on lists, and on cast and crew pages. Unwatched and Watched need you to be signed in.',
+      choice: { id: 'randomFilmFrom', initial: 'unwatched', options: [['any', 'Any'], ['unwatched', 'Unwatched'], ['watched', 'Watched']] } },
     { id: 'filmLength', group: 'Film pages', name: 'Film length',
       about: 'See a film\'s length in hours and minutes, beside it or when you point at it.',
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
@@ -32,7 +35,7 @@ var OddlatchFeatures = (() => {
       state[id] = features[id] !== false;
       if (!choice) continue;
       const values = choice.options.map(([value]) => value);
-      state[choice.id] = values.includes(features[choice.id]) ? features[choice.id] : values[0];
+      state[choice.id] = values.includes(features[choice.id]) ? features[choice.id] : choice.initial ?? values[0];
     }
     return state;
   }
