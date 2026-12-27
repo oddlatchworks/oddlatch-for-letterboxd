@@ -41,7 +41,10 @@
   }
 
   function idOf(film) {
-    try { return JSON.parse(film.dataset.posteredIdentifier).uid; } catch { return null; }
+    let id;
+    try { id = JSON.parse(film.dataset.posteredIdentifier).uid; } catch { /* Not every entry has one. */ }
+    id ??= film.querySelector('[data-production-uid]')?.dataset.productionUid;
+    return /^film:\d+$/.test(id) ? id : null;
   }
   function posterKeyOf(film) {
     try { return JSON.parse(film.dataset.resolvablePosterPath).cacheBustingKey ?? ''; } catch { return ''; }
@@ -71,15 +74,25 @@
   async function fitting(films, which) {
     const usable = films.filter(({ link }) => /^\/film\/[^/]+\//.test(link));
     if (which === 'any') return usable;
-    if (usable.some(({ id }) => !id)) throw new Error('A film has no id');
-    const unknown = usable.map(({ id }) => id).filter((id) => !watched.has(id));
-    const answer = await OddlatchWatched.whichWatched(unknown);
-    unknown.forEach((id) => watched.set(id, answer.has(id)));
+    // Letterboxd can't be asked about an entry without an id, so those only come up under Any.
+    const known = usable.filter(({ id }) => id);
+    if (usable.length && !known.length) throw new Error('No film has an id');
+    const unknown = known.filter(({ id }) => !watched.has(id));
+    try {
+      const answer = await OddlatchWatched.whichWatched(unknown.map(({ id }) => id));
+      unknown.forEach(({ id }) => watched.set(id, answer.has(id)));
+    } catch (error) {
+      // On actor pages, the completion count may already know the answer.
+      const slugs = await OddlatchWatched.savedFilms();
+      if (!slugs) throw error;
+      console.warn('Oddlatch used the watched films it already knew:', error);
+      unknown.forEach(({ id, link }) => watched.set(id, slugs.has(link.split('/')[2])));
+    }
     // Posters on this page show films you marked since then.
     for (const poster of document.querySelectorAll('[data-watched="true"][data-production-uid]')) {
       watched.set(poster.dataset.productionUid, true);
     }
-    return usable.filter(({ id }) => watched.get(id) === (which === 'watched'));
+    return known.filter(({ id }) => watched.get(id) === (which === 'watched'));
   }
 
   function anyOf(films) {
