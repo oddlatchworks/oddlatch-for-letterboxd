@@ -5,13 +5,18 @@
 var OddlatchWatched = (() => {
   const DAY = 864e5;
   const MAX_PAGES = 5;
+  const BATCH = 50;
 
-  async function loadPage(path) {
+  async function loadText(path) {
     const url = location.origin + path;
     // Firefox offers the page's own fetch, which behaves like a normal visit.
     const response = await (globalThis.content?.fetch ? globalThis.content.fetch(url) : fetch(url));
     if (!response.ok) throw new Error(`${path} answered ${response.status}`);
-    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    return response.text();
+  }
+
+  async function loadPage(path) {
+    const page = new DOMParser().parseFromString(await loadText(path), 'text/html');
     if (!page.title.includes('Letterboxd')) throw new Error(`Unexpected page at ${path}`);
     return page;
   }
@@ -43,6 +48,29 @@ var OddlatchWatched = (() => {
       if (slugs.size === before || slugs.size >= enough || !page.querySelector('a.next')) break;
     }
     return slugs;
+  }
+
+  // Asks Letterboxd which of these films you have watched, the same way its own posters do.
+  // Takes and returns ids such as "film:2702".
+  async function whichWatched(ids) {
+    const found = new Set();
+    for (let start = 0; start < ids.length; start += BATCH) {
+      const plain = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: ids.slice(start, start + BATCH).map((id) => `productions=${encodeURIComponent(id)}`).join('&'),
+      };
+      const url = `${location.origin}/ajax/letterboxd-metadata/`;
+      // Firefox keeps extension objects away from the page's own fetch unless they are copied over.
+      const response = await (globalThis.content?.fetch
+        ? globalThis.content.fetch(url, globalThis.cloneInto ? cloneInto(plain, globalThis.content) : plain)
+        : fetch(url, plain));
+      if (!response.ok) throw new Error(`The watched check answered ${response.status}`);
+      const { result, watched } = JSON.parse(await response.text());
+      if (!result || !Array.isArray(watched)) throw new Error('The watched check gave an unexpected answer');
+      watched.forEach((id) => found.add(id));
+    }
+    return found;
   }
 
   // Calls onChange whenever the answer changes. Returns { read } for the current state.
@@ -115,5 +143,5 @@ var OddlatchWatched = (() => {
     return { read };
   }
 
-  return { track, loadPage };
+  return { track, loadText, loadPage, username, whichWatched };
 })();
