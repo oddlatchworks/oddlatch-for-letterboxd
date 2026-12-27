@@ -38,6 +38,7 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 ### Film pages
 
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
+- **Release anniversary.** See how many years ago a film came out, under its poster. On the anniversary, the cake turns gold and glows.
 
 ### Header
 
