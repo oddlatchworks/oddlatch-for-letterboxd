@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Oddlatch for Letterboxd",
-  "version": "0.15.5",
+  "version": "0.16.2",
   "description": "See what an actor actually performed in. Filters \"Self\" and archive footage credits on Letterboxd actor pages.",
   "icons": {
     "48": "icon.svg",
@@ -33,13 +33,16 @@
         "settings.js",
         "panel.js",
         "editor.js",
-        "search.js"
+        "search.js",
+        "watched.js",
+        "picker.js"
       ],
       "css": [
         "settings.css",
         "panel.css",
         "editor.css",
-        "search.css"
+        "search.css",
+        "picker.css"
       ],
       "run_at": "document_idle"
     },
@@ -49,7 +52,6 @@
       ],
       "js": [
         "roles.js",
-        "watched.js",
         "actor.js"
       ],
       "css": [
