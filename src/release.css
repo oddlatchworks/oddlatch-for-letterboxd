@@ -1,0 +1,18 @@
+/* A second row that matches Letterboxd's own numbers above it. */
+.oddlatch-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 9px; margin-top: 6px; font-size: 12px; line-height: 18px; }
+.oddlatch-marks .oddlatch-mark { position: relative; display: flex; align-items: center; gap: 4px; border-radius: 2px; color: #678; text-decoration: none; white-space: nowrap; }
+.oddlatch-marks .oddlatch-mark:hover { color: #9ab; }
+.oddlatch-marks .oddlatch-mark:focus-visible { outline: 2px solid #9ab; outline-offset: 2px; }
+.oddlatch-mark svg { display: block; width: 14px; height: 12px; fill: #9ab; }
+.oddlatch-mark .oddlatch-tip { left: 50%; transform: translateX(-50%); }
+.oddlatch-mark .oddlatch-tip::after { left: calc(50% - 5px); }
+
+.oddlatch-marks .oddlatch-gold, .oddlatch-marks .oddlatch-gold:hover { color: #ffd54a; font-weight: 700; }
+.oddlatch-gold svg { fill: #ffd54a; animation: oddlatch-glow 2.4s ease-in-out infinite; }
+@keyframes oddlatch-glow {
+  from, to { filter: drop-shadow(0 0 2px rgb(255 200 40 / .6)); }
+  50% { filter: drop-shadow(0 0 3px #ffc828) drop-shadow(0 0 8px rgb(255 190 20 / .9)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oddlatch-gold svg { animation: none; filter: drop-shadow(0 0 4px #ffc828); }
+}
