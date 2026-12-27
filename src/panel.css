@@ -41,3 +41,4 @@
 .oddlatch-panel .oddlatch-panel-action:hover { background: #2c3440; color: #fff; }
 .oddlatch-panel :is(.oddlatch-panel-close, .oddlatch-panel-action):focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .oddlatch-panel, .oddlatch-panel *, .oddlatch-bolt { transition: none !important; } }
+.oddlatch-panel-version { margin: 14px 0 0; color: #678; font-size: 12px; line-height: 18px; text-align: center; }
