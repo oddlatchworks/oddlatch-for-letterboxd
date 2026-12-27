@@ -7,12 +7,26 @@
 .oddlatch-mark .oddlatch-tip { left: 50%; transform: translateX(-50%); }
 .oddlatch-mark .oddlatch-tip::after { left: calc(50% - 5px); }
 
-.oddlatch-marks .oddlatch-gold, .oddlatch-marks .oddlatch-gold:hover { color: #ffd54a; font-weight: 700; }
-.oddlatch-gold svg { fill: #ffd54a; animation: oddlatch-glow 2.4s ease-in-out infinite; }
+/* Big anniversaries have a color all year. The day itself glows. */
+.oddlatch-new { --oddlatch-cake: #00e054; }
+.oddlatch-silver { --oddlatch-cake: #e6ebf0; }
+.oddlatch-gold { --oddlatch-cake: #ffd54a; }
+.oddlatch-diamond { --oddlatch-cake: #7fe4ff; }
+.oddlatch-shimmer { --oddlatch-cake: #d9c8ff; }
+.oddlatch-marks .oddlatch-mark:is(.oddlatch-new, .oddlatch-silver, .oddlatch-gold, .oddlatch-diamond, .oddlatch-shimmer) { color: var(--oddlatch-cake); font-weight: 700; }
+:is(.oddlatch-new, .oddlatch-silver, .oddlatch-gold, .oddlatch-diamond) svg { fill: var(--oddlatch-cake); }
+
+.oddlatch-shimmer svg { fill: url(#oddlatch-rainbow); animation: oddlatch-shimmer 8s linear infinite; }
+.oddlatch-shimmer .oddlatch-mark-text { background: linear-gradient(90deg, #ff9ec7, #ffd98a, #9df0c0, #8fd0ff, #ff9ec7) 0 / 200% 100%; background-clip: text; color: transparent; animation: oddlatch-slide 6s linear infinite; }
+@keyframes oddlatch-shimmer { to { filter: hue-rotate(360deg); } }
+@keyframes oddlatch-slide { to { background-position: -200% 0; } }
+
+.oddlatch-today svg { animation: oddlatch-glow 2.4s ease-in-out infinite; }
 @keyframes oddlatch-glow {
-  from, to { filter: drop-shadow(0 0 2px rgb(255 200 40 / .6)); }
-  50% { filter: drop-shadow(0 0 3px #ffc828) drop-shadow(0 0 8px rgb(255 190 20 / .9)); }
+  from, to { filter: drop-shadow(0 0 2px var(--oddlatch-cake)); }
+  50% { filter: drop-shadow(0 0 3px var(--oddlatch-cake)) drop-shadow(0 0 8px var(--oddlatch-cake)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .oddlatch-gold svg { animation: none; filter: drop-shadow(0 0 4px #ffc828); }
+  .oddlatch-cake svg, .oddlatch-cake .oddlatch-mark-text { animation: none; }
+  .oddlatch-today svg { filter: drop-shadow(0 0 4px var(--oddlatch-cake)); }
 }
