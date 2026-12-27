@@ -75,6 +75,16 @@ var OddlatchWatched = (() => {
   // Takes and returns ids such as "film:2702".
   const whichWatched = (ids) => ask('productions', ids, 'watched');
 
+  // The films by this page's actor you have watched, if we already know all of them. Otherwise null.
+  async function savedFilms() {
+    const actor = location.pathname.match(/^\/actor\/([^/]+)\//)?.[1];
+    if (!actor) return null;
+    const { watched: store = {} } = await (globalThis.browser ?? globalThis.chrome).storage.local.get('watched');
+    const saved = store[actor];
+    const complete = saved && saved.user === username() && saved.count === officialCount() && saved.films.length >= saved.count;
+    return complete ? new Set(saved.films) : null;
+  }
+
   // Calls onChange whenever the answer changes. Returns { read } for the current state.
   async function track({ api, actor, grid, onChange }) {
     if (officialCount() === null) return null;
@@ -145,5 +155,5 @@ var OddlatchWatched = (() => {
     return { read };
   }
 
-  return { track, loadText, loadPage, username, ask, whichWatched };
+  return { track, loadText, loadPage, username, ask, whichWatched, savedFilms };
 })();
