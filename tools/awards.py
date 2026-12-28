@@ -18,17 +18,18 @@ GROUPS = {
     'cannes': ['Cannes Film Festival', 'Cannes Festival'],
     'actor': ['Actor Awards', 'Screen Actors Guild Awards', 'Screen Actors Guild Award', 'SAG Awards', 'Screen Actors Guild', 'SAG-AFTRA'],
 }
-WINS = '''SELECT DISTINCT ?award ?name ?film WHERE {
-  { SELECT DISTINCT ?award WHERE {
-      VALUES ?label { %s }
-      ?parent rdfs:label|skos:altLabel ?label .
-      { ?award wdt:P31|wdt:P279|wdt:P361|wdt:P1027 ?parent . }
-      UNION { ?award (wdt:P31|wdt:P279|wdt:P361)/(wdt:P31|wdt:P279|wdt:P361) ?parent . }
-  } }
-  { ?film p:P166 ?win . ?win ps:P166 ?award . FILTER NOT EXISTS { ?film wdt:P31 wd:Q5 . } }
-  UNION { ?win ps:P166 ?award ; pq:P1686 ?film . }
-  FILTER NOT EXISTS { ?win wikibase:rank wikibase:DeprecatedRank . }
+AWARDS = '''SELECT DISTINCT ?award ?name WHERE {
+  VALUES ?label { %s }
+  { ?parent rdfs:label ?label . } UNION { ?parent skos:altLabel ?label . }
+  %s
   ?award rdfs:label ?name . FILTER(LANG(?name) = "en")
+}'''
+LINKS = ['?award wdt:P31|wdt:P279|wdt:P361|wdt:P1027 ?parent .',
+         '?award wdt:P31|wdt:P279|wdt:P361 ?between . ?between wdt:P31|wdt:P279|wdt:P361 ?parent .']
+WINS = '''SELECT DISTINCT ?award ?film WHERE {
+  VALUES ?award { %s }
+  { ?film wdt:P166 ?award . FILTER NOT EXISTS { ?film wdt:P31 wd:Q5 . } }
+  UNION { ?win ps:P166 ?award ; pq:P1686 ?film . FILTER NOT EXISTS { ?win wikibase:rank wikibase:DeprecatedRank . } }
 }'''
 FILMS = '''SELECT ?film ?title ?letterboxd ?imdb (MIN(YEAR(?date)) AS ?year) WHERE {
   VALUES ?film { %s }
@@ -57,8 +58,14 @@ def ask(query):
 def main():
     wins = set()
     for group, names in GROUPS.items():
-        rows = ask(WINS % ' '.join(f'"{name}"@en' for name in names))
-        found = {(group, row['award'], row['name'], row['film']) for row in rows if re.fullmatch(r'Q\d+', row['film'])}
+        labels = ' '.join(f'"{name}"@en' for name in names)
+        awards = {row['award']: row['name'] for link in LINKS for row in ask(AWARDS % (labels, link))}
+        print(group, len(awards), 'possible categories')
+        found, listed = set(), sorted(awards)
+        for start in range(0, len(listed), 40):
+            rows = ask(WINS % ' '.join(f'wd:{award}' for award in listed[start:start + 40]))
+            found |= {(group, row['award'], awards[row['award']], row['film']) for row in rows if re.fullmatch(r'Q\d+', row['film'])}
+            time.sleep(1)
         print(group, len(found), 'wins in', len({award for _, award, _, _ in found}), 'categories')
         if not found:
             sys.exit('That is too few, so nothing was changed.')
