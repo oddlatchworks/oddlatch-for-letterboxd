@@ -1,98 +1,147 @@
-"""Collects the films that won major awards from Wikidata, one line per film and category."""
-import csv, io, json, os, re, sys, time, urllib.parse, urllib.request
+"""Collects Critics' Choice and Actor Award (SAG) winners from Wikipedia, one line per film and category."""
+import csv, json, os, re, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'data', 'awards-wikidata.csv')
 AGENT = 'OddlatchBot/1.0 (https://github.com/oddlatchworks/oddlatch-for-letterboxd)'
-OSCARS = 'https://raw.githubusercontent.com/datasets/academy-award-winners/main/data/films.csv'
-
-# Every name Wikidata may use for an award as a whole, or for whoever hands it out.
-GROUPS = {
-    'oscars': ['Academy Awards', 'Academy Award', 'Academy of Motion Picture Arts and Sciences'],
-    'globes': ['Golden Globes', 'Golden Globe Awards', 'Golden Globe Award', 'Golden Globe', 'Hollywood Foreign Press Association'],
-    'critics': ["Critics' Choice Awards", "Critics' Choice Movie Awards", "Critics' Choice Movie Award", "Critics' Choice Award",
-                "Critics’ Choice Movie Awards", 'Broadcast Film Critics Association Awards', 'Broadcast Film Critics Association Award',
-                'Broadcast Film Critics Association', 'Critics Choice Association'],
-    'bafta': ['British Academy Film Awards', 'British Academy Film Award', 'BAFTA Awards', 'BAFTA Award', 'BAFTA Film Awards',
-              'British Academy of Film and Television Arts'],
-    'cannes': ['Cannes Film Festival', 'Cannes Festival'],
-    'actor': ['Actor Awards', 'Screen Actors Guild Awards', 'Screen Actors Guild Award', 'SAG Awards', 'Screen Actors Guild', 'SAG-AFTRA'],
-}
-AWARDS = '''SELECT DISTINCT ?award ?name WHERE {
-  VALUES ?label { %s }
-  { ?parent rdfs:label ?label . } UNION { ?parent skos:altLabel ?label . }
-  %s
-  ?award rdfs:label ?name . FILTER(LANG(?name) = "en")
-}'''
-LINKS = ['?award wdt:P31|wdt:P279|wdt:P361|wdt:P1027 ?parent .',
-         '?award wdt:P31|wdt:P279|wdt:P361 ?between . ?between wdt:P31|wdt:P279|wdt:P361 ?parent .']
-WINS = '''SELECT DISTINCT ?award ?film WHERE {
-  VALUES ?award { %s }
-  { ?film wdt:P166 ?award . FILTER NOT EXISTS { ?film wdt:P31 wd:Q5 . } }
-  UNION { ?win ps:P166 ?award ; pq:P1686 ?film . FILTER NOT EXISTS { ?win wikibase:rank wikibase:DeprecatedRank . } }
-}'''
-FILMS = '''SELECT ?film ?title ?letterboxd ?imdb (MIN(YEAR(?date)) AS ?year) WHERE {
-  VALUES ?film { %s }
-  OPTIONAL { ?film wdt:P6127 ?letterboxd . }
-  OPTIONAL { ?film wdt:P345 ?imdb . }
-  OPTIONAL { ?film wdt:P577 ?date . }
-  OPTIONAL { ?film rdfs:label ?title . FILTER(LANG(?title) = "en") }
-} GROUP BY ?film ?title ?letterboxd ?imdb'''
+PAGES = {'critics': ["{} Critics' Choice Awards"], 'actor': ['{} Screen Actors Guild Awards', '{} Actor Awards']}
 
 
-def ask(query):
-    request = urllib.request.Request('https://query.wikidata.org/sparql', urllib.parse.urlencode({'query': query}).encode(),
-                                     {'User-Agent': AGENT, 'Accept': 'application/sparql-results+json'})
+def ask(url, **parameters):
+    request = urllib.request.Request(url, urllib.parse.urlencode(parameters).encode(), {'User-Agent': AGENT, 'Accept': 'application/json'})
     for wait in (30, 90, None):
         try:
             with urllib.request.urlopen(request, timeout=90) as answer:
-                rows = json.load(answer)['results']['bindings']
-                return [{name: cell['value'].rsplit('/entity/', 1)[-1] for name, cell in row.items()} for row in rows]
+                return json.load(answer)
         except (OSError, ValueError) as error:  # Includes timeouts and error pages.
-            print('Wikidata did not answer:', error)
+            print('No answer:', error)
             if wait is None:
                 raise
             time.sleep(wait)
 
 
-def main():
-    wins = set()
-    for group, names in GROUPS.items():
-        labels = ' '.join(f'"{name}"@en' for name in names)
-        awards = {row['award']: row['name'] for link in LINKS for row in ask(AWARDS % (labels, link))}
-        print(group, len(awards), 'possible categories')
-        found, listed = set(), sorted(awards)
-        for start in range(0, len(listed), 40):
-            rows = ask(WINS % ' '.join(f'wd:{award}' for award in listed[start:start + 40]))
-            found |= {(group, row['award'], awards[row['award']], row['film']) for row in rows if re.fullmatch(r'Q\d+', row['film'])}
+def wikipedia(titles, **parameters):
+    """Every page found, and the name each title we asked for leads to."""
+    pages, names = {}, {}
+    for start in range(0, len(titles), 50):
+        more = {}
+        while True:
+            answer = ask('https://en.wikipedia.org/w/api.php', action='query', format='json', formatversion=2, redirects=1,
+                         titles='|'.join(titles[start:start + 50]), **parameters, **more)
+            for step in ('normalized', 'redirects'):
+                names.update({change['from']: change['to'] for change in answer['query'].get(step, [])})
+            for page in answer['query'].get('pages', []):
+                if not page.get('missing'):
+                    pages.setdefault(page['title'], {}).update(page)
+            more = answer.get('continue')
             time.sleep(1)
-        print(group, len(found), 'wins in', len({award for _, award, _, _ in found}), 'categories')
-        if not found:
-            sys.exit('That is too few, so nothing was changed.')
-        wins |= found
+            if not more:
+                break
+    return pages, names
 
-    # Our list of Oscar winners has no film addresses, so those films are looked up as well.
-    with urllib.request.urlopen(urllib.request.Request(OSCARS, headers={'User-Agent': AGENT}), timeout=60) as answer:
-        oscars = {row['film_id'] for row in csv.DictReader(io.StringIO(answer.read().decode('utf-8')))}
-    wins |= {('oscar-list', '', '', film) for film in oscars if re.fullmatch(r'Q\d+', film)}
 
-    ids = sorted({film for *_, film in wins}, key=lambda film: int(film[1:]))
-    details = {}
+def clean(text):
+    text = re.sub(r'<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>', '', text, flags=re.S)
+    text = re.sub(r'\[\[(File|Image):(\[\[.*?\]\]|[^\[\]])*\]\]', '', text)
+    text = re.sub(r'\{\{(?:nowrap|nobold|small|no wrap|nobreak)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}', r'\1', text, flags=re.I)
+    for _ in range(4):
+        text = re.sub(r'\{\{[^{}]*\}\}', '', text)
+    return re.sub(r'<br\s*/?>', '\n', text, flags=re.I)
+
+
+def plain(text):
+    text = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', text)
+    return re.sub(r'\s+', ' ', re.sub(r"'{2,}|<[^>]+>|&nbsp;", ' ', text)).strip(' :')
+
+
+def cell(text):
+    """A table cell without the settings in front of it."""
+    return re.sub(r'^[^\[{|]*\|(?!\|)', '', text)
+
+
+def winners(text):
+    """Yields (section, category, line) for every winner on a ceremony's page."""
+    section = category = ''
+    headers, column, in_header, table = [], 0, False, False
+    for line in clean(text).split('\n'):
+        line = line.strip()
+        heading = re.fullmatch(r'(={2,})\s*(.*?)\s*\1', line)
+        if heading:
+            section, category = plain(heading[2]), ''
+        elif line.startswith('{|'):
+            headers, column, in_header, table = [], 0, False, True
+        elif line.startswith('|}'):
+            table = False
+        elif line.startswith('|-'):
+            column, in_header = 0, False
+        elif table and line.startswith('!'):
+            if not in_header:
+                headers, in_header = [], True
+            headers += [plain(cell(part)) for part in line[1:].split('!!')]
+        elif table and line.startswith('|') and not line.startswith('|+'):
+            for part in line[1:].split('||'):
+                category = headers[column] if column < len(headers) else ''
+                column += 1
+                if "'''" in cell(part):
+                    yield section, category, cell(part)
+        elif re.match(r"\*+\s*'''[^\[\]']*'''\s*:?\s*$", line):  # "Best Actor:" with the winner on the next line.
+            category = plain(line.lstrip('*'))
+        elif line.startswith('*') and (table and "'''" in line or not table and category):
+            yield section, category, line.lstrip('* ')
+
+
+def films(line, links):
+    """The film titles in a line. Titles are in italics and usually link to their page."""
+    line = line.replace("'''''", "''").replace("'''", '')
+    for part in re.findall(r"''(.+?)''", line):
+        linked = [link.split('#')[0] for link in re.findall(r'\[\[([^|\]]+)', part)]
+        yield from linked or [links.get(plain(part), '?' + plain(part))]
+
+
+def main():
+    rows = []
+    for group, names in PAGES.items():
+        wanted = {}
+        for number in range(1, 61):
+            ending = 'th' if 10 < number % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(number % 10, 'th')
+            wanted.update({name.format(f'{number}{ending}'): number for name in names})
+        pages, redirects = wikipedia(list(wanted), prop='revisions', rvprop='content', rvslots='main')
+        done = set()
+        for title, number in wanted.items():
+            page = pages.get(redirects.get(title, title))
+            if not page or page['title'] in done or 'revisions' not in page:
+                continue
+            done.add(page['title'])
+            text = page['revisions'][0]['slots']['main']['content']
+            links = {plain(shown or target): target.split('#')[0] for target, shown in re.findall(r"''\[\[([^|\]]+)(?:\|([^\]]*))?\]\]''", text)}
+            found = [(group, number, section, category, film, plain(line)[:160])
+                     for section, category, line in winners(text) for film in films(line, links)]
+            print(page['title'], len(found))
+            rows += found
+
+    titles = sorted({row[4] for row in rows if not row[4].startswith('?')})
+    pages, redirects = wikipedia(titles, prop='pageprops', ppprop='wikibase_item')
+    items = {}
+    for title in titles:
+        target = redirects.get(title, title)
+        page = pages.get(redirects.get(target, target))
+        if page:
+            items[title] = page.get('pageprops', {}).get('wikibase_item')
+    ids = sorted({item for item in items.values() if item})
+    imdb = {}
     for start in range(0, len(ids), 300):
-        for row in ask(FILMS % ' '.join(f'wd:{film}' for film in ids[start:start + 300])):
-            film = details.setdefault(row['film'], {'title': set(), 'year': set(), 'letterboxd': set(), 'imdb': set()})
-            for name, values in film.items():
-                if row.get(name):
-                    values.add(row[name])
+        query = 'SELECT ?film ?imdb { VALUES ?film { %s } ?film wdt:P345 ?imdb }' % ' '.join(f'wd:{item}' for item in ids[start:start + 300])
+        for row in ask('https://query.wikidata.org/sparql', query=query, format='json')['results']['bindings']:
+            imdb.setdefault(row['film']['value'].rsplit('/', 1)[-1], set()).add(row['imdb']['value'])
         time.sleep(1)
-    print(len(ids), 'films,', sum(bool(film['letterboxd']) for film in details.values()), 'with a Letterboxd address')
+    print(len(rows), 'wins,', len(titles), 'titles,', len(imdb), 'with an IMDb number')
+    if len(rows) < 500:
+        sys.exit('That is too few, so nothing was changed.')
 
     with open(DATA, 'w', encoding='utf-8', newline='') as file:
         out = csv.writer(file, lineterminator='\n')
-        out.writerow(['group', 'award', 'name', 'film', 'title', 'year', 'letterboxd', 'imdb'])
-        for group, award, name, film in sorted(wins):
-            known = details.get(film, {})
-            out.writerow([group, award, name, film, *('|'.join(sorted(known.get(field, ()))) for field in ('title', 'year', 'letterboxd', 'imdb'))])
+        out.writerow(['group', 'ceremony', 'section', 'category', 'film', 'imdb', 'line'])
+        out.writerows([*row[:5], ' '.join(sorted(imdb.get(items.get(row[4]), ()))), row[5]] for row in rows)
 
 
 if __name__ == '__main__':
