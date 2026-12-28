@@ -73,6 +73,7 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 
 ![Parasite with its age, Criterion number, award wins, list of Oscars and length in hours and minutes](images/film-pages.png)
 
+- **Age rating.** See a film's age rating in your country beside its year, such as PG-13 in the USA or 15 in the UK. It goes by your browser's language, and you can pick another country in the settings. If a film has no rating there, you see the American one, marked USA. The ratings come from the film's own Releases tab, so nothing is looked up.
 - **Award wins.** See how many Oscars, Golden Globes, Critics' Choice, BAFTA, Cannes and Actor Awards a film won, and its Razzies for the worst films, under its poster. Point at an icon to see what for, with a top prize in gold. New winners are downloaded once a week in awards season (January to June) and once a month after that, and [the sources are listed here](data/awards-sources.md).
 - **Criterion spine number.** See a film's number in the Criterion Collection, under its poster. Films that only come in a box set show the number of the set. Click it to open the film on criterion.com. The list comes from Wikidata, and new numbers are downloaded once a week.
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.

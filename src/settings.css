@@ -38,3 +38,9 @@
 .oddlatch-settings .oddlatch-setting-options button:hover { background: #456; color: #fff; }
 .oddlatch-settings .oddlatch-setting-options button[aria-pressed="true"] { background: #567; color: #fff; }
 .oddlatch-settings .oddlatch-setting-options button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.oddlatch-settings .oddlatch-setting-menu {
+  display: block; box-sizing: border-box; width: 100%; height: 30px; margin: 0; padding: 0 8px;
+  border: 0; border-radius: 3px; background: #2c3440; color: #fff; font-family: inherit; font-size: 13px; cursor: pointer;
+}
+.oddlatch-settings .oddlatch-setting-menu:hover { background: #456; }
+.oddlatch-settings .oddlatch-setting-menu:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }

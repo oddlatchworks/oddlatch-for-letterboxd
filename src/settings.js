@@ -16,13 +16,34 @@ var OddlatchSettings = (() => {
       switches.forEach((row, id) => row.setAttribute('aria-checked', String(features[id])));
       for (const { id, choice, buttons } of choices) {
         buttons.parentElement.hidden = !features[id];
+        if (buttons.localName === 'select') {
+          buttons.value = features[choice.id];
+          continue;
+        }
         for (const button of buttons.children) {
           button.setAttribute('aria-pressed', String(button.dataset.value === features[choice.id]));
         }
       }
     };
     // The buttons under a switch that pick between styles. They only show while it is on.
+    // Too many styles for buttons go in a menu.
     function addChoice({ id, name, choice }, row) {
+      const save = (value) => OddlatchFeatures.set(choice.id, value)
+        .catch((error) => console.warn('Oddlatch could not save that setting:', error));
+      const place = (buttons) => {
+        const box = make('div', 'oddlatch-setting-choice');
+        box.append(buttons);
+        row.after(box);
+        choices.push({ id, choice, buttons });
+      };
+      if (choice.options.length > 5) {
+        const menu = make('select', 'oddlatch-setting-menu');
+        menu.setAttribute('aria-label', `${name} options`);
+        menu.append(...choice.options.map(([value, text]) => new Option(text, value)));
+        menu.addEventListener('change', () => save(menu.value));
+        place(menu);
+        return;
+      }
       const buttons = make('span', 'oddlatch-setting-options');
       buttons.setAttribute('role', 'group');
       buttons.setAttribute('aria-label', `${name} options`);
@@ -30,16 +51,10 @@ var OddlatchSettings = (() => {
         const button = make('button', '', text);
         button.type = 'button';
         button.dataset.value = value;
-        button.addEventListener('click', () => {
-          OddlatchFeatures.set(choice.id, value)
-            .catch((error) => console.warn('Oddlatch could not save that setting:', error));
-        });
+        button.addEventListener('click', () => save(value));
         buttons.append(button);
       }
-      const box = make('div', 'oddlatch-setting-choice');
-      box.append(buttons);
-      row.after(box);
-      choices.push({ id, choice, buttons });
+      place(buttons);
     }
     const byName = (a, b) => a.localeCompare(b, 'en');
 

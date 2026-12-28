@@ -4,9 +4,32 @@
 var OddlatchFeatures = (() => {
   // After an update, open pages still hold what the last version added, and none of it works
   // any more. This script runs first, so it clears that away.
-  const ADDED = ['browse', 'card', 'collection', 'crew', 'editor', 'editor-preview', 'follows', 'header',
+  const ADDED = ['browse', 'card', 'certificate', 'collection', 'crew', 'editor', 'editor-preview', 'follows', 'header',
     'marks', 'note', 'pages', 'panel', 'picker', 'ratings', 'runtime', 'search', 'switch'];
   document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
+
+  // Countries that rate films, by the names Letterboxd uses in the Releases tab.
+  const COUNTRIES = {
+    AR: 'Argentina', AT: 'Austria', AU: 'Australia', BE: 'Belgium', BG: 'Bulgaria', BR: 'Brazil', CA: 'Canada', CH: 'Switzerland',
+    CL: 'Chile', CO: 'Colombia', CZ: 'Czechia', DE: 'Germany', DK: 'Denmark', EE: 'Estonia', ES: 'Spain', FI: 'Finland', FR: 'France',
+    GB: 'UK', GR: 'Greece', HK: 'Hong Kong', HU: 'Hungary', ID: 'Indonesia', IE: 'Ireland', IL: 'Israel', IN: 'India', IS: 'Iceland',
+    IT: 'Italy', JP: 'Japan', KR: 'South Korea', LT: 'Lithuania', LV: 'Latvia', MX: 'Mexico', MY: 'Malaysia', NL: 'Netherlands',
+    NO: 'Norway', NZ: 'New Zealand', PE: 'Peru', PH: 'Philippines', PL: 'Poland', PT: 'Portugal', RO: 'Romania', RU: 'Russia',
+    SE: 'Sweden', SG: 'Singapore', SK: 'Slovakia', TH: 'Thailand', TR: 'Turkey', TW: 'Taiwan', UA: 'Ukraine', US: 'USA',
+    VN: 'Vietnam', ZA: 'South Africa',
+  };
+
+  // The country in the browser's language setting: en-GB is the UK. A plain "de" counts as Germany.
+  function homeCountry() {
+    const locale = new Intl.Locale(navigator.language);
+    const region = locale.region ?? locale.maximize().region;
+    return region in COUNTRIES ? region : 'US';
+  }
+
+  // The name of the country picked in the settings.
+  function country({ ageRatingCountry }) {
+    return COUNTRIES[ageRatingCountry] ?? COUNTRIES[homeCountry()];
+  }
 
   const LIST = [
     { id: 'hoverLabel', group: 'Actor pages', name: 'Hover label',
@@ -44,6 +67,10 @@ var OddlatchFeatures = (() => {
       about: 'See a film\'s number in the Criterion Collection, under its poster. Click it to open the film on criterion.com. New numbers are downloaded once a week.' },
     { id: 'linkColors', group: 'Film pages', name: 'Link colors',
       about: 'Show the IMDb and TMDB links in their own colors, on film pages and on cast and crew pages, and the flag for reporting a film in red.' },
+    { id: 'ageRating', group: 'Film pages', name: 'Age rating',
+      about: 'See a film\'s age rating in your country beside its year, such as PG-13 in the USA or 15 in the UK. If it has none there, you see the American one, marked USA. Automatic goes by your browser\'s language.',
+      choice: { id: 'ageRatingCountry', options: [['auto', `Automatic (${COUNTRIES[homeCountry()]})`],
+        ...Object.entries(COUNTRIES).sort(([, a], [, b]) => a.localeCompare(b, 'en'))] } },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
     { id: 'searchSuggestions', group: 'Header', name: 'Search suggestions',
@@ -99,5 +126,5 @@ var OddlatchFeatures = (() => {
     });
   }
 
-  return { LIST, load, set, watch };
+  return { LIST, country, load, set, watch };
 })();

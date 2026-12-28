@@ -1,0 +1,9 @@
+/* A small box like the one ratings come in on posters and discs. */
+.oddlatch-certificate.oddlatch-certificate {
+  position: relative; display: inline-block; box-sizing: border-box; margin: 0 2px 0 8px; padding: 0 5px;
+  border: 1px solid #678; border-radius: 3px; color: #9ab; cursor: default; vertical-align: middle;
+  font: 700 11px/16px Graphik-Semibold-Web, "Helvetica Neue", Arial, sans-serif; letter-spacing: .02em; white-space: nowrap;
+}
+.oddlatch-certificate.oddlatch-certificate:is(:hover, :focus-visible) { border-color: #9ab; color: #fff; }
+.oddlatch-certificate:focus-visible { outline: 2px solid #9ab; outline-offset: 2px; }
+.oddlatch-certificate .oddlatch-tip { letter-spacing: 0; text-shadow: none; }
