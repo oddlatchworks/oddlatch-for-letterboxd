@@ -44,6 +44,12 @@ When you open a film page and a week has passed (a month for award winners from 
 
 Oddlatch does not contact any other website.
 
+## How your data is used
+
+What Oddlatch reads and stores is used only to run the features you see on Letterboxd. It is never sold, never used for ads or to judge credit, and never passed to anyone except Letterboxd itself, as described above. The developer can't see any of it.
+
+Oddlatch's use of this information complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/policies), including the Limited Use requirements.
+
 ## Permissions
 
 - **Storage:** saves the items listed above.

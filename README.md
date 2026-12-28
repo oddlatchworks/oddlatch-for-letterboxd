@@ -4,11 +4,11 @@ Oddlatch adds the small things Letterboxd is missing, each with its own on and o
 
 It started with actor pages. They list everything a person is credited in, including documentaries, archive footage and behind-the-scenes shorts, which can keep you from ever reaching 100% of a filmography. Oddlatch sorts those out and shows your real progress.
 
-Oddlatch is in early development. It works in Firefox, Chrome, Edge and Brave.
+Oddlatch works in Firefox, Chrome, Edge and Brave.
 
 ## Install
 
-Oddlatch is not in the browser stores yet, so for now you load it by hand. It takes about a minute, on a computer.
+Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you load it by hand. It takes about a minute, on a computer.
 
 ### Chrome, Edge or Brave
 
