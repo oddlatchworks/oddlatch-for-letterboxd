@@ -137,7 +137,7 @@ def winners(text):
             for part in line[1:].split('||'):
                 category = headers[column] if column < len(headers) else ''
                 column += 1
-                if headers[:1] == ['Category'] and headers[-1] in ('Recipient', 'Nominees'):  # The Razzies name the category in the first column.
+                if {'Recipient', 'Nominees'} & set(headers[1:]):  # The Razzies name the category in the first column.
                     if column == 1 and "'''" in cell(part) and "''" not in cell(part).replace("'''", ''):
                         label = plain(cell(part))
                         continue
