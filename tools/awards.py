@@ -1,4 +1,4 @@
-"""Builds the list of award-winning films. GitHub runs this every week.
+"""Builds the list of award-winning films. GitHub runs this every week in awards season, and every month after that.
 
 New wins are added on their own. A win that is gone from the sources is kept and goes in report.md
 for a person to check. Removals listed in data/awards-checked.txt have been approved.

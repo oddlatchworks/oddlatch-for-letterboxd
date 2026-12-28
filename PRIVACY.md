@@ -27,7 +27,7 @@ When you open someone's Following or Followers page, or your own Following page,
 
 When you type in the search bar at the top, Oddlatch sends what you type to Letterboxd's own film lookup to get suggestions. They are forgotten when you leave the page.
 
-When you open a film page and a week has passed, it downloads the latest lists of award winners and Criterion spine numbers from Oddlatch's public project on GitHub (raw.githubusercontent.com). It downloads the whole lists, so GitHub does not learn which film you opened, and nothing from your Letterboxd account is sent. As with any download, GitHub can see your IP address and browser version. Firefox also includes the random ID it gave Oddlatch on your computer. Turn off **Award wins** and **Criterion spine number** in the settings and this never happens.
+When you open a film page and a week has passed (a month for award winners from July to December), it downloads the latest lists of award winners and Criterion spine numbers from Oddlatch's public project on GitHub (raw.githubusercontent.com). It downloads the whole lists, so GitHub does not learn which film you opened, and nothing from your Letterboxd account is sent. As with any download, GitHub can see your IP address and browser version. Firefox also includes the random ID it gave Oddlatch on your computer. Turn off **Award wins** and **Criterion spine number** in the settings and this never happens.
 
 Oddlatch does not contact any other website.
 

@@ -8,7 +8,7 @@ api.action.onClicked.addListener(async (tab) => {
   }
 });
 
-// Film pages ask for these when a week has passed. Each download is the whole
+// Film pages ask for these when a week or a month has passed. Each download is the whole
 // list, so GitHub never learns which film you opened.
 const PROJECT = 'https://raw.githubusercontent.com/oddlatchworks/oddlatch-for-letterboxd/main/data/';
 const DAY = 24 * 60 * 60 * 1000;
@@ -17,6 +17,12 @@ const LISTS = {
   criterion: { file: 'criterion.txt', lines: 1400, shape: /^[1-9]\d{0,4}\*? [a-z0-9-]{1,200}( \d{1,9})?$/ },
 };
 const updating = {};
+
+// Awards are given out from January to June, so after that a check a month is enough.
+function nextCheck(name, now = new Date()) {
+  if (name !== 'awards' || now.getUTCMonth() < 6) return now.getTime() + 7 * DAY;
+  return Math.min(now.getTime() + 30 * DAY, Date.UTC(now.getUTCFullYear() + 1, 0, 1));
+}
 
 async function update(name) {
   const { file, lines: least, shape, needs } = LISTS[name];
@@ -30,7 +36,7 @@ async function update(name) {
   const list = (await response.text()).trim();
   const lines = list.split('\n');
   if (lines.length < least || lines.length > 20000 || !lines.every((line) => shape.test(line)) || (needs && !needs.test(list))) throw new Error('The list is not complete');
-  await api.storage.local.set({ [name]: { list: `\n${list}\n`, next: Date.now() + 7 * DAY } });
+  await api.storage.local.set({ [name]: { list: `\n${list}\n`, next: nextCheck(name) } });
 }
 
 api.runtime.onMessage.addListener((message) => {

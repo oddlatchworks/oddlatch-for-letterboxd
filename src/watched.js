@@ -67,8 +67,9 @@ var OddlatchWatched = (() => {
         : fetch(url, plain));
       if (!response.ok) throw new Error(`The lookup answered ${response.status}`);
       const reply = JSON.parse(await response.text());
-      if (!reply.result || !Array.isArray(reply[answer])) throw new Error('The lookup gave an unexpected answer');
-      reply[answer].forEach((id) => found.add(id));
+      const matches = reply[answer] ?? []; // Letterboxd leaves the list out when nothing matches.
+      if (!reply.result || !Array.isArray(matches)) throw new Error('The lookup gave an unexpected answer');
+      matches.forEach((id) => found.add(id));
     }
     return found;
   }

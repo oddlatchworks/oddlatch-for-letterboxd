@@ -1,7 +1,7 @@
-// Lists that ship with Oddlatch and are renewed once a week from its GitHub project.
+// Lists that ship with Oddlatch and are renewed regularly from its GitHub project.
 var OddlatchList = (() => {
   const api = globalThis.browser ?? globalThis.chrome;
-  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const LONGEST = 31 * 24 * 60 * 60 * 1000;
 
   // `use` is called whenever a newer list than the built-in one is there.
   // The background script downloads it, because it can do so without involving Letterboxd's page.
@@ -12,7 +12,7 @@ var OddlatchList = (() => {
     const { [name]: saved } = await api.storage.local.get(name);
     use(saved?.list);
     const wait = (saved?.next ?? 0) - Date.now();
-    const due = wait <= 0 || wait > WEEK; // A longer wait means the computer's clock was wrong.
+    const due = wait <= 0 || wait > LONGEST; // A longer wait means the computer's clock was wrong.
     if (due && (await OddlatchFeatures.load())[name]) await api.runtime.sendMessage({ update: name });
   }
 

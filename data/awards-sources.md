@@ -1,6 +1,6 @@
 # Where the award winners come from
 
-`tools/awards.py` builds `awards.txt` from these sources every week.
+`tools/awards.py` builds `awards.txt` from these sources every week from January to June, and every month from July to December.
 
 | Awards | Source | License |
 |---|---|---|
