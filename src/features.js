@@ -27,6 +27,8 @@ var OddlatchFeatures = (() => {
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
     { id: 'anniversary', group: 'Film pages', name: 'Release anniversary',
       about: 'See how many years ago a film came out, under its poster. The cake changes color for big anniversaries and glows on the day.' },
+    { id: 'awards', group: 'Film pages', name: 'Award wins',
+      about: 'See how many Oscars, Golden Globes, Critics\' Choice, BAFTA, Cannes and Actor Awards a film won, under its poster. Point at an icon to see what for, with a top prize in gold. New winners are downloaded once a week.' },
     { id: 'criterion', group: 'Film pages', name: 'Criterion spine number',
       about: 'See a film\'s number in the Criterion Collection, under its poster. Click it to open the film on criterion.com. New numbers are downloaded once a week.' },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
