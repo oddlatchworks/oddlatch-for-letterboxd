@@ -10,9 +10,9 @@ Everything below is saved in your browser's extension storage and never sent any
 - Films you moved in or out of performances
 - Roles and documentary checks for actors you have opened, so they are not looked up again
 - Your Letterboxd username and which of an actor's films you have watched, used to work out your completion
-- The latest list of Criterion spine numbers, which is the same for everyone
+- The latest lists of award winners and Criterion spine numbers, which are the same for everyone
 
-The count you last clicked for an actor is remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
+The count you last clicked for an actor is remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
 
 ## What it loads
 
@@ -27,11 +27,11 @@ When you open someone's Following or Followers page, or your own Following page,
 
 When you type in the search bar at the top, Oddlatch sends what you type to Letterboxd's own film lookup to get suggestions. They are forgotten when you leave the page.
 
-When you open a film page and a week has passed, it downloads the latest list of Criterion spine numbers from Oddlatch's public project on GitHub (raw.githubusercontent.com). It downloads the whole list, so GitHub does not learn which film you opened, and nothing from your Letterboxd account is sent. As with any download, GitHub can see your IP address and browser version. Firefox also includes the random ID it gave Oddlatch on your computer. Turn off **Criterion spine number** in the settings and this never happens.
+When you open a film page and a week has passed, it downloads the latest lists of award winners and Criterion spine numbers from Oddlatch's public project on GitHub (raw.githubusercontent.com). It downloads the whole lists, so GitHub does not learn which film you opened, and nothing from your Letterboxd account is sent. As with any download, GitHub can see your IP address and browser version. Firefox also includes the random ID it gave Oddlatch on your computer. Turn off **Award wins** and **Criterion spine number** in the settings and this never happens.
 
 Oddlatch does not contact any other website.
 
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length and the release date on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
