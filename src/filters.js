@@ -260,7 +260,10 @@
   (async () => {
     const address = readAddress();
     const panel = document.querySelector(PANEL);
-    if (!address || !panel) return;
+    if (!address || !panel) {
+      OddlatchBusy.hide();
+      return;
+    }
     const title = `Filter this ${isWatchlist ? 'watchlist' : 'list'}`;
     let card = null;
     keepFilters(address);
@@ -280,10 +283,14 @@
             return filter ? buildFilter(address, filter) : runtime.box;
           }));
         (document.querySelector('.oddlatch-picker') ?? panel).after(card);
-        runtime.start?.();
+        if (runtime.start) runtime.start();
+        else OddlatchBusy.hide();
       }
     };
     OddlatchFeatures.watch(apply);
     apply(await OddlatchFeatures.load());
-  })().catch((error) => console.warn('Oddlatch could not add the list filters:', error));
+  })().catch((error) => {
+    OddlatchBusy.hide();
+    console.warn('Oddlatch could not add the list filters:', error);
+  });
 })();

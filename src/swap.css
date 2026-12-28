@@ -1,0 +1,19 @@
+/* While the Runtime filter works, the films fade and a message says so. It waits a moment, so quick ones don't flash. */
+.oddlatch-busy [data-item-slug][data-item-link][data-item-name]:not(aside *, .sidebar *, header *, .oddlatch-picker *) { opacity: .15; }
+.oddlatch-wait {
+  position: fixed; inset: 0; width: fit-content; height: fit-content; margin: auto; z-index: 9999; display: grid; justify-items: center; box-sizing: border-box; min-width: 230px;
+  padding: 18px 26px; border: 1px solid #456; border-radius: 6px; background: #1c2228; box-shadow: 0 6px 28px rgb(0 0 0 / .6);
+  color: #9ab; font: 400 13px/20px Graphik-Regular-Web, "Helvetica Neue", Arial, sans-serif; text-align: center; pointer-events: none;
+  animation: oddlatch-wait .2s .25s both;
+}
+.oddlatch-wait b { color: #fff; font-size: 16px; font-weight: 600; line-height: 24px; }
+.oddlatch-wait span { min-height: 20px; font-variant-numeric: tabular-nums; }
+.oddlatch-wait i { display: flex; gap: 6px; margin-bottom: 10px; }
+.oddlatch-wait i::before, .oddlatch-wait i::after, .oddlatch-wait i u {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; background: #00e054; animation: oddlatch-dot 1.2s .15s ease-in-out infinite;
+}
+.oddlatch-wait i::before { background: #ff8000; animation-delay: 0s; }
+.oddlatch-wait i::after { background: #40bcf4; animation-delay: .3s; }
+@keyframes oddlatch-wait { from { opacity: 0; } }
+@keyframes oddlatch-dot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oddlatch-wait i::before, .oddlatch-wait i::after, .oddlatch-wait i u { animation: none; } }

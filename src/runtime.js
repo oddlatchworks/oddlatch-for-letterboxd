@@ -9,6 +9,7 @@ var OddlatchRuntime = (() => {
   const FOUND = 'oddlatch-runtime-found';
   const KEEP = 10 * 60e3; // The list may change, so what was found is looked up again after this.
   const VIEW = 'oddlatch-runtime-view';
+  const SCROLL = 'oddlatch-runtime-scroll'; // How far down you were when another page had to load.
   const SMALL = 10; // Pages. Picking a range on a longer list sorts it by length, which is quicker.
   const ONE_PAGE = 100; // Films on a page of gathered films.
   const AT_ONCE = 3; // Pages loaded at the same time.
@@ -184,7 +185,7 @@ var OddlatchRuntime = (() => {
           }
           tiles.push(boxOf(films[place]).outerHTML);
         }
-        tell(`Gathering these films… ${tiles.length} of ${wanted}`);
+        tell(`Gathering ${tiles.length} of ${wanted}`);
         return tiles.length === wanted && number * ONE_PAGE >= found.count;
       },
     );
@@ -236,6 +237,8 @@ var OddlatchRuntime = (() => {
       element.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey) return;
         event.preventDefault();
+        OddlatchBusy.show();
+        scrollTo(0, 0); // Or the next page would start at the bottom.
         history.pushState(null, '', element.href);
         location.reload();
       });
@@ -274,11 +277,17 @@ var OddlatchRuntime = (() => {
     setRange(found);
   }
 
-  function stop() {
+  // Shows every film on this page again.
+  function reset() {
     document.querySelector('.oddlatch-runtime')?.remove();
     document.querySelectorAll('.oddlatch-out').forEach((element) => element.classList.remove('oddlatch-out'));
     document.querySelector('.oddlatch-pages')?.remove();
     delete globalThis.OddlatchListRange;
+    OddlatchBusy.hide();
+  }
+
+  function stop() {
+    reset();
     sessionStorage.removeItem(VIEW);
     if (globalThis.OddlatchSwapped) location.reload(); // Brings back the films that were on this page.
   }
@@ -290,15 +299,43 @@ var OddlatchRuntime = (() => {
     const back = now?.before !== undefined && sortOf(address) === 'by/shortest/';
     const clear = now && { href: back ? `${plain(address)}${now.before}` : `${address.base}${address.rest}`, title: 'Show any length' };
     const { box, menu } = frame({ id: 'runtime', name: 'Runtime', value: now ? label(now.range) : null, clear });
-    if (clear) box.querySelector('.oddlatch-filter-clear').addEventListener('click', () => sessionStorage.removeItem(RANGE));
+    // Builds this row again for what is picked now, and applies it without loading the page.
+    function redraw() {
+      reset();
+      const row = build(address, frame);
+      box.replaceWith(row.box);
+      row.start?.();
+    }
+    function leave(go) {
+      OddlatchBusy.show();
+      save(SCROLL, scrollY);
+      go();
+    }
+    if (clear) {
+      box.querySelector('.oddlatch-filter-clear').addEventListener('click', (event) => {
+        sessionStorage.removeItem(RANGE);
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (clear.href !== location.pathname || globalThis.OddlatchSwapped) return;
+        event.preventDefault();
+        redraw();
+      });
+    }
 
     function use(range) {
       const stay = directionOf(address) || lastPageHere() <= SMALL;
       const path = stay ? `${address.base}${address.rest}` : sorted(address);
       const before = stay ? (back ? now.before : undefined) : sortOf(address);
       save(RANGE, { list: listOf(address), range, before });
-      if (path === location.pathname) location.reload();
-      else location.assign(path);
+      const view = load(VIEW);
+      if (path !== location.pathname) leave(() => location.assign(path));
+      else if (view?.path === path && view.range === range.join('-') && view.tiles[1] && Date.now() - view.at < KEEP) {
+        leave(() => (location.hash ? location.assign(path) : location.reload())); // Gathered before, so they are ready.
+      } else {
+        sessionStorage.removeItem(VIEW);
+        if (location.hash) history.replaceState(null, '', path);
+        if (globalThis.OddlatchSwapped) globalThis.OddlatchSwapped = -1; // The films here are from another range.
+        redraw();
+      }
     }
 
     const rows = make('div', 'oddlatch-filter-rows');
@@ -341,10 +378,10 @@ var OddlatchRuntime = (() => {
 
     async function start() {
       const path = `${address.base}${address.rest}`;
-      const status = make('p', 'oddlatch-filter-note', 'Finding these films…');
-      status.setAttribute('role', 'status');
-      box.append(status);
-      const tell = (text) => { status.textContent = text; };
+      const tell = (text) => { if (box.isConnected) OddlatchBusy.show(text); };
+      tell('Finding these films…');
+      const before = load(SCROLL);
+      if (before && !scrollY) scrollTo(0, before);
       try {
         const found = await find(address, now.range, tell);
         if (!box.isConnected) return; // Turned off while it was looking.
@@ -367,11 +404,15 @@ var OddlatchRuntime = (() => {
           location.replace(found.first > 1 ? `${path}page/${found.first}/` : path);
           return;
         } else show(now.range, found);
-        status.remove();
       } catch (error) {
+        if (!box.isConnected) return;
         console.warn('Oddlatch could not filter by length:', error);
-        status.textContent = 'That didn’t work, so every film is still here. Reload the page to try again.';
+        const problem = make('p', 'oddlatch-filter-note', 'That didn’t work, so every film is still here. Reload the page to try again.');
+        problem.setAttribute('role', 'status');
+        box.append(problem);
       }
+      sessionStorage.removeItem(SCROLL);
+      OddlatchBusy.hide();
     }
     return { box, start: now ? start : null };
   }
