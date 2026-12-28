@@ -4,11 +4,28 @@ Oddlatch adds the small things Letterboxd is missing, each with its own on and o
 
 It started with actor pages. They list everything a person is credited in, including documentaries, archive footage and behind-the-scenes shorts, which can keep you from ever reaching 100% of a filmography. Oddlatch sorts those out and shows your real progress.
 
-Oddlatch is in early development. It works in Firefox today, and a Chrome version is planned.
+Oddlatch is in early development. It works in Firefox, Chrome, Edge and Brave.
 
 ## Install
 
-Oddlatch is not in the Firefox store yet, so for now you load it by hand. It takes about a minute, and you need Firefox 142 or newer on a computer.
+Oddlatch is not in the browser stores yet, so for now you load it by hand. It takes about a minute, on a computer.
+
+### Chrome, Edge or Brave
+
+1. **[Download oddlatch-chrome.zip](https://github.com/oddlatchworks/oddlatch-for-letterboxd/releases/latest/download/oddlatch-chrome.zip)** and extract it. Put the `oddlatch-chrome` folder somewhere it can stay, such as Documents.
+2. Open a new tab, paste `chrome://extensions` into the address bar and press Enter.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the `oddlatch-chrome` folder.
+5. Open [Letterboxd](https://letterboxd.com). The Oddlatch icon is in the menu at the top.
+
+**Good to know**
+
+- Oddlatch stays installed when you close the browser. If you move or delete the folder, it stops working.
+- To update, download the zip again, replace the files in the folder with the new ones, and click the reload arrow on the Oddlatch card in `chrome://extensions`. Your settings are kept.
+- If the browser says the manifest file is missing, choose the folder that has `manifest.json` directly inside it.
+- You need version 121 or newer.
+
+### Firefox
 
 1. **[Download oddlatch.zip](https://github.com/oddlatchworks/oddlatch-for-letterboxd/releases/latest/download/oddlatch.zip)** and leave it zipped.
 2. Open a new tab, paste `about:debugging#/runtime/this-firefox` into the address bar and press Enter.
@@ -20,6 +37,7 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 - Firefox removes add-ons loaded this way when it closes. To get Oddlatch back, repeat steps 2 and 3.
 - To update, download the zip again and repeat the steps.
 - If Firefox says the file "does not contain a valid manifest", you have the source code from the green **Code** button. Use the link in step 1 instead.
+- You need Firefox 142 or newer.
 
 ## Features
 
@@ -95,7 +113,7 @@ Oddlatch has no server, no analytics and no ads. Your settings and choices stay 
 
 ## Development
 
-There is no build step. The extension is the `src` folder as it stands. With [Node.js](https://nodejs.org) installed, run the role tests with:
+For Firefox, the extension is the `src` folder as it stands. For Chrome, `python tools/chrome.py` packs the same code into `oddlatch-chrome.zip` with a Chrome manifest and icons. With [Node.js](https://nodejs.org) installed, run the role tests with:
 
 ```
 node test/roles.test.js
