@@ -4,7 +4,7 @@
 var OddlatchFeatures = (() => {
   // After an update, open pages still hold what the last version added, and none of it works
   // any more. This script runs first, so it clears that away.
-  const ADDED = ['browse', 'card', 'editor', 'editor-preview', 'follows', 'header',
+  const ADDED = ['browse', 'card', 'collection', 'editor', 'editor-preview', 'follows', 'header',
     'marks', 'note', 'pages', 'panel', 'picker', 'runtime', 'search', 'switch'];
   document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
 
@@ -17,6 +17,9 @@ var OddlatchFeatures = (() => {
       about: 'See how many of an actor\'s performances you have watched. Needs you to be signed in.' },
     { id: 'posterButtons', group: 'Actor pages', name: 'Poster buttons',
       about: 'Hover over a poster to count a film as a performance or take it out. Changes you already made still count when this is off.' },
+    { id: 'collections', group: 'Browsing', name: 'Collection progress',
+      about: 'See how much of each collection you have watched on the Collections page. Films that aren\'t out yet don\'t count. Needs you to be signed in. When you have watched it all, a collection can fade.',
+      choice: { id: 'collectionsDone', options: [['fade', 'Fade finished'], ['show', 'Don\'t fade']] } },
     { id: 'listFilters', group: 'Browsing', name: 'List filters',
       about: 'Filter any list or watchlist by country, language, runtime and theme, in a card in its right column. Works together with Letterboxd\'s own filters. Letterboxd has no filter for runtime, so Oddlatch finds those films itself. On a long list that can take half a minute, and the page reloads once to show them.' },
     { id: 'listSize', group: 'Browsing', name: 'List size',

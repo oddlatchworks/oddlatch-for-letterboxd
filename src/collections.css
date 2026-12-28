@@ -1,0 +1,15 @@
+/* The bar takes over the space below the name, so the rows keep a similar height. */
+.oddlatch-has-collection > h3 { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+.oddlatch-collection {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-content: start; box-sizing: border-box;
+  min-height: 24px; margin: 6px 0 14px; color: #9ab; font-size: 11px; line-height: 14px; text-align: left;
+}
+.oddlatch-collection-bar { flex: 0 0 100%; height: 4px; margin-bottom: 6px; border-radius: 2px; background: #2c3440; overflow: hidden; }
+.oddlatch-collection-bar[hidden] { display: block; visibility: hidden; }
+.oddlatch-collection-bar > div { width: 0; height: 100%; background: #40bcf4; transition: width .3s; }
+.oddlatch-complete .oddlatch-collection-bar > div { background: #00e054; }
+.oddlatch-complete .oddlatch-collection > span:last-child { color: #00e054; }
+.oddlatch-has-collection { transition: opacity .15s; }
+.oddlatch-has-collection.oddlatch-faded { opacity: .25; }
+.oddlatch-has-collection.oddlatch-faded:is(:hover, :focus-within) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .oddlatch-has-collection, .oddlatch-collection-bar > div { transition: none; } }
