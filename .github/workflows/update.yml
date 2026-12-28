@@ -1,0 +1,513 @@
+name: Update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > /tmp/p.patch <<'E'
+          diff --git a/PRIVACY.md b/PRIVACY.md
+          --- a/PRIVACY.md
+          +++ b/PRIVACY.md
+          @@ -11,4 +11,5 @@ Everything below is saved in your browser's extension storage and never sent any
+           - Roles and documentary checks for actors you have opened, so they are not looked up again
+          -- Your Letterboxd username and which of an actor's films you have watched, used to work out your completion
+          +- Your Letterboxd username and which of a person's films you have watched, used to work out your completion and the runtime left
+           - Letterboxd's lists of countries and languages, for the list filters
+          +- The lengths of films you had it add up, and for which people, for runtime left
+           - Which films are in the collections you have come across, for collection progress
+          @@ -16,3 +17,3 @@ Everything below is saved in your browser's extension storage and never sent any
+           
+          -The count you last clicked for an actor, and the runtime you last picked for a list, are remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, countries, languages, collections, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
+          +The count you last clicked for an actor, and the runtime you last picked for a list, are remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, film lengths, countries, languages, collections, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
+           
+          @@ -23,3 +24,5 @@ Oddlatch reads the Letterboxd actor and film pages you open. When you open an ac
+           - **The actor's documentary list**, when a role is unclear. The answer is kept for 90 days.
+          -- **Your own list of watched films with that actor**, when you are signed in. This happens at most once a day per actor unless your watched count changes. The list can span up to five pages.
+          +- **Your own list of watched films with that actor**, when you are signed in. This happens at most once a day per actor unless your watched count changes. The list can span up to five pages. The same goes for directors and the rest of the crew, for runtime left.
+          +
+          +When you click **Add up runtime left** on a cast or crew page, it asks Letterboxd which of that person's films you have watched, and then for the length of each one you haven't, about two a second, until it is done or you stop it. A length is kept, so it is not looked up again. A film without one is looked up again after 30 days at the earliest, and only when you click.
+           
+          diff --git a/README.md b/README.md
+          --- a/README.md
+          +++ b/README.md
+          @@ -67,2 +67,4 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
+           
+          +- **Runtime left.** Click **Add up runtime left** to see how many hours it would take to watch the rest of a person's films. On actor pages it follows the role filter, so it counts performances only.
+          +  - *Why is it a button, and why is it slow?* Letterboxd only gives a film's length one film at a time. To go easy on it, Oddlatch looks up about two a second, only when you ask, and stops if Letterboxd wants it to slow down. For someone with 200 films, that takes a couple of minutes the first time. Lengths are kept, so films are never looked up twice, and you can stop and continue later.
+           - **Your ratings.** A chart of how you rated the films of an actor, director or anyone else in the cast or crew, with your average. On actor pages it follows the role filter, so documentaries and archive footage don't skew it.
+          diff --git a/src/actor.js b/src/actor.js
+          --- a/src/actor.js
+          +++ b/src/actor.js
+          @@ -325,2 +325,12 @@
+           
+          +    const left = await OddlatchLeft.create({
+          +      person: actor,
+          +      unseenOf: (group) => (tracker ? OddlatchLeft.unseen(itemsIn(group).map(filmOf), tracker) : []),
+          +      settle: () => OddlatchLeft.settle(findItems().map(filmOf), tracker),
+          +      onDraw: () => {
+          +        card.hidden = !features.roleFilter && left.element.hidden && card.querySelector('.oddlatch-progress').hidden;
+          +      },
+          +    });
+          +    card.querySelector('.oddlatch-progress').after(left.element);
+          +
+               // The clicked count, which only matters while the filter is on.
+          @@ -328,2 +338,6 @@
+           
+          +    const itemsIn = (group) => findItems().filter((item) => (group === 'changed'
+          +      ? item.hasAttribute('data-oddlatch-changed')
+          +      : item.dataset.oddlatchKind === group));
+          +
+               // Your completion: performances normally, or the group whose count you clicked.
+          @@ -332,8 +346,7 @@
+                 const group = view() ?? 'performance';
+          -      const items = findItems().filter((item) => (group === 'changed'
+          -        ? item.hasAttribute('data-oddlatch-changed')
+          -        : item.dataset.oddlatchKind === group));
+          +      const items = itemsIn(group);
+                 const [one, many] = TALLIES.find(({ kind }) => kind === group).noun;
+          -      section.hidden = !features.completion || !tracker || !items.length;
+          -      card.hidden = section.hidden && !features.roleFilter;
+          +      const countable = Boolean(tracker && items.length);
+          +      section.hidden = !features.completion || !countable;
+          +      left.show(features.runtimeLeft && countable ? group : null);
+                 if (section.hidden) return;
+          @@ -381,3 +394,3 @@
+                 const totals = tag(current, genres, overrides);
+          -      if (features.posterButtons && (features.roleFilter || features.completion)) {
+          +      if (features.posterButtons && (features.roleFilter || features.completion || features.runtimeLeft)) {
+                   addSwitches(current, overrides, switchFilm);
+          @@ -438,4 +451,4 @@
+                 render();
+          -      if (features.roleFilter || features.completion) settle();
+          -      if (!features.completion || tracking) return;
+          +      if (features.roleFilter || features.completion || features.runtimeLeft) settle();
+          +      if (!(features.completion || features.runtimeLeft) || tracking) return;
+                 tracking = true;
+          @@ -480,3 +493,3 @@
+                 if (started) refresh?.();
+          -      else if (features.hoverLabel || features.roleFilter || features.completion) {
+          +      else if (features.hoverLabel || features.roleFilter || features.completion || features.runtimeLeft) {
+                   started = true;
+          diff --git a/src/crew.js b/src/crew.js
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/crew.js
+          @@ -0,0 +1,39 @@
+          +// "Runtime left" for directors, writers and the rest of the crew. Actor pages have it in the Roles card.
+          +(async () => {
+          +  const [, role, name] = location.pathname.split('/');
+          +  if (role === 'actor' || !document.querySelector('.actions-panel[data-component-class="ContributorSidebar"]')) return;
+          +  const panel = document.querySelector('.progress-panel'); // Missing when you are signed out.
+          +  const findFilms = () => [...document.querySelectorAll('li [data-item-slug]')]
+          +    .filter((film) => !film.closest('aside, .sidebar, header'));
+          +  const grid = findFilms()[0]?.closest('li').parentElement;
+          +  if (!panel || !grid) return;
+          +
+          +  const { make } = OddlatchSettings;
+          +  const card = make('section', 'oddlatch-crew');
+          +  card.setAttribute('aria-label', 'Runtime left');
+          +  card.hidden = true;
+          +  let features = await OddlatchFeatures.load();
+          +  let tracker = null;
+          +  let tracking = false;
+          +  const left = await OddlatchLeft.create({
+          +    person: `${role}/${name}`,
+          +    unseenOf: () => (tracker ? OddlatchLeft.unseen(findFilms(), tracker) : []),
+          +    settle: () => OddlatchLeft.settle(findFilms(), tracker),
+          +    onDraw: () => { card.hidden = left.element.hidden; },
+          +  });
+          +  card.append(make('h3', 'oddlatch-crew-title', 'Runtime'), left.element);
+          +  panel.after(card);
+          +
+          +  const draw = () => left.show(features.runtimeLeft && tracker ? 'all' : null);
+          +  const start = (state) => {
+          +    features = state;
+          +    draw();
+          +    if (!features.runtimeLeft || tracking) return;
+          +    tracking = true;
+          +    OddlatchWatched.track({ api: globalThis.browser ?? globalThis.chrome, role, actor: name, grid, onChange: draw })
+          +      .then((result) => { tracker = result; draw(); })
+          +      .catch((error) => console.warn('Oddlatch could not count watched films:', error));
+          +  };
+          +  OddlatchFeatures.watch(start);
+          +  start(features);
+          +})().catch((error) => console.warn('Oddlatch could not add runtime left:', error));
+          diff --git a/src/features.js b/src/features.js
+          --- a/src/features.js
+          +++ b/src/features.js
+          @@ -6,3 +6,3 @@ var OddlatchFeatures = (() => {
+             // any more. This script runs first, so it clears that away.
+          -  const ADDED = ['browse', 'card', 'collection', 'editor', 'editor-preview', 'follows', 'header',
+          +  const ADDED = ['browse', 'card', 'collection', 'crew', 'editor', 'editor-preview', 'follows', 'header',
+               'marks', 'note', 'pages', 'panel', 'picker', 'ratings', 'runtime', 'search', 'switch'];
+          @@ -15,2 +15,4 @@ var OddlatchFeatures = (() => {
+                 about: 'Show, fade or hide films where the actor appears as themselves, as a host, as a narrator or in archive footage.' },
+          +    { id: 'runtimeLeft', group: 'Cast and crew pages', name: 'Runtime left',
+          +      about: 'Add up how long it takes to watch the rest of a person\'s films. On actor pages it follows the role filter. It starts when you click the button, and looks up the length of each film slowly to go easy on Letterboxd. Lengths are kept, so it gets quicker. Needs you to be signed in.' },
+               { id: 'completion', group: 'Actor pages', name: 'True completion',
+          diff --git a/src/left.css b/src/left.css
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/left.css
+          @@ -0,0 +1,23 @@
+          +/* Runtime left: under your completion in the Roles card, or in a card of its own on crew pages. */
+          +.oddlatch-crew {
+          +  clear: both; box-sizing: border-box; margin: 20px 0; padding: 12px;
+          +  border: 1px solid #303840; border-radius: 3px; color: #9ab; font-size: 13px; line-height: 20px; text-align: left;
+          +}
+          +.oddlatch-crew[hidden], .oddlatch-left[hidden], .oddlatch-left [hidden] { display: none !important; }
+          +.oddlatch-crew .oddlatch-crew-title {
+          +  margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid #303840;
+          +  color: #9ab; font-size: 11px; font-weight: 400; line-height: 16px; letter-spacing: .075em; text-transform: uppercase;
+          +}
+          +.oddlatch-card .oddlatch-left { margin: -4px 0 14px; }
+          +.oddlatch-left button {
+          +  margin: 0; border: 0; background: none; box-shadow: none; color: #def; font: inherit;
+          +  text-transform: none; letter-spacing: normal; cursor: pointer;
+          +}
+          +.oddlatch-left button:hover { color: #fff; }
+          +.oddlatch-left button:focus-visible { outline: 2px solid #9ab; outline-offset: 1px; }
+          +.oddlatch-left button.oddlatch-left-start { display: block; width: 100%; padding: 4px 0; border-radius: 3px; background: #2c3440; text-align: center; }
+          +.oddlatch-left button.oddlatch-left-start:hover { background: #456; }
+          +.oddlatch-left button.oddlatch-left-link { padding: 0; border-radius: 0; font-size: 12px; text-decoration: underline; }
+          +.oddlatch-left-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+          +.oddlatch-left-total { color: #def; font-size: 18px; font-weight: 300; line-height: 24px; }
+          +.oddlatch-left-note { font-size: 12px; line-height: 17px; }
+          diff --git a/src/left.js b/src/left.js
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/left.js
+          @@ -0,0 +1,213 @@
+          +// "Runtime left" on cast and crew pages: how long it takes to watch the rest of a person's films.
+          +// Letterboxd gives a film's length one film at a time, so this only starts when you click, goes slowly,
+          +// stops at the first sign of trouble, and never asks about the same film twice.
+          +var OddlatchLeft = (() => {
+          +  const PAUSE = 400; // Between lookups, in milliseconds. With the wait for each answer, about two a second.
+          +  const REST = 5 * 60e3; // No lookups for this long after Letterboxd refuses one.
+          +  const BUSY = 15e3; // Another tab that was heard from this recently is still counting.
+          +  const SAVE_EVERY = 5;
+          +  const RECHECK = 30; // Days until a film without a length is looked up again.
+          +  const api = globalThis.browser ?? globalThis.chrome;
+          +  const { make } = OddlatchSettings;
+          +  const today = () => Math.floor(Date.now() / 864e5);
+          +  const wait = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+          +  const films = (count) => `${count.toLocaleString('en-US')} ${count === 1 ? 'film' : 'films'}`;
+          +
+          +  function asTime(minutes) {
+          +    const hours = Math.floor(minutes / 60);
+          +    const rest = minutes % 60;
+          +    return hours ? `${hours.toLocaleString('en-US')}h${rest ? ` ${rest}m` : ''}` : `${rest}m`;
+          +  }
+          +
+          +  // `unseenOf(group)` returns the links of the films left to watch in a group, such as performances.
+          +  // `settle()` makes sure all the films you have watched are known. `onDraw` runs after each change.
+          +  async function create({ person, unseenOf, settle, onDraw }) {
+          +    const saved = await api.storage.local.get(['lengths', 'runtimes']);
+          +    // Minutes by film. A film without a length has the day it was checked instead, below zero.
+          +    let lengths = saved.lengths ?? {};
+          +    let progress = saved.runtimes ?? {}; // "part" or "done" for each group you started.
+          +    let group = null; // The one that shows now. Null when this is off.
+          +    let run = null; // { group, stopped } while counting.
+          +    let problem = '';
+          +    let settled = false; // Whether the films you have watched were checked on this page.
+          +
+          +    const element = make('div', 'oddlatch-left');
+          +    element.hidden = true;
+          +    const start = make('button', 'oddlatch-left-start', 'Add up runtime left');
+          +    const line = make('div', 'oddlatch-left-line');
+          +    const total = make('span', 'oddlatch-left-total');
+          +    const stop = make('button', 'oddlatch-left-link', 'Stop');
+          +    line.append(total, stop);
+          +    const note = make('div', 'oddlatch-left-note');
+          +    const words = make('span');
+          +    const more = make('button', 'oddlatch-left-link');
+          +    note.append(words, ' ', more);
+          +    element.append(start, line, note);
+          +    for (const button of [start, stop, more]) button.type = 'button';
+          +
+          +    const keyOf = (name) => `${person}/${name}`;
+          +    const known = (link) => lengths[link] > 0 || lengths[link] < -today() + RECHECK;
+          +
+          +    function draw() {
+          +      const links = group ? unseenOf(group) : [];
+          +      element.hidden = !links.length;
+          +      if (links.length) {
+          +        const checked = links.filter(known);
+          +        const timed = checked.filter((link) => lengths[link] > 0);
+          +        const time = asTime(timed.reduce((sum, link) => sum + lengths[link], 0));
+          +        const missing = checked.length - timed.length;
+          +        const waiting = links.length - checked.length;
+          +        const running = run?.group === group && !run.stopped;
+          +        const state = running ? 'running' : !waiting ? 'done'
+          +          : checked.length ? progress[keyOf(group)] ?? 'new' : 'new';
+          +        const count = `Checked ${checked.length.toLocaleString('en-US')} of ${films(links.length)}.`;
+          +        start.hidden = state !== 'new';
+          +        start.title = `Looks up ${films(waiting)} on Letterboxd, about two a second. You can stop at any time.`;
+          +        line.hidden = state === 'new';
+          +        stop.hidden = !running;
+          +        note.hidden = state === 'new' && !problem;
+          +        more.hidden = running || !waiting || state === 'new';
+          +        more.textContent = state === 'done' ? `Add ${waiting} more` : 'Continue';
+          +        if (running) {
+          +          total.textContent = `${time} so far`;
+          +          words.textContent = run.checking ? 'Checking what you’ve watched…' : count;
+          +        } else if (state === 'done') {
+          +          total.textContent = timed.length ? `${time} left to watch` : 'No lengths listed';
+          +          words.textContent = `${films(timed.length)}.${missing ? ` ${missing} more ${missing === 1 ? 'has' : 'have'} no length listed.` : ''}`;
+          +        } else {
+          +          total.textContent = `At least ${time} left`;
+          +          words.textContent = state === 'new' ? '' : count;
+          +        }
+          +        if (problem && !running) words.textContent = `${problem} ${words.textContent}`.trim();
+          +        note.setAttribute('aria-live', running ? 'off' : 'polite');
+          +      }
+          +      onDraw();
+          +    }
+          +
+          +    // Reads again first, in case another tab saved something.
+          +    const fresh = {};
+          +    async function save() {
+          +      const now = await api.storage.local.get(['lengths', 'runtimes']);
+          +      lengths = { ...now.lengths, ...fresh };
+          +      progress = { ...now.runtimes, ...progress };
+          +      await api.storage.local.set({ lengths, runtimes: progress, lookups: { by: me, at: Date.now() } });
+          +    }
+          +    const me = Math.random().toString(36).slice(2);
+          +
+          +    // Returns why not, or nothing when it is fine to go ahead.
+          +    async function mayStart() {
+          +      const { lookups = {}, lookupRest = 0 } = await api.storage.local.get(['lookups', 'lookupRest']);
+          +      const minutes = Math.ceil((lookupRest - Date.now()) / 60e3);
+          +      if (minutes > 0) return `Letterboxd needs a break. Try again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`;
+          +      if (lookups.by !== me && Date.now() - lookups.at < BUSY) return 'Another tab is counting. Try again when it’s done.';
+          +      return '';
+          +    }
+          +
+          +    async function lengthOf(link) {
+          +      let text;
+          +      try {
+          +        text = await OddlatchWatched.loadText(`${link}json/`);
+          +      } catch (error) {
+          +        if (error.status === 404) return 0;
+          +        // No status means there was no answer at all, such as when you are offline.
+          +        throw Object.assign(new Error(error.message), { refused: Boolean(error.status) });
+          +      }
+          +      try {
+          +        return Math.round(Number(JSON.parse(text).runTime)) || 0;
+          +      } catch (error) { // A page instead of an answer, such as a check that you are human.
+          +        throw Object.assign(new Error(error.message), { refused: true });
+          +      }
+          +    }
+          +
+          +    async function begin() {
+          +      if (run) run.stopped = true;
+          +      const mine = { group, stopped: false, checking: true };
+          +      run = mine;
+          +      problem = '';
+          +      draw();
+          +      let done = 0;
+          +      try {
+          +        problem = await mayStart();
+          +        if (problem) return;
+          +        mine.started = true;
+          +        await api.storage.local.set({ lookups: { by: me, at: Date.now() } });
+          +        if (!settled) await settle();
+          +        settled = true;
+          +        mine.checking = false;
+          +        progress[keyOf(mine.group)] = 'part';
+          +        while (!mine.stopped) {
+          +          // Asked again each time, since you may watch or sort films in the meantime.
+          +          const link = unseenOf(mine.group).find((film) => !known(film));
+          +          if (!link) break;
+          +          draw();
+          +          const minutes = await lengthOf(link);
+          +          fresh[link] = minutes > 0 ? minutes : -today();
+          +          lengths[link] = fresh[link];
+          +          done += 1;
+          +          if (done % SAVE_EVERY === 0) await save();
+          +          draw();
+          +          await wait(PAUSE);
+          +        }
+          +        if (!mine.stopped) progress[keyOf(mine.group)] = 'done';
+          +      } catch (error) {
+          +        console.warn('Oddlatch stopped adding up the runtime:', error);
+          +        problem = error.refused ? 'Letterboxd asked to slow down.' : 'Couldn’t reach Letterboxd.';
+          +        if (error.refused) await api.storage.local.set({ lookupRest: Date.now() + REST });
+          +      } finally {
+          +        mine.stopped = true;
+          +        if (run === mine) run = null;
+          +        draw();
+          +        if (!mine.checking) await save().catch((error) => console.warn('Oddlatch could not save film lengths:', error));
+          +        if (!run && mine.started) await api.storage.local.remove('lookups');
+          +      }
+          +    }
+          +    start.addEventListener('click', begin);
+          +    more.addEventListener('click', begin);
+          +    stop.addEventListener('click', () => {
+          +      if (run) run.stopped = true;
+          +      draw();
+          +    });
+          +
+          +    api.storage.onChanged.addListener((changes, area) => {
+          +      if (area !== 'local' || !(changes.lengths || changes.runtimes) || run) return;
+          +      // Both are empty after "Clear cached data".
+          +      if (changes.lengths) lengths = { ...changes.lengths.newValue };
+          +      if (changes.runtimes) progress = { ...changes.runtimes.newValue };
+          +      if (changes.lengths && !changes.lengths.newValue) Object.keys(fresh).forEach((link) => delete fresh[link]);
+          +      draw();
+          +    });
+          +
+          +    return {
+          +      element,
+          +      show(next) {
+          +        if (next !== group) problem = '';
+          +        if (!next && run) run.stopped = true; // Turned off in the settings.
+          +        group = next;
+          +        draw();
+          +      },
+          +    };
+          +  }
+          +
+          +  // The links of the films on this page left to watch. Films that aren't out yet don't count.
+          +  function unseen(films, tracker) {
+          +    const { films: watched } = tracker.read();
+          +    const links = films.map((film) => film.dataset).filter((film) => {
+          +      const year = Number(film.itemName?.match(/\((\d{4})\)\s*$/)?.[1]);
+          +      return !watched.has(film.itemSlug) && year && year <= new Date().getFullYear() && /^\/film\/[^/]+\/$/.test(film.itemLink);
+          +    }).map((film) => film.itemLink);
+          +    return [...new Set(links)];
+          +  }
+          +
+          +  // Asks Letterboxd which films here you have watched, unless we already know them all.
+          +  async function settle(films, tracker) {
+          +    if (tracker.read().exact) return;
+          +    const slugs = new Map(films.flatMap(({ dataset }) => {
+          +      const id = dataset.posteredIdentifier?.match(/film:\d+/)?.[0];
+          +      return id ? [[id, dataset.itemSlug]] : [];
+          +    }));
+          +    const watched = await OddlatchWatched.whichWatched([...slugs.keys()]);
+          +    tracker.add([...watched].map((id) => slugs.get(id)).filter(Boolean));
+          +  }
+          +
+          +  return { create, unseen, settle };
+          +})();
+          diff --git a/src/manifest.json b/src/manifest.json
+          --- a/src/manifest.json
+          +++ b/src/manifest.json
+          @@ -3,3 +3,3 @@
+             "name": "Oddlatch for Letterboxd",
+          -  "version": "0.30.0",
+          +  "version": "0.31.1",
+             "description": "See what an actor actually performed in. Filters \"Self\" and archive footage credits on Letterboxd actor pages.",
+          @@ -37,2 +37,4 @@
+                   "watched.js",
+          +        "left.js",
+          +        "crew.js",
+                   "picker.js",
+          @@ -48,3 +50,4 @@
+                   "links.css",
+          -        "ratings.css"
+          +        "ratings.css",
+          +        "left.css"
+                 ],
+          diff --git a/src/panel.js b/src/panel.js
+          --- a/src/panel.js
+          +++ b/src/panel.js
+          @@ -6,3 +6,3 @@
+             // Lookups that Oddlatch can do again. Settings and films you sorted are not in here.
+          -  const CACHED = ['awards', 'choices', 'collections', 'criterion', 'genres', 'roles', 'wanted', 'watched'];
+          +  const CACHED = ['awards', 'choices', 'collections', 'criterion', 'genres', 'lengths', 'roles', 'runtimes', 'wanted', 'watched'];
+             // The Oddlatch mark in Letterboxd's colors: a disc in three bands. The middle one is the bolt.
+          diff --git a/src/ratings.js b/src/ratings.js
+          --- a/src/ratings.js
+          +++ b/src/ratings.js
+          @@ -59,3 +59,3 @@
+               const roles = document.querySelector('.oddlatch-card[aria-label="Oddlatch role filters"]');
+          -    const above = roles ?? document.querySelector('.progress-panel');
+          +    const above = roles ?? document.querySelector('.oddlatch-crew') ?? document.querySelector('.progress-panel');
+               const column = document.querySelector('.sidebar, main aside');
+          diff --git a/src/watched.js b/src/watched.js
+          --- a/src/watched.js
+          +++ b/src/watched.js
+          @@ -1,2 +1,2 @@
+          -// Finds out which of an actor's films you have watched.
+          +// Finds out which of a person's films you have watched.
+           // Letterboxd only marks a poster as watched once it has scrolled into view, so this also
+          @@ -13,3 +13,3 @@ var OddlatchWatched = (() => {
+               const response = await (globalThis.content?.fetch ? globalThis.content.fetch(url) : fetch(url));
+          -    if (!response.ok) throw new Error(`${path} answered ${response.status}`);
+          +    if (!response.ok) throw Object.assign(new Error(`${path} answered ${response.status}`), { status: response.status });
+               return response.text();
+          @@ -40,3 +40,3 @@ var OddlatchWatched = (() => {
+           
+          -  async function loadList(user, actor, enough) {
+          +  async function loadList(user, person, enough) {
+               const slugs = new Set();
+          @@ -44,3 +44,3 @@ var OddlatchWatched = (() => {
+                 const more = number > 1 ? `page/${number}/` : '';
+          -      const page = await loadPage(`/${user}/films/with/actor/${actor}/${more}`);
+          +      const page = await loadPage(`/${user}/films/with/${person}/${more}`);
+                 const before = slugs.size;
+          @@ -66,3 +66,3 @@ var OddlatchWatched = (() => {
+                   : fetch(url, plain));
+          -      if (!response.ok) throw new Error(`The lookup answered ${response.status}`);
+          +      if (!response.ok) throw Object.assign(new Error(`The lookup answered ${response.status}`), { status: response.status, refused: true });
+                 const reply = JSON.parse(await response.text());
+          @@ -109,4 +109,6 @@ var OddlatchWatched = (() => {
+           
+          -  // Calls onChange whenever the answer changes. Returns { read } for the current state.
+          -  async function track({ api, actor, grid, onChange }) {
+          +  // Calls onChange whenever the answer changes. Returns { read, add }.
+          +  async function track({ api, role = 'actor', actor, grid, onChange }) {
+          +    const person = `${role}/${actor}`;
+          +    const key = role === 'actor' ? actor : person;
+               if (officialCount() === null) return null;
+          @@ -114,3 +116,3 @@ var OddlatchWatched = (() => {
+               const { watched: store = {} } = await api.storage.local.get('watched');
+          -    const saved = store[actor];
+          +    const saved = store[key];
+               const fresh = saved && saved.user === user && saved.count === officialCount() && Date.now() - saved.at < DAY;
+          @@ -134,3 +136,3 @@ var OddlatchWatched = (() => {
+                 const { watched: latest = {} } = await api.storage.local.get('watched');
+          -      latest[actor] = { user, count: officialCount(), at: fresh ? saved.at : Date.now(), films: [...seen] };
+          +      latest[key] = { user, count: officialCount(), at: fresh ? saved.at : Date.now(), films: [...seen] };
+                 await api.storage.local.set({ watched: latest });
+          @@ -163,3 +165,3 @@ var OddlatchWatched = (() => {
+               if (!fresh && user && officialCount() > 0 && !read().exact) {
+          -      loadList(user, actor, officialCount())
+          +      loadList(user, person, officialCount())
+                   .then((films) => {
+          @@ -176,3 +178,9 @@ var OddlatchWatched = (() => {
+               }
+          -    return { read };
+          +    // Films we found out about some other way.
+          +    const add = (slugs) => {
+          +      slugs.forEach((slug) => seen.add(slug));
+          +      onChange();
+          +      save().catch(() => {});
+          +    };
+          +    return { read, add };
+             }
+          E
+          git apply --index --whitespace=nowarn /tmp/p.patch
+          sha256sum -c <<'E'
+          f5f6ed2094a04787f73b1f16c0705200efe6674df8674ce822b5d7d0b0b062bd  PRIVACY.md
+          a45e3442bebea46f48e683058a7130841645e643980eb8f35ce318063e00a339  README.md
+          03e92658a319e948b144b64c35a90a4609be5df4c19799a5e2312a32cf157ce1  src/actor.js
+          1a01e684192d6b0c521253bfe5671c73108090cf8b11b9ef780a6c6442891363  src/crew.js
+          db569eafbae35832bde6a71b1a94f027ce445948fb33c74c884fe650ee7fbb8d  src/features.js
+          be9eb3436612330483171047a904a7f7de2a8522c0d35c552bb8cc5bb14c673e  src/left.css
+          d73f5bafee9947863885938c5e743ab5a65abaa14f95466aaa0fa857482bc801  src/left.js
+          a77a2086827bc67f4a42a51e587cfd191638f56beae7162785abeb741bc2de70  src/manifest.json
+          6d231816b5d5b4988739c45ff3faac52658c716f232245ee578622087c1dfa14  src/panel.js
+          ceb3f07fee6dfa3bc58ca2ca90fbc646ddae9ecd63e80f7f91506abde8658def  src/ratings.js
+          efc59a73ad68e5b4c2293df12e8cbb63ed5e0eb045646e9be2bc3e0ed1ab317f  src/watched.js
+          E
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Oddlatch 0.31.1: runtime left on cast and crew pages'
+          git push
