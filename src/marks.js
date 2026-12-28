@@ -52,5 +52,5 @@ var OddlatchMarks = (() => {
     if (numbers !== shownFor || (row && row.previousElementSibling !== numbers)) show();
   }).observe(document.body, { childList: true, subtree: true });
 
-  return { add, mark };
+  return { add, mark, refresh: show };
 })();
