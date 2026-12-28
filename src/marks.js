@@ -23,6 +23,29 @@ var OddlatchMarks = (() => {
     makers.push({ feature, create });
   }
 
+  // Labels open in the browser's top layer, because Letterboxd draws its cast buttons over everything in the poster column.
+  function openTip(element) {
+    closeTip();
+    const tip = element.querySelector('.oddlatch-tip');
+    tip.popover = 'manual';
+    tip.showPopover();
+    const mark = element.getBoundingClientRect();
+    const middle = mark.left + mark.width / 2;
+    const { width, height } = tip.getBoundingClientRect();
+    const start = element.closest('.oddlatch-awards') ? mark.left : middle - width / 2;
+    const left = Math.max(8, Math.min(start, document.documentElement.clientWidth - width - 8));
+    const below = mark.top - height - 7 < 0; // No room above, so it opens under the icon.
+    tip.classList.toggle('oddlatch-tip-below', below);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${below ? mark.bottom + 7 : mark.top - height - 7}px`;
+    tip.style.setProperty('--oddlatch-arrow', `${middle - left - 5}px`);
+  }
+
+  function closeTip() {
+    document.querySelector('.oddlatch-mark .oddlatch-tip:popover-open')?.hidePopover();
+  }
+  addEventListener('scroll', closeTip, { capture: true, passive: true });
+
   // An icon with a few words beside it and a label when you point at it. It is a link if it has somewhere to go.
   function mark({ name, href, viewBox, path, text, tip }) {
     const element = make(href ? 'a' : 'span', `oddlatch-mark oddlatch-${name} oddlatch-has-tip`);
@@ -36,6 +59,10 @@ var OddlatchMarks = (() => {
     shape.setAttribute('d', path);
     svg.append(shape);
     element.append(svg, make('span', 'oddlatch-mark-text', text), make('span', 'oddlatch-tip', tip));
+    element.addEventListener('pointerenter', () => openTip(element));
+    element.addEventListener('pointerleave', () => { if (!element.matches(':focus-visible')) closeTip(); });
+    element.addEventListener('focus', () => { if (element.matches(':focus-visible')) openTip(element); });
+    element.addEventListener('blur', closeTip);
     return element;
   }
 
