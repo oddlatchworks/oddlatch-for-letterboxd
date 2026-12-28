@@ -1,10 +1,12 @@
-# Collects award-winning films every Thursday and saves new wins to the list.
+# Collects award-winning films and saves new wins to the list.
+# Runs every Thursday in awards season (January to June) and on the first of the month after that.
 # Wins that are gone from the sources are written to an issue instead, for a person to check.
 name: Award winners
 
 on:
   schedule:
-    - cron: '41 14 * * 4'
+    - cron: '41 14 * 1-6 4'
+    - cron: '41 14 1 7-12 *'
   workflow_dispatch:
 
 permissions:
