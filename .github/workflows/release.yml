@@ -1,4 +1,5 @@
-# Builds oddlatch.zip from the src folder and publishes it as a release.
+# Builds oddlatch.zip (Firefox) and oddlatch-chrome.zip from the src folder and publishes them as a release.
+# If that version is already out, its files are replaced.
 # To run it: Actions > Release > Run workflow. Update the version in src/manifest.json first.
 name: Release
 
@@ -18,4 +19,11 @@ jobs:
         run: |
           version=$(jq -r .version src/manifest.json)
           (cd src && zip -r ../oddlatch.zip .)
-          gh release create "v$version" oddlatch.zip --target "$GITHUB_SHA" --title "Oddlatch $version" --notes "Download **oddlatch.zip** below, not the source code, and leave it zipped. The [README](https://github.com/$GITHUB_REPOSITORY#install) has the install steps."
+          python3 tools/chrome.py
+          notes="Download **oddlatch-chrome.zip** for Chrome, Edge or Brave, or **oddlatch.zip** for Firefox, not the source code. The [README](https://github.com/$GITHUB_REPOSITORY#install) has the install steps."
+          if gh release view "v$version" > /dev/null 2>&1; then
+            gh release upload "v$version" oddlatch.zip oddlatch-chrome.zip --clobber
+            gh release edit "v$version" --notes "$notes"
+          else
+            gh release create "v$version" oddlatch.zip oddlatch-chrome.zip --target "$GITHUB_SHA" --title "Oddlatch $version" --notes "$notes"
+          fi
