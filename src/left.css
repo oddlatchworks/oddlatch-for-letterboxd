@@ -1,0 +1,23 @@
+/* Runtime left: under your completion in the Roles card, or in a card of its own on crew pages. */
+.oddlatch-crew {
+  clear: both; box-sizing: border-box; margin: 20px 0; padding: 12px;
+  border: 1px solid #303840; border-radius: 3px; color: #9ab; font-size: 13px; line-height: 20px; text-align: left;
+}
+.oddlatch-crew[hidden], .oddlatch-left[hidden], .oddlatch-left [hidden] { display: none !important; }
+.oddlatch-crew .oddlatch-crew-title {
+  margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid #303840;
+  color: #9ab; font-size: 11px; font-weight: 400; line-height: 16px; letter-spacing: .075em; text-transform: uppercase;
+}
+.oddlatch-card .oddlatch-left { margin: -4px 0 14px; }
+.oddlatch-left button {
+  margin: 0; border: 0; background: none; box-shadow: none; color: #def; font: inherit;
+  text-transform: none; letter-spacing: normal; cursor: pointer;
+}
+.oddlatch-left button:hover { color: #fff; }
+.oddlatch-left button:focus-visible { outline: 2px solid #9ab; outline-offset: 1px; }
+.oddlatch-left button.oddlatch-left-start { display: block; width: 100%; padding: 4px 0; border-radius: 3px; background: #2c3440; text-align: center; }
+.oddlatch-left button.oddlatch-left-start:hover { background: #456; }
+.oddlatch-left button.oddlatch-left-link { padding: 0; border-radius: 0; font-size: 12px; text-decoration: underline; }
+.oddlatch-left-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.oddlatch-left-total { color: #def; font-size: 18px; font-weight: 300; line-height: 24px; }
+.oddlatch-left-note { font-size: 12px; line-height: 17px; }

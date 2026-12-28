@@ -57,7 +57,7 @@
   function place() {
     if (card.isConnected) return;
     const roles = document.querySelector('.oddlatch-card[aria-label="Oddlatch role filters"]');
-    const above = roles ?? document.querySelector('.progress-panel');
+    const above = roles ?? document.querySelector('.oddlatch-crew') ?? document.querySelector('.progress-panel');
     const column = document.querySelector('.sidebar, main aside');
     if (above) above.after(card);
     else column?.append(card);

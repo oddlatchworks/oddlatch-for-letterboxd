@@ -4,7 +4,7 @@
 var OddlatchFeatures = (() => {
   // After an update, open pages still hold what the last version added, and none of it works
   // any more. This script runs first, so it clears that away.
-  const ADDED = ['browse', 'card', 'collection', 'editor', 'editor-preview', 'follows', 'header',
+  const ADDED = ['browse', 'card', 'collection', 'crew', 'editor', 'editor-preview', 'follows', 'header',
     'marks', 'note', 'pages', 'panel', 'picker', 'ratings', 'runtime', 'search', 'switch'];
   document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
 
@@ -13,6 +13,8 @@ var OddlatchFeatures = (() => {
       about: 'Point at a poster to see who the actor plays, colored by how the film is counted.' },
     { id: 'roleFilter', group: 'Actor pages', name: 'Role filter',
       about: 'Show, fade or hide films where the actor appears as themselves, as a host, as a narrator or in archive footage.' },
+    { id: 'runtimeLeft', group: 'Cast and crew pages', name: 'Runtime left',
+      about: 'Add up how long it takes to watch the rest of a person\'s films. On actor pages it follows the role filter. It starts when you click the button, and looks up the length of each film slowly to go easy on Letterboxd. Lengths are kept, so it gets quicker. Needs you to be signed in.' },
     { id: 'completion', group: 'Actor pages', name: 'True completion',
       about: 'See how many of an actor\'s performances you have watched. Needs you to be signed in.' },
     { id: 'posterButtons', group: 'Actor pages', name: 'Poster buttons',

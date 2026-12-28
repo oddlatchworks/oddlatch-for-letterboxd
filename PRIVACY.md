@@ -9,19 +9,22 @@ Everything below is saved in your browser's extension storage and never sent any
 - Your settings, including which features are on and your list size limits
 - Films you moved in or out of performances
 - Roles and documentary checks for actors you have opened, so they are not looked up again
-- Your Letterboxd username and which of an actor's films you have watched, used to work out your completion
+- Your Letterboxd username and which of a person's films you have watched, used to work out your completion and the runtime left
 - Letterboxd's lists of countries and languages, for the list filters
+- The lengths of films you had it add up, and for which people, for runtime left
 - Which films are in the collections you have come across, for collection progress
 - The latest lists of award winners and Criterion spine numbers, which are the same for everyone
 
-The count you last clicked for an actor, and the runtime you last picked for a list, are remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, countries, languages, collections, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
+The count you last clicked for an actor, and the runtime you last picked for a list, are remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, film lengths, countries, languages, collections, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
 
 ## What it loads
 
 Oddlatch reads the Letterboxd actor and film pages you open. When you open an actor page, it may also load these pages from letterboxd.com:
 
 - **The actor's documentary list**, when a role is unclear. The answer is kept for 90 days.
-- **Your own list of watched films with that actor**, when you are signed in. This happens at most once a day per actor unless your watched count changes. The list can span up to five pages.
+- **Your own list of watched films with that actor**, when you are signed in. This happens at most once a day per actor unless your watched count changes. The list can span up to five pages. The same goes for directors and the rest of the crew, for runtime left.
+
+When you click **Add up runtime left** on a cast or crew page, it asks Letterboxd which of that person's films you have watched, and then for the length of each one you haven't, about two a second, until it is done or you stop it. A length is kept, so it is not looked up again. A film without one is looked up again after 30 days at the earliest, and only when you click.
 
 When you click **Pick a random film**, it may load up to six other pages of the watchlist or list you are on, and it may ask Letterboxd which of those films you have watched, the same way Letterboxd's own posters do. It also loads the poster of the film it picked, from Letterboxd's image server (ltrbxd.com). The answers are forgotten when you leave the page.
 

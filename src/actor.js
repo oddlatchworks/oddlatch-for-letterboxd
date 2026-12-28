@@ -323,19 +323,32 @@
       },
     });
 
+    const left = await OddlatchLeft.create({
+      person: actor,
+      unseenOf: (group) => (tracker ? OddlatchLeft.unseen(itemsIn(group).map(filmOf), tracker) : []),
+      settle: () => OddlatchLeft.settle(findItems().map(filmOf), tracker),
+      onDraw: () => {
+        card.hidden = !features.roleFilter && left.element.hidden && card.querySelector('.oddlatch-progress').hidden;
+      },
+    });
+    card.querySelector('.oddlatch-progress').after(left.element);
+
     // The clicked count, which only matters while the filter is on.
     const view = () => (features.roleFilter ? only : null);
+
+    const itemsIn = (group) => findItems().filter((item) => (group === 'changed'
+      ? item.hasAttribute('data-oddlatch-changed')
+      : item.dataset.oddlatchKind === group));
 
     // Your completion: performances normally, or the group whose count you clicked.
     function renderProgress() {
       const section = card.querySelector('.oddlatch-progress');
       const group = view() ?? 'performance';
-      const items = findItems().filter((item) => (group === 'changed'
-        ? item.hasAttribute('data-oddlatch-changed')
-        : item.dataset.oddlatchKind === group));
+      const items = itemsIn(group);
       const [one, many] = TALLIES.find(({ kind }) => kind === group).noun;
-      section.hidden = !features.completion || !tracker || !items.length;
-      card.hidden = section.hidden && !features.roleFilter;
+      const countable = Boolean(tracker && items.length);
+      section.hidden = !features.completion || !countable;
+      left.show(features.runtimeLeft && countable ? group : null);
       if (section.hidden) return;
       const { films, exact } = tracker.read();
       const done = items.filter((item) => films.has(filmOf(item).dataset.itemSlug)).length;
@@ -379,7 +392,7 @@
     function render() {
       const current = readCredits(findItems(), learned);
       const totals = tag(current, genres, overrides);
-      if (features.posterButtons && (features.roleFilter || features.completion)) {
+      if (features.posterButtons && (features.roleFilter || features.completion || features.runtimeLeft)) {
         addSwitches(current, overrides, switchFilm);
       } else {
         grid.querySelectorAll('.oddlatch-switch').forEach((button) => button.remove());
@@ -436,8 +449,8 @@
     let tracking = false;
     refresh = () => {
       render();
-      if (features.roleFilter || features.completion) settle();
-      if (!features.completion || tracking) return;
+      if (features.roleFilter || features.completion || features.runtimeLeft) settle();
+      if (!(features.completion || features.runtimeLeft) || tracking) return;
       tracking = true;
       OddlatchWatched.track({ api, actor, grid, onChange: renderProgress })
         .then((result) => { tracker = result; renderProgress(); })
@@ -478,7 +491,7 @@
     let started = false;
     const apply = () => {
       if (started) refresh?.();
-      else if (features.hoverLabel || features.roleFilter || features.completion) {
+      else if (features.hoverLabel || features.roleFilter || features.completion || features.runtimeLeft) {
         started = true;
         start(features).catch(shutOff);
       }

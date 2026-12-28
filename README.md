@@ -65,6 +65,8 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 
 ### Cast and crew pages
 
+- **Runtime left.** Click **Add up runtime left** to see how many hours it would take to watch the rest of a person's films. On actor pages it follows the role filter, so it counts performances only.
+  - *Why is it a button, and why is it slow?* Letterboxd only gives a film's length one film at a time. To go easy on it, Oddlatch looks up about two a second, only when you ask, and stops if Letterboxd wants it to slow down. For someone with 200 films, that takes a couple of minutes the first time. Lengths are kept, so films are never looked up twice, and you can stop and continue later.
 - **Your ratings.** A chart of how you rated the films of an actor, director or anyone else in the cast or crew, with your average. On actor pages it follows the role filter, so documentaries and archive footage don't skew it.
 
 ### Film pages

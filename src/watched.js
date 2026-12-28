@@ -1,4 +1,4 @@
-// Finds out which of an actor's films you have watched.
+// Finds out which of a person's films you have watched.
 // Letterboxd only marks a poster as watched once it has scrolled into view, so this also
 // loads your own "watched films with this actor" page, at most once a day per actor
 // unless your watched count changes. Everything stays in this browser.
@@ -11,7 +11,7 @@ var OddlatchWatched = (() => {
     const url = location.origin + path;
     // Firefox offers the page's own fetch, which behaves like a normal visit.
     const response = await (globalThis.content?.fetch ? globalThis.content.fetch(url) : fetch(url));
-    if (!response.ok) throw new Error(`${path} answered ${response.status}`);
+    if (!response.ok) throw Object.assign(new Error(`${path} answered ${response.status}`), { status: response.status });
     return response.text();
   }
 
@@ -38,11 +38,11 @@ var OddlatchWatched = (() => {
     return document.cookie.match(/(?:^|;\s*)letterboxd\.signed\.in\.as=([\w-]+)/)?.[1] ?? null;
   }
 
-  async function loadList(user, actor, enough) {
+  async function loadList(user, person, enough) {
     const slugs = new Set();
     for (let number = 1; number <= MAX_PAGES; number += 1) {
       const more = number > 1 ? `page/${number}/` : '';
-      const page = await loadPage(`/${user}/films/with/actor/${actor}/${more}`);
+      const page = await loadPage(`/${user}/films/with/${person}/${more}`);
       const before = slugs.size;
       for (const film of page.querySelectorAll('[data-item-slug]')) slugs.add(film.dataset.itemSlug);
       if (slugs.size === before || slugs.size >= enough || !page.querySelector('a.next')) break;
@@ -64,7 +64,7 @@ var OddlatchWatched = (() => {
       const response = await (globalThis.content?.fetch
         ? globalThis.content.fetch(url, globalThis.cloneInto ? cloneInto(plain, globalThis.content) : plain)
         : fetch(url, plain));
-      if (!response.ok) throw new Error(`The lookup answered ${response.status}`);
+      if (!response.ok) throw Object.assign(new Error(`The lookup answered ${response.status}`), { status: response.status, refused: true });
       const reply = JSON.parse(await response.text());
       const list = (name) => {
         const matches = reply[name] ?? []; // Letterboxd leaves a list out when nothing matches.
@@ -107,12 +107,14 @@ var OddlatchWatched = (() => {
     return complete ? new Set(saved.films) : null;
   }
 
-  // Calls onChange whenever the answer changes. Returns { read } for the current state.
-  async function track({ api, actor, grid, onChange }) {
+  // Calls onChange whenever the answer changes. Returns { read, add }.
+  async function track({ api, role = 'actor', actor, grid, onChange }) {
+    const person = `${role}/${actor}`;
+    const key = role === 'actor' ? actor : person;
     if (officialCount() === null) return null;
     const user = username();
     const { watched: store = {} } = await api.storage.local.get('watched');
-    const saved = store[actor];
+    const saved = store[key];
     const fresh = saved && saved.user === user && saved.count === officialCount() && Date.now() - saved.at < DAY;
     // Build on what we knew unless you have watched fewer films than before.
     const usable = saved && saved.user === user && officialCount() >= saved.count;
@@ -132,7 +134,7 @@ var OddlatchWatched = (() => {
 
     async function save() {
       const { watched: latest = {} } = await api.storage.local.get('watched');
-      latest[actor] = { user, count: officialCount(), at: fresh ? saved.at : Date.now(), films: [...seen] };
+      latest[key] = { user, count: officialCount(), at: fresh ? saved.at : Date.now(), films: [...seen] };
       await api.storage.local.set({ watched: latest });
     }
 
@@ -161,7 +163,7 @@ var OddlatchWatched = (() => {
     });
 
     if (!fresh && user && officialCount() > 0 && !read().exact) {
-      loadList(user, actor, officialCount())
+      loadList(user, person, officialCount())
         .then((films) => {
           films.forEach((slug) => seen.add(slug));
           if (read().films.size > officialCount()) { // Something we knew is out of date.
@@ -174,7 +176,13 @@ var OddlatchWatched = (() => {
         })
         .catch((error) => console.warn('Oddlatch could not load your watched films:', error));
     }
-    return { read };
+    // Films we found out about some other way.
+    const add = (slugs) => {
+      slugs.forEach((slug) => seen.add(slug));
+      onChange();
+      save().catch(() => {});
+    };
+    return { read, add };
   }
 
   return { track, loadText, loadPage, username, ask, whichWatched, ratingsOf, savedFilms };

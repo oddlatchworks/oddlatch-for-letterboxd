@@ -4,7 +4,7 @@
   const { make } = OddlatchSettings;
   const PROJECT = 'https://github.com/oddlatchworks/oddlatch-for-letterboxd';
   // Lookups that Oddlatch can do again. Settings and films you sorted are not in here.
-  const CACHED = ['awards', 'choices', 'collections', 'criterion', 'genres', 'roles', 'wanted', 'watched'];
+  const CACHED = ['awards', 'choices', 'collections', 'criterion', 'genres', 'lengths', 'roles', 'runtimes', 'wanted', 'watched'];
   // The Oddlatch mark in Letterboxd's colors: a disc in three bands. The middle one is the bolt.
   const BANDS = [
     ['#ff8000', 'M1.39 8.1A10 10 0 0 1 19.81 8.1Z'],
