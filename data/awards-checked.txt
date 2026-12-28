@@ -1,0 +1,1 @@
+# Wins that may be removed from the list, because they were wrong. One per line, as written in the report.
