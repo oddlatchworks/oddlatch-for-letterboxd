@@ -13,6 +13,8 @@
 .oddlatch-award-bafta svg { fill: #c89000; }
 .oddlatch-award-cannes svg { fill: #ffd84d; }
 .oddlatch-award-actor svg { fill: #6fae9a; }
+.oddlatch-award-razzies svg { fill: #ee3f74; }
 .oddlatch-award-tip { text-align: left; }
 .oddlatch-award-tip :is(b, span) { display: block; }
 .oddlatch-award-tip .oddlatch-award-top { color: #ffd54a; }
+.oddlatch-award-razzies .oddlatch-award-top { color: #ff7ea6; } /* Worst Picture is no gold medal. */

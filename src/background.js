@@ -13,13 +13,13 @@ api.action.onClicked.addListener(async (tab) => {
 const PROJECT = 'https://raw.githubusercontent.com/oddlatchworks/oddlatch-for-letterboxd/main/data/';
 const DAY = 24 * 60 * 60 * 1000;
 const LISTS = {
-  awards: { file: 'awards.txt', lines: 3000, shape: /^(tt\d{6,10}( [a-z]+:\d{1,3}(,\d{1,3})*)+|(oscars|globes|critics|bafta|cannes|actor) [^<>`]{1,9000})$/ },
+  awards: { file: 'awards.txt', lines: 3000, shape: /^(tt\d{6,10}( [a-z]+:\d{1,3}(,\d{1,3})*)+|[a-z]{3,12} [^<>`]{1,9000})$/, needs: /^razzies /m }, // A list without the Razzies is older than this version.
   criterion: { file: 'criterion.txt', lines: 1400, shape: /^[1-9]\d{0,4}\*? [a-z0-9-]{1,200}( \d{1,9})?$/ },
 };
 const updating = {};
 
 async function update(name) {
-  const { file, lines: least, shape } = LISTS[name];
+  const { file, lines: least, shape, needs } = LISTS[name];
   const { [name]: saved = {} } = await api.storage.local.get(name);
   // Set first, so that a download that fails is tried again tomorrow and not on every page.
   await api.storage.local.set({ [name]: { ...saved, next: Date.now() + DAY } });
@@ -29,7 +29,7 @@ async function update(name) {
   if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
   const list = (await response.text()).trim();
   const lines = list.split('\n');
-  if (lines.length < least || lines.length > 20000 || !lines.every((line) => shape.test(line))) throw new Error('The list is not complete');
+  if (lines.length < least || lines.length > 20000 || !lines.every((line) => shape.test(line)) || (needs && !needs.test(list))) throw new Error('The list is not complete');
   await api.storage.local.set({ [name]: { list: `\n${list}\n`, next: Date.now() + 7 * DAY } });
 }
 

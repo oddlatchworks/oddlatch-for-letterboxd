@@ -13,14 +13,16 @@ CHECKED = os.path.join(ROOT, 'data', 'awards-checked.txt')
 AGENT = 'OddlatchBot/1.0 (https://github.com/oddlatchworks/oddlatch-for-letterboxd)'
 OSCARS = 'https://raw.githubusercontent.com/DLu/oscar_data/main/oscars.csv'
 OTHERS = 'https://raw.githubusercontent.com/fluzao/film-awards-db/main/data/awards-db.csv'
-PAGES = {'critics': ["{} Critics' Choice Awards"], 'actor': ['{} Screen Actors Guild Awards', '{} Actor Awards']}
-MIN_FILMS = {'oscars': 1300, 'globes': 800, 'critics': 280, 'bafta': 850, 'cannes': 750, 'actor': 120}  # Fewer means a source is incomplete.
+PAGES = {'critics': ["{} Critics' Choice Awards"], 'actor': ['{} Screen Actors Guild Awards', '{} Actor Awards'],
+         'razzies': ['{} Golden Raspberry Awards']}
+MIN_FILMS = {'oscars': 1300, 'globes': 800, 'critics': 280, 'bafta': 850, 'cannes': 750, 'actor': 120, 'razzies': 200}  # Fewer means a source is incomplete.
 MAX_NEW = 300  # More new wins than this at once is suspicious.
 
-# The top prize of each award. These are listed first, in gold.
+# The top prize of each award. These are listed first, in a color of their own.
 TOP = {
     'oscars': ['Best Picture'], 'globes': ['Best Picture', 'Best Picture, Drama', 'Best Picture, Musical or Comedy'],
     'critics': ['Best Picture'], 'bafta': ['Best Film'], 'cannes': ["Palme d'Or", 'Grand Prix (top prize)'], 'actor': ['Best Cast'],
+    'razzies': ['Worst Picture'],
 }
 OSCAR_NAMES = {
     'ACTOR IN A LEADING ROLE': 'Best Actor', 'ACTRESS IN A LEADING ROLE': 'Best Actress', 'ACTOR IN A SUPPORTING ROLE': 'Best Supporting Actor',
@@ -46,6 +48,15 @@ UNNAMED = {
     ('critics', '9', 'In America (film)'): 'Best Screenplay', ('critics', '9', 'Finding Nemo'): 'Best Animated Feature', ('critics', '9', 'Capturing the Friedmans'): 'Best Documentary',
     ('critics', '9', 'Pirates of the Caribbean: The Curse of the Black Pearl'): 'Best Family Film', ('critics', '9', 'A Mighty Wind (film)'): 'Best Song', ('critics', '9', 'A Mighty Wind'): 'Best Song',
 }
+
+# Films whose IMDb number isn't on Wikidata.
+NUMBERS = {
+    ('razzies', '6', '?Savage Island'): 'tt0089964', ('razzies', '42', 'Diana (musical)'): 'tt12885272',
+    ('razzies', '45', '?Shadow Land'): 'tt31956123', ('razzies', '45', '?Strangers'): 'tt32001482',
+}
+
+# Films named after these words didn't win. They are what the winner was copied from.
+RELATED = r'(?i)rip-off|remake of|based (?:up)?on|referring to'
 
 
 def ask(url, **parameters):
@@ -104,14 +115,14 @@ def cell(text):
 def winners(text):
     """Yields (section, category, line) for every winner on a ceremony's page."""
     section = category = ''
-    headers, column, in_header, table = [], 0, False, False
+    headers, column, in_header, table, label = [], 0, False, False, ''
     for line in clean(text).split('\n'):
         line = line.strip()
         heading = re.fullmatch(r'(={2,})\s*(.*?)\s*\1', line)
         if heading:
             section, category = plain(heading[2]), ''
         elif line.startswith('{|'):
-            headers, column, in_header, table = [], 0, False, True
+            headers, column, in_header, table, label = [], 0, False, True, ''
         elif line.startswith('|}'):
             table = False
         elif line.startswith('@@'):  # A category named inside the winner's cell.
@@ -126,6 +137,11 @@ def winners(text):
             for part in line[1:].split('||'):
                 category = headers[column] if column < len(headers) else ''
                 column += 1
+                if headers[:1] == ['Category'] and headers[-1] in ('Recipient', 'Nominees'):  # The Razzies name the category in the first column.
+                    if column == 1 and "'''" in cell(part) and "''" not in cell(part).replace("'''", ''):
+                        label = plain(cell(part))
+                        continue
+                    category = label
                 if "'''" in cell(part):
                     yield section, category, cell(part)
         elif re.match(r"\*+\s*'''[^\[\]']*'''\s*:?\s*$", line):  # "Best Actor:" with the winner on the next line.
@@ -159,8 +175,8 @@ def from_wikipedia():
             done.add(page['title'])
             text = page['revisions'][0]['slots']['main']['content']
             links = {plain(shown or target): target.split('#')[0] for target, shown in re.findall(r"''\[\[([^|\]]+)(?:\|([^\]]*))?\]\]''", text)}
-            found = [(group, str(number), section, category, film, plain(line)[:160])
-                     for section, category, line in winners(text) for film in films(line, links)]
+            found = [(group, str(number), section, category, film, plain(line)[:160]) for section, category, line in winners(text)
+                     for film in films(re.split(RELATED, line)[0] if group == 'razzies' else line, links)]
             print(page['title'], len(found))
             rows += found
 
@@ -238,6 +254,14 @@ def actor(name):
     return f'Best {person}' if 'Leading' in name else f'Best Supporting {person}' if 'Supporting' in name else name
 
 
+def razzie(row):
+    """The category's name, or None for awards that say nothing about this film."""
+    name = re.sub(r'\s*/?\s*\([^)]*\)$|^The (?=Barry)', '', row['category']).replace(' Or ', ' or ')
+    if row['section'].startswith('Box office') or re.search(r'Redeemer|Career Achievement|(Actor|Actress|Star) of the (Decade|Century)', name):
+        return None
+    return name
+
+
 def collect(pages):
     """Returns {IMDb number: {award: {category}}}."""
     films = {}
@@ -259,7 +283,11 @@ def collect(pages):
         if row['section'] == 'Television' or re.search(r'Series|Television|TV|Talk Show', row['category']):
             continue
         category = row['category'] or UNNAMED.get((row['group'], row['ceremony'], row['film']))
-        add(row['imdb'], row['group'], category and (actor(category) if row['group'] == 'actor' else CRITICS_NAMES.get(category, category)))
+        if row['group'] == 'razzies':
+            category = razzie(row)
+        elif category:
+            category = actor(category) if row['group'] == 'actor' else CRITICS_NAMES.get(category, category)
+        add(row['imdb'] or NUMBERS.get((row['group'], row['ceremony'], row['film']), ''), row['group'], category)
     return films
 
 
@@ -332,7 +360,8 @@ def main():
     films, added, findings = update(old, new, checked)
     print(len(added), 'added:', *added[:300], sep='\n  ')
     print(len(findings), 'to check:', *findings, sep='\n  ')
-    if old and len(added) > MAX_NEW:
+    known = {group for won in old.values() for group in won}  # An award that is new to the list comes with all its wins.
+    if old and sum(win.split(' ')[1] in known for win in added) > MAX_NEW:
         sys.exit('That is too many at once, so nothing was changed.')
 
     text = write(films)
