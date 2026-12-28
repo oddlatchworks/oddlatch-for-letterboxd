@@ -34,3 +34,7 @@
 .oddlatch-editor-preview :is(i, em) { font-style: italic; }
 .oddlatch-editor-preview a[href] { color: #def; text-decoration: underline; }
 .oddlatch-editor-preview blockquote { margin: 12px 0; padding: 0 0 0 12px; border: 0; border-left: 3px solid #456; background: none; font-style: normal; }
+/* The pop-up for list notes has a light box that joins the row below it. */
+.oddlatch-editor-preview.oddlatch-editor-light { flex: none; margin: 0; padding: 40px 48px; border-radius: 3px 3px 0 0; background: #eff4fa; color: #567; line-height: 22.5px; }
+.oddlatch-editor-light a[href] { color: #234; }
+.oddlatch-editor-light blockquote { border-left-color: #9ab; }
