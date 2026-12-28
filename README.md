@@ -37,7 +37,7 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 ### Film pages
 
-- **Criterion spine number.** See a film's number in the Criterion Collection, under its poster. Films that only come in a box set show the number of the set. Click it to open the film on criterion.com. The list comes from Wikidata and is built in, so new releases arrive with Oddlatch updates.
+- **Criterion spine number.** See a film's number in the Criterion Collection, under its poster. Films that only come in a box set show the number of the set. Click it to open the film on criterion.com. The list comes from Wikidata, and new numbers are downloaded once a week.
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
 - **Release anniversary.** See how many years ago a film came out, under its poster. The cake is green for this year's films, silver at 25 years, gold at 50, diamond blue at 75 and a rainbow shimmer at 100. On the anniversary itself, it glows.
 
@@ -72,7 +72,7 @@ A character who is only called "Narrator", like the lead in Fight Club, still co
 
 ## Privacy
 
-Oddlatch has no server, no analytics and no ads. Your settings and choices stay in your browser. See [PRIVACY.md](PRIVACY.md) for the details, including what it may load from Letterboxd.
+Oddlatch has no server, no analytics and no ads. Your settings and choices stay in your browser. See [PRIVACY.md](PRIVACY.md) for the details, including what it may load from Letterboxd and GitHub.
 
 ## Development
 
