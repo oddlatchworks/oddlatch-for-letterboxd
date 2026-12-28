@@ -176,7 +176,12 @@
     return link;
   }
 
-  const canChoose = () => Boolean(document.querySelector('.progress-panel') || OddlatchWatched.username());
+  // Your own watchlist is what you want to see next, so there is nothing to choose there: a film you
+  // have watched is only on it because you put it back. On anyone else's, it is still useful.
+  const isOwnWatchlist = () => kind === 'watchlist'
+    && location.pathname.split('/')[1].toLowerCase() === OddlatchWatched.username()?.toLowerCase();
+  const canChoose = () => !isOwnWatchlist()
+    && Boolean(document.querySelector('.progress-panel') || OddlatchWatched.username());
   const NOTHING = {
     any: 'There are no films to pick from here.',
     unwatched: 'You have watched everything here.',

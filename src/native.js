@@ -1,4 +1,4 @@
-// Hides the menus in Letterboxd's own filter row on lists that you turned off in the settings.
+// Hides the menus in Letterboxd's own filter row on lists and watchlists that you turned off in the settings.
 // A menu that is in use always stays, so you can still see it and clear it.
 (async () => {
   // [setting, name on the menu, how the address shows that it is in use]
@@ -7,7 +7,7 @@
     ['listGenre', 'Genre', /\/genre\//],
     ['listDecade', 'Decade', /\/(?:decade|year)\//],
   ];
-  if (!/^\/[\w-]+\/list\/[^/]+\//.test(location.pathname)) return;
+  if (!/^\/[\w-]+\/(?:list\/[^/]+|watchlist)\//.test(location.pathname)) return;
 
   function readMenus() {
     const found = new Map();

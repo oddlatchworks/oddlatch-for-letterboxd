@@ -24,9 +24,9 @@ Oddlatch reads the Letterboxd actor and film pages you open. When you open an ac
 
 When you click **Pick a random film**, it may load up to six other pages of the watchlist or list you are on, and it may ask Letterboxd which of those films you have watched, the same way Letterboxd's own posters do. It also loads the poster of the film it picked, from Letterboxd's image server (ltrbxd.com). The answers are forgotten when you leave the page.
 
-When you open the **Country** or **Language** menu on a list, it loads Letterboxd's own page of countries and languages, at most once a month for each menu.
+When you open the **Country** or **Language** menu on a list or watchlist, it loads Letterboxd's own page of countries and languages, at most once a month for each menu.
 
-When you filter a list by **Runtime**, it loads some pages of that list, sorted by length, and asks Letterboxd for the length of some of its films to find where your range starts and ends. That is usually about 20 to 45 requests. With any other sort, it also loads the pages it needs to note which films fit and to gather them in that order, which can be most of the list the first time. The range you picked and what it found are kept until you close the tab.
+When you filter a list or watchlist by **Runtime**, it loads some pages of that list, sorted by length, and asks Letterboxd for the length of some of its films to find where your range starts and ends. That is usually about 20 to 45 requests. With any other sort, it also loads the pages it needs to note which films fit and to gather them in that order, which can be most of the list the first time. The range you picked and what it found are kept until you close the tab.
 
 When you open someone's Following or Followers page, or your own Following page, it asks Letterboxd which of the people on the page follow you, the same way Letterboxd's own profile pages do. The answer is forgotten when you leave the page.
 
@@ -39,4 +39,4 @@ Oddlatch does not contact any other website.
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.

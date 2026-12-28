@@ -1,4 +1,4 @@
-// The Runtime filter on lists. Letterboxd can sort a list by length but not filter it. So this
+// The Runtime filter on lists and watchlists. Letterboxd can sort a list by length but not filter it. So this
 // looks up a few films in the sorted list to find where your range starts and ends, and hides
 // everything outside it. With any other sort, those films are all over the list: then it notes every
 // film in the range, gathers them in that order, and swap.js puts them in the page as it loads.
@@ -39,6 +39,7 @@ var OddlatchRuntime = (() => {
     const links = [...document.querySelectorAll('.pagination a[href*="/page/"]')];
     return Math.max(pageOf(location.pathname), ...links.map((link) => pageOf(link.getAttribute('href'))));
   }
+  const PLACE = /^\/[\w-]+\/watchlist\//.test(location.pathname) ? 'watchlist' : 'list';
   const label = ([from, to]) => (from && to ? `${from} to ${to} min` : to ? `Up to ${to} min` : `${from} min or more`);
   const readFilms = (page) => [...page.querySelectorAll(FILM)]
     .filter((film) => !film.closest('aside, .sidebar, header, .oddlatch-picker'));
@@ -217,8 +218,8 @@ var OddlatchRuntime = (() => {
   function addNote(range, found) {
     const film = readFilms(document)[0];
     if (film) boxOf(film).parentElement.before(make('p', 'oddlatch-runtime', found
-      ? `${found.count.toLocaleString('en')} ${found.count === 1 ? 'film' : 'films'} in this list: ${label(range)}.`
-      : `No films in this list: ${label(range)}.`));
+      ? `${found.count.toLocaleString('en')} ${found.count === 1 ? 'film' : 'films'} in this ${PLACE}: ${label(range)}.`
+      : `No films in this ${PLACE}: ${label(range)}.`));
   }
 
   // The page links for gathered films, in the place of Letterboxd's own.

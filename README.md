@@ -54,12 +54,12 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 
 ![The list filters, the official lists and a random film pick](images/browsing.png)
 
-- **List filters.** Filter any list by country, language, runtime and theme from a card in its right column, together with Letterboxd's own filters, and pick a random film from what is left. The settings can hide any of Letterboxd's own list filters you don't use.
+- **List filters.** Filter any list or watchlist by country, language, runtime and theme from a card in its right column, together with Letterboxd's own filters, and pick a random film from what is left. The settings can hide any of Letterboxd's own list filters you don't use.
   - *Why does Runtime load for a while and then reload the page?* Letterboxd can sort a list by length, but it has no filter for it, so Oddlatch has to work out which films fit. Sorted by shortest or longest first, that takes a few quick lookups. With any other sort, those films are spread all over the list, so Oddlatch goes through its pages and gathers them. Then it reloads the page once, because Letterboxd only draws its posters while a page is loading.
   - *How long does it take?* Short lists take a moment. On a list with thousands of films, it can take half a minute or so. What it found is remembered for ten minutes, so the next pages are quicker.
   - *Why only one country, language or theme at a time?* That is all Letterboxd accepts.
 - **Official lists.** The **Rating** menu on the Films page gets more of Letterboxd's official top lists: most fans, highest heart rate, and the best by decade, director, format and genre. Each official list also gets a card in the right column with all of them, so you can go straight from one to the next.
-- **Random film.** Pick a random film on your watchlist, on lists, and on cast and crew pages, and see its poster right there. Choose from all films, only unwatched ones, or only ones you have watched. On actor pages it sticks to performances.
+- **Random film.** Pick a random film on your watchlist, on lists, and on cast and crew pages, and see its poster right there. Choose from all films, only unwatched ones, or only ones you have watched. Your own watchlist just has the button. On actor pages it sticks to performances.
 
 ### Film pages
 
@@ -68,6 +68,7 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 - **Award wins.** See how many Oscars, Golden Globes, Critics' Choice, BAFTA, Cannes and Actor Awards a film won, and its Razzies for the worst films, under its poster. Point at an icon to see what for, with a top prize in gold. New winners are downloaded once a week in awards season (January to June) and once a month after that, and [the sources are listed here](data/awards-sources.md).
 - **Criterion spine number.** See a film's number in the Criterion Collection, under its poster. Films that only come in a box set show the number of the set. Click it to open the film on criterion.com. The list comes from Wikidata, and new numbers are downloaded once a week.
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
+- **Link colors.** The IMDb and TMDB links are in their own colors, on cast and crew pages too, and the flag for reporting a film is red.
 - **Release anniversary.** See how many years ago a film came out, under its poster. The cake is green for this year's films, silver at 25 years, gold at 50, diamond blue at 75 and a rainbow shimmer at 100. On the anniversary itself, it glows.
 
 ### Header

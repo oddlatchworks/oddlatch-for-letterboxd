@@ -1,0 +1,7 @@
+/* Outlined like Letterboxd's own, and filled in when you point at one. */
+.oddlatch-links .micro-button[href*="//www.imdb.com/"] { --oddlatch-link: #f5c518; }
+.oddlatch-links .micro-button[href*="//www.themoviedb.org/"] { --oddlatch-link: #01b4e4; }
+.oddlatch-links .micro-button:is([href*="//www.imdb.com/"], [href*="//www.themoviedb.org/"]) { border-color: var(--oddlatch-link) !important; color: var(--oddlatch-link) !important; }
+.oddlatch-links .micro-button:is([href*="//www.imdb.com/"], [href*="//www.themoviedb.org/"]):is(:hover, :focus-visible) { background: var(--oddlatch-link) !important; color: #14181c !important; }
+/* Turns the flag red however Letterboxd draws it. */
+.oddlatch-links .text-footer .report-link .icon { filter: brightness(0) invert(34%) sepia(81%) saturate(1352%) hue-rotate(331deg) brightness(99%) contrast(90%); }

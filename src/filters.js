@@ -1,5 +1,5 @@
-// "Filter this list": a card in the right column of lists. Letterboxd already understands
-// these filters in a list's address, so this only builds the address and opens it.
+// "Filter this list": a card in the right column of lists and watchlists. Letterboxd already
+// understands these filters in a list's address, so this only builds the address and opens it.
 (() => {
   const PANEL = 'aside .actions-panel, .sidebar .actions-panel';
   const MONTH = 30 * 864e5;
@@ -14,10 +14,14 @@
   const api = globalThis.browser ?? globalThis.chrome;
   const { make } = OddlatchSettings;
 
-  // Splits the address into the list itself and the filters after it. Null when this isn't a list.
+  // The list itself, and the filters after it. A watchlist works the same way as a list.
+  const LIST = /^(\/[\w-]+\/(?:list\/[^/]+|watchlist)\/(?:detail\/)?)(.*)$/;
+  const isWatchlist = /^\/[\w-]+\/watchlist\//.test(location.pathname);
+
+  // Splits the address in two. Null when this isn't a list.
   function readAddress() {
-    const [, base, rest] = location.pathname.match(/^(\/[\w-]+\/list\/[^/]+\/(?:detail\/)?)(.*)$/) ?? [];
-    if (!base || /^(?:comments|edit|likes|share|stats)\//.test(rest)) return null;
+    const [, base, rest] = location.pathname.match(LIST) ?? [];
+    if (!base || /^(?:comments|edit|export|likes|share|stats)\//.test(rest)) return null;
     return { base, rest: rest.replace(/(?:^|(?<=\/))page\/\d+\/$/, '') };
   }
   const partOf = ({ words }) => new RegExp(`(^|/)((?:${words.join('|')})/[^/]+)/`);
@@ -146,6 +150,13 @@
       value: now && nameOf(filter, now),
       clear: now && { href: addressOf(address, filter, null), title: `Show any ${name.toLowerCase()}` },
     });
+    // The page may not name the filter, but a list saved by the menu does: "USA" instead of "Usa".
+    if (now && !filter.list) {
+      api.storage.local.get('choices').then(({ choices: saved = {} }) => {
+        const known = saved[word]?.list?.find(([value]) => value === now)?.[1];
+        if (known) [toggle.querySelector('strong').textContent, toggle.title] = [known, known];
+      }).catch((error) => console.warn('Oddlatch could not read the filter names:', error));
+    }
     const input = make('input', 'oddlatch-filter-input');
     input.type = 'text';
     input.placeholder = prompt;
@@ -241,7 +252,7 @@
       if (!link.pathname.startsWith(list)) return;
       const missing = FILTERS.filter((filter) => chosen(address, filter) && !partOf(filter).test(link.pathname.slice(list.length)));
       if (!missing.length) return;
-      const [, base, rest] = link.pathname.match(/^(\/[\w-]+\/list\/[^/]+\/(?:detail\/)?)(.*)$/);
+      const [, base, rest] = link.pathname.match(LIST);
       link.pathname = `${base}${missing.map((filter) => `${chosen(address, filter)}/`).join('')}${rest}`;
     }, true);
   }
@@ -250,6 +261,7 @@
     const address = readAddress();
     const panel = document.querySelector(PANEL);
     if (!address || !panel) return;
+    const title = `Filter this ${isWatchlist ? 'watchlist' : 'list'}`;
     let card = null;
     keepFilters(address);
     const apply = ({ listFilters }) => {
@@ -259,10 +271,10 @@
         OddlatchRuntime.stop();
       } else if (!card) {
         card = make('section', 'oddlatch-card oddlatch-filters');
-        card.setAttribute('aria-label', 'Filter this list');
+        card.setAttribute('aria-label', title);
         const runtime = OddlatchRuntime.build(address, frame);
         // Keep these in alphabetical order.
-        card.append(make('h3', 'oddlatch-title', 'Filter this list'),
+        card.append(make('h3', 'oddlatch-title', title),
           ...['Country', 'Language', 'Runtime', 'Theme'].map((name) => {
             const filter = FILTERS.find((entry) => entry.name === name);
             return filter ? buildFilter(address, filter) : runtime.box;
