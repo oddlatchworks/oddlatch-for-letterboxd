@@ -1,0 +1,11 @@
+/* The card itself looks like "Filter this list". */
+.oddlatch-sizes-fields { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.oddlatch-sizes-fields label { display: block; flex: 1; min-width: 0; margin: 0; color: #9ab; font-size: 12px; line-height: 18px; }
+.oddlatch-sizes-fields > span { align-self: end; padding: 6px 0; line-height: 18px; }
+.oddlatch-filters.oddlatch-sizes input { margin-top: 2px; text-align: center; }
+.oddlatch-card.oddlatch-sizes .oddlatch-clear { margin: 2px 0 0 -6px; font-size: 12px; }
+/* 230px for the right column and 50px between, like Letterboxd's own. */
+@media (min-width: 960px) {
+  .oddlatch-sizes-beside { float: left !important; box-sizing: border-box; width: calc(100% - 280px) !important; }
+  .oddlatch-sizes-beside .list-summary { min-width: 0; overflow-wrap: anywhere; }
+}

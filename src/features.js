@@ -19,6 +19,8 @@ var OddlatchFeatures = (() => {
       about: 'Hover over a poster to count a film as a performance or take it out. Changes you already made still count when this is off.' },
     { id: 'listFilters', group: 'Browsing', name: 'List filters',
       about: 'Filter any list or watchlist by country, language, runtime and theme, in a card in its right column. Works together with Letterboxd\'s own filters. Letterboxd has no filter for runtime, so Oddlatch finds those films itself. On a long list that can take half a minute, and the page reloads once to show them.' },
+    { id: 'listSize', group: 'Browsing', name: 'List size',
+      about: 'Hide lists that are too long or too short on pages that show many lists, such as popular lists and search results. Your limits are kept until you change them, and your own lists always stay.' },
     { id: 'ratingLists', group: 'Browsing', name: 'Official lists',
       about: 'Find Letterboxd\'s official top lists in the Rating menu on the Films page, and in a card on each official list.' },
     { id: 'randomFilm', group: 'Browsing', name: 'Random film',
@@ -52,7 +54,7 @@ var OddlatchFeatures = (() => {
     { id: 'followsYou', group: 'Network', name: 'Follows you',
       about: 'See who follows you back on Following and Followers pages. Needs you to be signed in.' },
     { id: 'textToolbar', group: 'Writing', name: 'Text toolbar',
-      about: 'Format reviews, list descriptions and list notes with buttons for bold, italic, links and quotes, and preview them before you save.' },
+      about: 'Format reviews, comments, list descriptions and list notes with buttons for bold, italic, links and quotes, and preview them before you save.' },
   ];
 
   const api = globalThis.browser ?? globalThis.chrome;

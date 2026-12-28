@@ -6,7 +6,7 @@ Oddlatch does not collect, sell or share your data. It has no server, no analyti
 
 Everything below is saved in your browser's extension storage and never sent anywhere by Oddlatch:
 
-- Your settings, including which features are on
+- Your settings, including which features are on and your list size limits
 - Films you moved in or out of performances
 - Roles and documentary checks for actors you have opened, so they are not looked up again
 - Your Letterboxd username and which of an actor's films you have watched, used to work out your completion
@@ -39,4 +39,4 @@ Oddlatch does not contact any other website.
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, adds the list size card to pages of lists, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, comments, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.

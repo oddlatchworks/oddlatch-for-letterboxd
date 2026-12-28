@@ -1,7 +1,7 @@
-// Adds formatting buttons and a preview to the boxes for reviews, list descriptions and list notes.
+// Adds formatting buttons and a preview to the boxes for reviews, comments, list descriptions and list notes.
 (async () => {
   const NOTE = 'dialog textarea[name="note"]';
-  const BOXES = `textarea#frm-review, textarea.reviewfield, textarea#frm-list-description, textarea.notes-field, ${NOTE}`;
+  const BOXES = `textarea#frm-review, textarea.reviewfield, textarea#frm-list-description, textarea.notes-field, textarea[name="comment"], ${NOTE}`;
   const ALLOWED = ['A', 'B', 'BLOCKQUOTE', 'EM', 'I', 'STRONG'];
   const make = OddlatchSettings.make;
   const editors = new Map();
@@ -206,6 +206,10 @@
       formats[index].click();
     };
     box.addEventListener('keydown', shortcut);
+    // Posting a comment empties its box and keeps it on the page, so an old preview would stay.
+    const { form } = box;
+    const posted = () => showPreview(false);
+    form?.addEventListener('submit', posted);
 
     bar.append(tools, address);
     box.before(bar);
@@ -216,6 +220,7 @@
         showPreview(false);
         closing.disconnect();
         box.removeEventListener('keydown', shortcut);
+        form?.removeEventListener('submit', posted);
         bar.remove();
         preview.remove();
       },

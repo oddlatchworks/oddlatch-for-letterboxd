@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Oddlatch for Letterboxd",
-  "version": "0.26.1",
+  "version": "0.28.1",
   "description": "See what an actor actually performed in. Filters \"Self\" and archive footage credits on Letterboxd actor pages.",
   "icons": {
     "48": "icon.svg",
@@ -132,6 +132,22 @@
       "css": [
         "actor.css",
         "filters.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://letterboxd.com/lists/*",
+        "https://letterboxd.com/*/lists/*",
+        "https://letterboxd.com/search/*"
+      ],
+      "js": [
+        "sizes.js"
+      ],
+      "css": [
+        "actor.css",
+        "filters.css",
+        "sizes.css"
       ],
       "run_at": "document_idle"
     },
