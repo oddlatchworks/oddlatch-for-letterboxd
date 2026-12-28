@@ -51,7 +51,7 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 ### Writing
 
-- **Text toolbar.** Format a review with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview it before you save.
+- **Text toolbar.** Format reviews, list descriptions and list notes with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview them before you save.
 
 ## Settings
 
