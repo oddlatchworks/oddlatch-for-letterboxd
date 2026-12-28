@@ -10,9 +10,10 @@ Everything below is saved in your browser's extension storage and never sent any
 - Films you moved in or out of performances
 - Roles and documentary checks for actors you have opened, so they are not looked up again
 - Your Letterboxd username and which of an actor's films you have watched, used to work out your completion
+- Letterboxd's lists of countries and languages, for the list filters
 - The latest lists of award winners and Criterion spine numbers, which are the same for everyone
 
-The count you last clicked for an actor is remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
+The count you last clicked for an actor, and the runtime you last picked for a list, are remembered until you close the tab. **Clear cached data** in the settings removes the saved roles, documentary checks, watched films, countries, languages, award winners and Criterion list, and keeps your settings and the films you moved. Removing Oddlatch deletes its extension storage.
 
 ## What it loads
 
@@ -22,6 +23,10 @@ Oddlatch reads the Letterboxd actor and film pages you open. When you open an ac
 - **Your own list of watched films with that actor**, when you are signed in. This happens at most once a day per actor unless your watched count changes. The list can span up to five pages.
 
 When you click **Pick a random film**, it may load up to six other pages of the watchlist or list you are on, and it may ask Letterboxd which of those films you have watched, the same way Letterboxd's own posters do. It also loads the poster of the film it picked, from Letterboxd's image server (ltrbxd.com). The answers are forgotten when you leave the page.
+
+When you open the **Country** or **Language** menu on a list, it loads Letterboxd's own page of countries and languages, at most once a month for each menu.
+
+When you filter a list by **Runtime**, it loads some pages of that list, sorted by length, and asks Letterboxd for the length of some of its films to find where your range starts and ends. That is usually about 20 to 45 requests. With any other sort, it also loads the pages it needs to note which films fit and to gather them in that order, which can be most of the list the first time. The range you picked and what it found are kept until you close the tab.
 
 When you open someone's Following or Followers page, or your own Following page, it asks Letterboxd which of the people on the page follow you, the same way Letterboxd's own profile pages do. The answer is forgotten when you leave the page.
 
@@ -34,4 +39,4 @@ Oddlatch does not contact any other website.
 ## Permissions
 
 - **Storage:** saves the items listed above.
-- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.

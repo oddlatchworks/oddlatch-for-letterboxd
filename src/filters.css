@@ -1,0 +1,45 @@
+/* The card's frame and title come from the Roles card. */
+.oddlatch-filter-head { display: flex; align-items: center; margin: 0 -6px; border-radius: 3px; }
+.oddlatch-filters .oddlatch-filter-toggle {
+  display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; padding: 4px 6px; border-radius: 3px; text-align: left;
+}
+.oddlatch-filter-toggle strong { flex: 1; min-width: 0; overflow: hidden; color: #9ab; font-weight: 400; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.oddlatch-filter-toggle::after {
+  content: ""; flex: none; width: 5px; height: 5px; margin: -3px 2px 0;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .15s;
+}
+.oddlatch-filter-toggle[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(225deg); }
+.oddlatch-filters .oddlatch-filter-toggle:hover, .oddlatch-filter-toggle:hover strong { color: #fff; }
+.oddlatch-filter-head:hover { background: #2c3440; }
+.oddlatch-filter.-on .oddlatch-filter-toggle strong { color: #00e054; font-weight: 600; }
+.oddlatch-filters .oddlatch-filter-clear { padding: 4px 8px; border-radius: 3px; color: #9ab; font-size: 16px; text-decoration: none; }
+.oddlatch-filters .oddlatch-filter-clear:hover { background: #456; color: #fff; }
+.oddlatch-filters .oddlatch-filter-clear:focus-visible { outline: 2px solid #9ab; outline-offset: -1px; }
+.oddlatch-filter-menu { padding: 6px 0 4px; }
+.oddlatch-filters input.oddlatch-filter-input {
+  box-sizing: border-box; width: 100%; height: auto; margin: 0; padding: 6px 8px; border: 0; border-radius: 3px;
+  background: #2c3440; box-shadow: none; color: #def; font: inherit; line-height: 18px;
+}
+.oddlatch-filters input.oddlatch-filter-input::placeholder { color: #89a; opacity: 1; }
+.oddlatch-filters input.oddlatch-filter-input:focus { outline: 2px solid #9ab; outline-offset: -1px; background: #2c3440; color: #fff; }
+.oddlatch-filter-rows { position: relative; max-height: 216px; margin: 6px -6px 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #456 transparent; scrollbar-width: thin; }
+.oddlatch-filters .oddlatch-filter-rows a { display: block; padding: 2px 6px; border-radius: 3px; color: #9ab; text-decoration: none; overflow-wrap: anywhere; }
+.oddlatch-filters .oddlatch-filter-rows a:is(:hover, .-active) { background: #2c3440; color: #fff; }
+.oddlatch-filters .oddlatch-filter-rows a[aria-selected="true"] { color: #00e054; }
+.oddlatch-filter-note { margin: 6px 0 0; color: #89a; font-size: 12px; line-height: 16px; }
+.oddlatch-filter-note:empty { display: none; }
+.oddlatch-filter-heading { padding: 8px 6px 2px; color: #678; font-size: 11px; line-height: 16px; letter-spacing: .075em; text-transform: uppercase; }
+.oddlatch-filter-heading:first-child { padding-top: 2px; }
+.oddlatch-out, .oddlatch-off { display: none !important; }
+.oddlatch-runtime { clear: both; margin: 0 0 20px; padding: 10px 12px; border-radius: 3px; background: #2c3440; color: #9ab; font-size: 13px; line-height: 20px; text-align: center; }
+.oddlatch-filters .oddlatch-filter-rows button { display: block; width: 100%; padding: 2px 6px; border-radius: 3px; color: #9ab; text-align: left; }
+.oddlatch-filters .oddlatch-filter-rows button:hover { background: #2c3440; color: #fff; }
+.oddlatch-filters .oddlatch-filter-rows button[aria-pressed="true"] { color: #00e054; }
+.oddlatch-runtime-form { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.oddlatch-filters .oddlatch-runtime-form input { flex: 1; min-width: 0; text-align: center; }
+.oddlatch-filters .oddlatch-runtime-form button { padding: 6px 12px; border-radius: 3px; background: #456; color: #def; line-height: 18px; }
+.oddlatch-filters .oddlatch-runtime-form button:hover { background: #567; color: #fff; }
+.oddlatch-pages { clear: both; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 20px 0; color: #9ab; font-size: 13px; }
+.oddlatch-pages a { justify-self: start; padding: 6px 14px; border-radius: 3px; background: #2c3440; color: #9ab; text-decoration: none; }
+.oddlatch-pages > :last-child { justify-self: end; }
+.oddlatch-pages a:hover { background: #456; color: #fff; }

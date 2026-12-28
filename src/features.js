@@ -5,7 +5,7 @@ var OddlatchFeatures = (() => {
   // After an update, open pages still hold what the last version added, and none of it works
   // any more. This script runs first, so it clears that away.
   const ADDED = ['browse', 'card', 'editor', 'editor-preview', 'follows', 'header',
-    'marks', 'note', 'panel', 'picker', 'search', 'switch'];
+    'marks', 'note', 'pages', 'panel', 'picker', 'runtime', 'search', 'switch'];
   document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
 
   const LIST = [
@@ -17,6 +17,8 @@ var OddlatchFeatures = (() => {
       about: 'See how many of an actor\'s performances you have watched. Needs you to be signed in.' },
     { id: 'posterButtons', group: 'Actor pages', name: 'Poster buttons',
       about: 'Hover over a poster to count a film as a performance or take it out. Changes you already made still count when this is off.' },
+    { id: 'listFilters', group: 'Browsing', name: 'List filters',
+      about: 'Filter any list by country, language, runtime and theme, in a card in its right column. Works together with Letterboxd\'s own filters. Letterboxd has no filter for runtime, so Oddlatch finds those films itself. On a long list that can take half a minute, and the page reloads once to show them.' },
     { id: 'ratingLists', group: 'Browsing', name: 'Official lists',
       about: 'Find Letterboxd\'s official top lists in the Rating menu on the Films page, and in a card on each official list.' },
     { id: 'randomFilm', group: 'Browsing', name: 'Random film',
@@ -35,6 +37,16 @@ var OddlatchFeatures = (() => {
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
     { id: 'searchSuggestions', group: 'Header', name: 'Search suggestions',
       about: 'See matching films as you type in the search bar at the top of Letterboxd.' },
+    { id: 'listDecade', group: 'Letterboxd\'s list filters', name: 'Decade',
+      about: 'Show Letterboxd\'s own Decade menu on lists. A menu you are using stays until you clear it.' },
+    { id: 'listGenre', group: 'Letterboxd\'s list filters', name: 'Genre',
+      about: 'Show Letterboxd\'s own Genre menu on lists.' },
+    { id: 'listService', group: 'Letterboxd\'s list filters', name: 'Service',
+      about: 'Show Letterboxd\'s own Service menu on lists.' },
+    { id: 'listSort', group: 'Letterboxd\'s list filters', name: 'Sort by',
+      about: 'Show Letterboxd\'s own Sort by menu on lists.' },
+    { id: 'listVisibility', group: 'Letterboxd\'s list filters', name: 'Visibility',
+      about: 'Show Letterboxd\'s own eye menu on lists. Hiding it does not turn off anything you chose in it.' },
     { id: 'followsYou', group: 'Network', name: 'Follows you',
       about: 'See who follows you back on Following and Followers pages. Needs you to be signed in.' },
     { id: 'textToolbar', group: 'Writing', name: 'Text toolbar',

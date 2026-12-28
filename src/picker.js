@@ -16,6 +16,9 @@
   const readFilms = (page) => [...page.querySelectorAll(POSTER)]
     .filter((film) => !film.closest('aside, .sidebar, header, .oddlatch-picker'));
 
+  // The films on a page, without the ones the Runtime filter took out.
+  const filmsOn = (number, page) => (globalThis.OddlatchListRange?.inside(number, readFilms(page)) ?? readFilms(page));
+
   function pageKind() {
     if (document.querySelector('.actions-panel[data-component-class="ContributorSidebar"]')) return 'person';
     if (/^\/[\w-]+\/watchlist\//.test(location.pathname)) return 'watchlist';
@@ -28,8 +31,11 @@
     const links = [...document.querySelectorAll('.pagination a[href*="/page/"]')].map((link) => link.getAttribute('href'));
     const current = Number(location.pathname.match(/\/page\/(\d+)\//)?.[1] ?? 1);
     const last = Math.max(current, ...links.map((link) => Number(link.match(/\/page\/(\d+)\//)?.[1] ?? 1)));
-    const base = location.pathname.replace(/page\/\d+\/$/, '');
-    return { current, last, pathOf: (number) => (number > 1 ? `${base}page/${number}/` : base) };
+    // The Runtime filter leaves only some pages.
+    const range = globalThis.OddlatchListRange;
+    const base = range?.path ?? location.pathname.replace(/page\/\d+\/$/, '');
+    const numbers = range ? { first: range.first, last: range.last } : { first: 1, last };
+    return { current: range?.path ? 0 : current, ...numbers, pathOf: (number) => (number > 1 ? `${base}page/${number}/` : base) };
   }
 
   // On actor pages with roles sorted by Oddlatch: performances, or the count you clicked.
@@ -109,24 +115,24 @@
 
   // Returns { film }, or { film: null, more } where `more` says pages are left to check.
   async function pick(which) {
-    const { current, last, pathOf } = readPages();
-    if (last === 1) {
-      const films = readFilms(document).filter(rightKind).map(asPick);
+    const { current, first, last, pathOf } = readPages();
+    if (last <= first && (last === current || last < first)) {
+      const films = filmsOn(current, document).filter(rightKind).map(asPick);
       return { film: anyOf(await fitting(films, which)) };
     }
-    if (!loaded.has(current)) loaded.set(current, readFilms(document).map(asPick));
-    let size = loaded.get(current).length;
+    if (current && !loaded.has(current)) loaded.set(current, filmsOn(current, document).map(asPick));
+    let size = loaded.get(current)?.length ?? 0;
     let loads = 0;
     let more = false;
     let spare = [];
-    for (const number of shuffle(Array.from({ length: last }, (_, index) => index + 1))) {
+    for (const number of shuffle(Array.from({ length: last - first + 1 }, (_, index) => first + index))) {
       if (!loaded.has(number)) {
         if (loads === MAX_LOADS) {
           more = true;
           continue;
         }
         loads += 1;
-        loaded.set(number, readFilms(await OddlatchWatched.loadPage(pathOf(number))).map(asPick));
+        loaded.set(number, filmsOn(number, await OddlatchWatched.loadPage(pathOf(number))).map(asPick));
       }
       const films = loaded.get(number);
       size = Math.max(size, films.length);
