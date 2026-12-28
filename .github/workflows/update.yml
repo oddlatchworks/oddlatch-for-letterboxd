@@ -1,0 +1,316 @@
+name: Update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > /tmp/p.patch <<'E'
+          diff --git a/PRIVACY.md b/PRIVACY.md
+          --- a/PRIVACY.md
+          +++ b/PRIVACY.md
+          @@ -29,2 +29,4 @@ When you open the **Country** or **Language** menu on a list or watchlist, it lo
+           
+          +When you open a cast or crew page while signed in, it asks Letterboxd how you rated that person's films, the same way Letterboxd's own posters do. The answer is forgotten when you leave the page.
+          +
+           When you open a page of collections, it asks Letterboxd which of their films you have watched, the same way Letterboxd's own posters do. That answer is forgotten when you leave the page. For a collection of more than three films, it first loads the list of its films from Letterboxd, at most once a month unless a film is added. Only collections near the part of the page you are looking at are checked.
+          @@ -44,2 +46,2 @@ Oddlatch does not contact any other website.
+           - **Storage:** saves the items listed above.
+          -- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, adds the list size card to pages of lists, adds your progress to pages of collections, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, comments, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+          +- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, adds the list size card to pages of lists, adds your progress to pages of collections, adds the chart of your ratings to cast and crew pages, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, comments, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+          diff --git a/README.md b/README.md
+          --- a/README.md
+          +++ b/README.md
+          @@ -65,2 +65,6 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
+           
+          +### Cast and crew pages
+          +
+          +- **Your ratings.** A chart of how you rated the films of an actor, director or anyone else in the cast or crew, with your average. On actor pages it follows the role filter, so documentaries and archive footage don't skew it.
+          +
+           ### Film pages
+          diff --git a/src/features.js b/src/features.js
+          --- a/src/features.js
+          +++ b/src/features.js
+          @@ -7,3 +7,3 @@ var OddlatchFeatures = (() => {
+             const ADDED = ['browse', 'card', 'collection', 'editor', 'editor-preview', 'follows', 'header',
+          -    'marks', 'note', 'pages', 'panel', 'picker', 'runtime', 'search', 'switch'];
+          +    'marks', 'note', 'pages', 'panel', 'picker', 'ratings', 'runtime', 'search', 'switch'];
+             document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
+          @@ -34,2 +34,4 @@ var OddlatchFeatures = (() => {
+                 choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
+          +    { id: 'yourRatings', group: 'Cast and crew pages', name: 'Your ratings',
+          +      about: 'See a chart of how you rated a person\'s films, with your average. On actor pages it follows the role filter. Needs you to be signed in.' },
+               { id: 'anniversary', group: 'Film pages', name: 'Release anniversary',
+          diff --git a/src/manifest.json b/src/manifest.json
+          --- a/src/manifest.json
+          +++ b/src/manifest.json
+          @@ -3,3 +3,3 @@
+             "name": "Oddlatch for Letterboxd",
+          -  "version": "0.29.0",
+          +  "version": "0.30.0",
+             "description": "See what an actor actually performed in. Filters \"Self\" and archive footage credits on Letterboxd actor pages.",
+          @@ -38,3 +38,4 @@
+                   "picker.js",
+          -        "links.js"
+          +        "links.js",
+          +        "ratings.js"
+                 ],
+          @@ -46,3 +47,4 @@
+                   "picker.css",
+          -        "links.css"
+          +        "links.css",
+          +        "ratings.css"
+                 ],
+          diff --git a/src/ratings.css b/src/ratings.css
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/ratings.css
+          @@ -0,0 +1,21 @@
+          +.oddlatch-ratings {
+          +  clear: both; box-sizing: border-box; margin: 20px 0; padding: 12px;
+          +  border: 1px solid #303840; border-radius: 3px; color: #9ab; font-size: 13px; line-height: 20px; text-align: left;
+          +}
+          +.oddlatch-ratings .oddlatch-ratings-title {
+          +  display: flex; justify-content: space-between; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid #303840;
+          +  color: #9ab; font-size: 11px; font-weight: 400; line-height: 16px; letter-spacing: .075em; text-transform: uppercase;
+          +}
+          +.oddlatch-ratings-chart { display: flex; align-items: flex-end; gap: 12px; }
+          +.oddlatch-ratings .oddlatch-ratings-bars { display: flex; flex: 1; gap: 1px; height: 56px; margin: 0; padding: 0; list-style: none; }
+          +.oddlatch-ratings-bars > li { position: relative; display: flex; flex: 1; align-items: flex-end; margin: 0; padding: 0; }
+          +.oddlatch-ratings-bar { display: block; width: 100%; height: 100%; border-radius: 2px 2px 0 0; background: #678; transition: height .3s; }
+          +.oddlatch-ratings-bars > .-empty > .oddlatch-ratings-bar { height: 1px; border-radius: 0; background: #456; }
+          +.oddlatch-ratings-bars > li:hover > .oddlatch-ratings-bar { background: #00e054; }
+          +/* Read out by screen readers. The line under the chart shows the same words when you point at a bar. */
+          +.oddlatch-ratings-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+          +.oddlatch-ratings-average { flex: none; color: #00e054; line-height: 24px; white-space: nowrap; }
+          +.oddlatch-ratings-average[hidden] { display: none; }
+          +.oddlatch-ratings-average strong { margin-right: 2px; color: #def; font-size: 24px; font-weight: 300; }
+          +.oddlatch-ratings .oddlatch-ratings-note { min-height: 16px; margin: 6px 0 0; color: #9ab; font-size: 11px; line-height: 16px; }
+          +@media (prefers-reduced-motion: reduce) { .oddlatch-ratings-bar { transition: none; } }
+          diff --git a/src/ratings.js b/src/ratings.js
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/ratings.js
+          @@ -0,0 +1,152 @@
+          +// "Your ratings" on cast and crew pages: a chart of how you rated this person's films.
+          +// On actor pages it covers the same films as your completion: performances, or the count you clicked.
+          +(() => {
+          +  const { make } = OddlatchSettings;
+          +  const root = document.documentElement;
+          +  if (!document.querySelector('.actions-panel[data-component-class="ContributorSidebar"]')) return;
+          +  if (!OddlatchWatched.username()) return; // Nothing to show when you are signed out.
+          +
+          +  let features = {};
+          +  let ratings = null; // Your rating of each film, from 1 to 10 half stars.
+          +  let watched = new Set();
+          +  let running = null;
+          +
+          +  const findFilms = () => [...document.querySelectorAll('li [data-item-slug]')].flatMap((film) => {
+          +    if (film.closest('aside, .sidebar, header')) return [];
+          +    const id = film.dataset.posteredIdentifier?.match(/film:\d+/)?.[0];
+          +    return id ? [{ id, item: film.closest('li') }] : [];
+          +  });
+          +  const stars = (rating) => '★'.repeat(Math.floor(rating / 2)) + (rating % 2 ? '½' : '');
+          +
+          +  const card = make('section', 'oddlatch-ratings');
+          +  card.setAttribute('aria-label', 'Your ratings');
+          +  const total = make('span', 'oddlatch-ratings-total');
+          +  const title = make('h3', 'oddlatch-ratings-title', 'Your ratings');
+          +  title.append(total);
+          +  const chart = make('div', 'oddlatch-ratings-chart');
+          +  const bars = make('ol', 'oddlatch-ratings-bars');
+          +  const columns = Array.from({ length: 10 }, (_, index) => {
+          +    const column = make('li');
+          +    const bar = make('span', 'oddlatch-ratings-bar');
+          +    const words = make('span', 'oddlatch-ratings-words');
+          +    column.append(bar, words);
+          +    bars.append(column);
+          +    return { rating: index + 1, column, bar, words };
+          +  });
+          +  const average = make('div', 'oddlatch-ratings-average');
+          +  const mean = make('strong');
+          +  average.append(mean, make('span', '', '★'));
+          +  chart.append(bars, average);
+          +  const note = make('p', 'oddlatch-ratings-note');
+          +  note.setAttribute('role', 'status');
+          +  const RESTING = '½ to ★★★★★';
+          +  card.append(title, chart, note);
+          +  let resting = RESTING;
+          +  for (const { column, words } of columns) {
+          +    column.addEventListener('mouseenter', () => { note.textContent = words.textContent; });
+          +    column.addEventListener('mouseleave', () => { note.textContent = resting; });
+          +  }
+          +
+          +  // The films the role filter counts. Everything counts when it is off, or on other pages.
+          +  function counts(item) {
+          +    if (!features.roleFilter || !item.dataset.oddlatchKind) return true;
+          +    const only = root.dataset.oddlatchOnly ?? 'performance';
+          +    return only === 'changed' ? item.hasAttribute('data-oddlatch-changed') : item.dataset.oddlatchKind === only;
+          +  }
+          +
+          +  function place() {
+          +    if (card.isConnected) return;
+          +    const roles = document.querySelector('.oddlatch-card[aria-label="Oddlatch role filters"]');
+          +    const above = roles ?? document.querySelector('.progress-panel');
+          +    const column = document.querySelector('.sidebar, main aside');
+          +    if (above) above.after(card);
+          +    else column?.append(card);
+          +  }
+          +
+          +  function draw() {
+          +    if (!features.yourRatings || !ratings?.size) {
+          +      card.remove();
+          +      return;
+          +    }
+          +    const tally = new Array(11).fill(0);
+          +    const seen = new Set();
+          +    for (const { id, item } of findFilms()) {
+          +      if (seen.has(id) || !ratings.has(id) || !counts(item)) continue;
+          +      seen.add(id);
+          +      tally[ratings.get(id)] += 1;
+          +    }
+          +    const most = Math.max(...tally, 1);
+          +    const sum = tally.reduce((all, count, rating) => all + count * rating, 0);
+          +    for (const { rating, column, bar, words } of columns) {
+          +      const count = tally[rating];
+          +      bar.style.height = count ? `${Math.max(4, (count / most) * 100)}%` : '';
+          +      column.classList.toggle('-empty', !count);
+          +      const share = seen.size ? Math.round((count / seen.size) * 100) : 0;
+          +      words.textContent = `${stars(rating)} ${count} ${count === 1 ? 'film' : 'films'}${count ? ` (${share}%)` : ''}`;
+          +    }
+          +    total.textContent = seen.size;
+          +    average.hidden = !seen.size;
+          +    mean.textContent = seen.size ? (sum / seen.size / 2).toFixed(1) : '';
+          +    average.title = seen.size ? `Your average is ${(sum / seen.size / 2).toFixed(2)} stars` : '';
+          +    resting = seen.size ? RESTING : 'You haven’t rated any of these.';
+          +    note.textContent = resting;
+          +    place();
+          +  }
+          +
+          +  async function load(ids) {
+          +    const count = Number(document.querySelector('.progress-panel')?.dataset.count ?? NaN);
+          +    if (!ids && count === 0) return;
+          +    const all = ids ?? [...new Set(findFilms().map(({ id }) => id))];
+          +    // You can only rate what you have watched, so there is no need to go on once those are all found.
+          +    const found = await OddlatchWatched.ratingsOf(all, ids ? Infinity : count);
+          +    ratings ??= new Map();
+          +    all.forEach((id) => { ratings.delete(id); watched.delete(id); });
+          +    found.ratings.forEach((rating, id) => ratings.set(id, rating));
+          +    found.watched.forEach((id) => watched.add(id));
+          +    draw();
+          +  }
+          +  const warn = (error) => console.warn('Oddlatch could not load your ratings:', error);
+          +
+          +  // Rating a film on this page also marks it as watched, so ask about it again shortly after.
+          +  const marked = new Set();
+          +  let later;
+          +  let soon;
+          +  const page = new MutationObserver((changes) => {
+          +    for (const { attributeName, target } of changes) {
+          +      const id = target.dataset.productionUid;
+          +      if (attributeName !== 'data-watched' || !id || !ratings) continue;
+          +      if ((target.dataset.watched === 'true') === watched.has(id)) continue;
+          +      marked.add(id);
+          +      clearTimeout(later);
+          +      later = setTimeout(() => {
+          +        const ids = [...marked];
+          +        marked.clear();
+          +        load(ids).catch(warn);
+          +      }, 1500);
+          +    }
+          +    clearTimeout(soon);
+          +    soon = setTimeout(draw, 50);
+          +  });
+          +
+          +  const start = (state) => {
+          +    features = state;
+          +    page.disconnect();
+          +    if (features.yourRatings) {
+          +      const grid = findFilms()[0]?.item.parentElement;
+          +      if (!grid) return;
+          +      page.observe(grid, { subtree: true, childList: true, attributes: true,
+          +        attributeFilter: ['data-watched', 'data-oddlatch-kind', 'data-oddlatch-changed'] });
+          +      page.observe(root, { attributes: true, attributeFilter: ['data-oddlatch-only'] });
+          +      running ??= load().catch((error) => { running = null; warn(error); });
+          +    }
+          +    draw();
+          +  };
+          +  // Going back can restore the page as it was left, so look again.
+          +  addEventListener('pageshow', ({ persisted }) => {
+          +    if (!persisted || !features.yourRatings) return;
+          +    ratings = null;
+          +    load().catch(warn);
+          +  });
+          +  OddlatchFeatures.watch(start);
+          +  OddlatchFeatures.load().then(start).catch(warn);
+          +})();
+          diff --git a/src/watched.js b/src/watched.js
+          --- a/src/watched.js
+          +++ b/src/watched.js
+          @@ -52,6 +52,5 @@ var OddlatchWatched = (() => {
+           
+          -  // Asks Letterboxd which of these films or people something is true for, the same way
+          -  // its own pages do. `field` is what to ask about, and `answer` is where the reply lists them.
+          -  async function ask(field, ids, answer) {
+          -    const found = new Set();
+          +  // Asks Letterboxd about these films or people, the same way its own pages do. `field` is what to
+          +  // ask about. `read` gets each reply, and can return true when there is no need to go on.
+          +  async function lookUp(field, ids, read) {
+               for (let start = 0; start < ids.length; start += BATCH) {
+          @@ -69,8 +68,30 @@ var OddlatchWatched = (() => {
+                 const reply = JSON.parse(await response.text());
+          -      const matches = reply[answer] ?? []; // Letterboxd leaves the list out when nothing matches.
+          -      if (!reply.result || !Array.isArray(matches)) throw new Error('The lookup gave an unexpected answer');
+          -      matches.forEach((id) => found.add(id));
+          +      const list = (name) => {
+          +        const matches = reply[name] ?? []; // Letterboxd leaves a list out when nothing matches.
+          +        if (!reply.result || !Array.isArray(matches)) throw new Error('The lookup gave an unexpected answer');
+          +        return matches;
+          +      };
+          +      if (read(list)) break;
+               }
+          +  }
+          +  // Which of them something is true for. `answer` is where the reply lists them.
+          +  async function ask(field, ids, answer) {
+          +    const found = new Set();
+          +    await lookUp(field, ids, (list) => { list(answer).forEach((id) => found.add(id)); });
+               return found;
+             }
+          +  // Your ratings, from 1 to 10 half stars, and what you watched. Stops once it has found
+          +  // `enough` watched films.
+          +  async function ratingsOf(ids, enough = Infinity) {
+          +    const watched = new Set();
+          +    const ratings = new Map();
+          +    await lookUp('productions', ids, (list) => {
+          +      list('watched').forEach((id) => watched.add(id));
+          +      for (const { uid, rating } of list('ratings')) {
+          +        if (Number.isInteger(rating) && rating >= 1 && rating <= 10) ratings.set(uid, rating);
+          +      }
+          +      return watched.size >= enough;
+          +    });
+          +    return { ratings, watched };
+          +  }
+             // Takes and returns ids such as "film:2702".
+          @@ -158,3 +179,3 @@ var OddlatchWatched = (() => {
+           
+          -  return { track, loadText, loadPage, username, ask, whichWatched, savedFilms };
+          +  return { track, loadText, loadPage, username, ask, whichWatched, ratingsOf, savedFilms };
+           })();
+          E
+          git apply --index --whitespace=nowarn /tmp/p.patch
+          sha256sum -c <<'E'
+          1c1ad8478b27808e6116e7ed2fb16442f0fc82c72d29162e8a48fa2948e59ad5  PRIVACY.md
+          964b67393d9896e5dff5c183ba75fb525321570846beefdd8c8902453c25759c  README.md
+          b7976db0f5344b49cb8457187961b62f6956afdb6c82d40b66e020d20f3c3691  src/features.js
+          a7c9df86841ced8523472d42839fd1da88337e1589813803f8cb17ab5089f595  src/manifest.json
+          c1bdefe27ddeb1c9c08e4dc620a658293ab6482245e1f3295e14981b912d06be  src/ratings.css
+          f252e9e3c0c32379b789745208b601de390bfee3a00731975a3f0b78d41cfd6e  src/ratings.js
+          54ef16ce5ab09995ffc2598dc889710dc671196c469461c8cdaf0261c13ab711  src/watched.js
+          E
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Oddlatch 0.30.0: your ratings on cast and crew pages'
+          git push
