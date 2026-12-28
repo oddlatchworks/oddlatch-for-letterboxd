@@ -4,6 +4,7 @@ critics *Best Picture|Best Family Film|Best Foreign Language Film|Best Popular F
 bafta *Best Film|Best Animated Film|Best Children's & Family Film|Best Factual Film|Best Fictional Film|Best Film Not in the English Language|Best Short Factual Film|Best Short Film|Best Specialised Film|Lloyds Bank People's Vote for the Most Popular Film|Most Promising Newcomer to Film|Most Promising Newcomer to Leading Film Roles|Orange Film of the Year|Outstanding British Film|Best British Art Direction|Best British Art Direction, Black and White|Best British Art Direction, Colour|Best Direction|Outstanding Debut by a British Writer, Director or Producer|Best Actor|Best British Actor|Best Foreign Actor|Best Actress|Best British Actress|Best Foreign Actress|Best Supporting Actor|Best Supporting Actress|Best Casting|Best Adapted Screenplay|Best British Screenplay|Best Original Screenplay|Best Screenplay|Best British Cinematography, Black and White|Best British Cinematography, Colour|Best British Costume Design, Black and White|Best British Costume Design, Colour|Best Cinematography|Best Costume Design|Best Documentary|Best Editing|Best Makeup and Hair|Best Original Music|Best Original Song|Best Production Design|Best Short Animation|Best Sound|Best Special Visual Effects|John Grierson Award|Outstanding British Contribution to Cinema|Robert Flaherty Award|Special Award|United Nations Award
 cannes *Palme d'Or|*Grand Prix (top prize)|Best Adventure and Crime Film|Best Dramatic Film|Best Lyrical Film|Best Psychological and Love Film|Best Short Film|Best Social Film|Film Authors' Association Prize|Prize for Best Filmed Coverage|Short Film Best Animation|Short Film Best Fiction Film|Short Film Best Fictional Film|Short Film Best Film on Art|Short Film Documentary Prize|Short Film First Jury Prize|Short Film Grand Prix|Short Film Grand Prix (Fiction)|Short Film Grand Prix (Newsreel)|Short Film Grand Prix (Scientific Film)|Short Film Grand Prix du Jury|Short Film International Peace Prize|Short Film Jury Prize|Short Film Jury Prize for Animation|Short Film Jury Prize for Fiction|Short Film Palme d'Or|Short Film Prize for Colour|Short Film Prize for Entertainment Film|Short Film Prize for Factual Film|Short Film Prize for Filmed Coverage|Short Film Prize for Nature Film|Short Film Prize for Poetic Fantasy|Short Film Prize for Puppet Film|Short Film Second Jury Prize|Short Film Second Prize|Short Film Special Jury Prize|Short Film Special Jury Prize (Scientific or Teaching Film)|Short Film Special Prize|Short Film Technical Grand Prize|Short Film Technical Prize|Short Film Third Prize|Un Certain Regard Best First Film|Special Palme d'Or|Grand Prix|Grand Prix Spécial du Jury|Best Art Direction|Best Director|Un Certain Regard Best Director|Best Actor|Un Certain Regard Best Actor|Best Actress|Un Certain Regard Best Actress|Best Supporting Actor|Best Supporting Actress|Un Certain Regard Ensemble Prize|Best Screenplay|Un Certain Regard Best Screenplay|20th Anniversary Prize|25th Anniversary Prize|35th Anniversary Prize|40th Anniversary Prize|45th Anniversary Prize|55th Anniversary Prize|60th Anniversary Prize|75th Anniversary Prize|Best Acting Award|Best Animation Design|Best Artistic Contribution|Best Cinematic Transposition|Best Cinematography|Best Colour|Best Comedy|Best Documentary|Best Evocation of a Revolutionary Epic|Best First Work|Best Human Document|Best Music|Best Musical Comedy|Best Poetic Humour|Caméra d'Or|Contemporary Cinema Prize|Gary Cooper Award|Grand Prize of the Jury|International Awards|International Committee for the Diffusion of Arts and Letters Prize|International Jury Prize|International Peace Prize|International Prize|Jury Prize|Prix du Président du Jury Un Certain Regard|Prix du Regard Original|Prix du Regard vers l'Avenir|Prize for Best Editing|Prize for Best Subject|Special Award|Special Jury Prize|Special Prize|Technical Prize|Un Certain Regard Best Performance|Un Certain Regard Coup de Cœur Prize|Un Certain Regard Freedom Prize|Un Certain Regard Jury Prize|Un Certain Regard Knockout Prize|Un Certain Regard New Voice Prize|Un Certain Regard Poetry of Cinema Prize|Un Certain Regard Premier Regard Prize|Un Certain Regard Prix de l'intimité|Un Certain Regard Prize|Un Certain Regard Prize of Courage|Un Certain Regard Prize of Hope|Un Certain Regard Prize of Originality|Un Certain Regard Promising Future Prize|Un Certain Regard Special Jury Prize|Un Certain Regard Special Prize|Un Certain Regard Youth Prize|Un Certain Talent Prize|Young Cinema Award
 actor *Best Cast|Best Actor|Best Actress|Best Supporting Actor|Best Supporting Actress|Best Stunt Ensemble
+razzies *Worst Picture|Worst Picture of the Decade|Worst Written Film Grossing Over $100 Million|Worst Director|Worst Actor|Worst Actress|Worst Supporting Actor|Worst Supporting Actress|Worst Screen Couple / Screen Ensemble|Worst Screen Ensemble|Worst Screenplay|Barry L. Bumstead Award|Governor's Award for Distinguished Under-Achievement in Choreography|Most Flatulent Teen-Targeted Movie|Recipient|The Razzie Nominee So Rotten You Loved It|Worst "Comedy" of Our First 25 Years|Worst "Drama" of Our First 25 Years|Worst "Musical" of Our First 25 Years|Worst Excuse for Family Entertainment|Worst Excuse for a Horror Movie|Worst Excuse for an Actual Movie|Worst Eye-Gouging Misuse of 3-D|Worst Musical Score|Worst New Star|Worst Original Song|Worst Prequel or Sequel|Worst Prequel, Remake, Rip-off or Sequel|Worst Reckless Disregard for Human Life and Public Property|Worst Remake or Rip-off|Worst Remake or Sequel|Worst Remake, Rip-off or Sequel|Worst Screen Combo|Worst Screen Couple|Worst Visual Effects
 tt0017822 oscars:32
 tt0018037 oscars:44
 tt0018379 oscars:2,9,13
@@ -1341,6 +1342,8 @@ tt0080157 bafta:26,37
 tt0080310 cannes:52
 tt0080373 cannes:43
 tt0080388 bafta:17,19
+tt0080453 razzies:5
+tt0080492 razzies:0,10
 tt0080549 oscars:9 globes:2,14
 tt0080561 cannes:88
 tt0080612 cannes:79
@@ -1349,11 +1352,16 @@ tt0080678 bafta:0,19,43
 tt0080684 oscars:41,45 bafta:41
 tt0080716 oscars:30,31 globes:24 bafta:45
 tt0080762 oscars:24
+tt0080798 razzies:6
+tt0080855 razzies:3
 tt0080874 cannes:79
+tt0080888 razzies:7
 tt0080913 globes:10
+tt0080948 razzies:4,6
 tt0080979 bafta:17,37 cannes:0
 tt0080987 oscars:25
 tt0081040 oscars:17
+tt0081110 razzies:25
 tt0081150 oscars:11,14 globes:17
 tt0081176 cannes:43
 tt0081237 globes:18
@@ -1362,9 +1370,10 @@ tt0081398 oscars:8,26 globes:9 bafta:11,39
 tt0081546 cannes:53
 tt0081568 globes:23
 tt0081616 cannes:53,55
+tt0081777 razzies:3
 tt0082010 oscars:29
 tt0082031 oscars:10,31 globes:2,10,16,24
-tt0082122 globes:28
+tt0082122 globes:28 razzies:5,6,24
 tt0082158 oscars:0,14,21,30 globes:6 bafta:0,25,37 cannes:52
 tt0082187 oscars:25
 tt0082198 globes:15
@@ -1375,19 +1384,24 @@ tt0082416 globes:13 bafta:22,41,45
 tt0082443 oscars:24
 tt0082477 bafta:31
 tt0082484 oscars:29 bafta:40
+tt0082648 razzies:4,23,24
 tt0082678 cannes:80
 tt0082736 oscars:27 cannes:55
+tt0082766 razzies:0,1,5,6,7,10
 tt0082800 cannes:80
 tt0082846 oscars:8,9,13 globes:1,9,18 bafta:22
 tt0082853 globes:17
+tt0082886 razzies:25
 tt0082894 globes:14
 tt0082933 cannes:50
 tt0082964 cannes:50
 tt0082971 oscars:26,32,41,43,45 bafta:43
 tt0082979 oscars:7,11,18 globes:7 bafta:25,26
 tt0083105 bafta:38
+tt0083170 razzies:5
 tt0083293 oscars:28
 tt0083522 cannes:79
+tt0083564 razzies:7
 tt0083658 bafta:36,37,43
 tt0083688 oscars:28
 tt0083702 bafta:38
@@ -1401,6 +1415,7 @@ tt0083987 oscars:0,7,8,14,18,21,26,32 globes:6,7,9,11,18 bafta:0,11,17,19,26
 tt0084058 bafta:28
 tt0084116 cannes:59
 tt0084118 oscars:25
+tt0084132 razzies:0,3,4,10
 tt0084149 cannes:67
 tt0084198 cannes:88
 tt0084335 oscars:13 bafta:31,39 cannes:0,48
@@ -1411,6 +1426,7 @@ tt0084390 cannes:0
 tt0084422 cannes:43
 tt0084434 oscars:10,31 globes:16,24 bafta:42
 tt0084503 bafta:42,45
+tt0084504 razzies:3,23,25
 tt0084516 bafta:46
 tt0084548 cannes:50
 tt0084672 oscars:28
@@ -1425,22 +1441,28 @@ tt0084874 oscars:27
 tt0084934 cannes:0
 tt0085180 cannes:46
 tt0085297 bafta:5 cannes:67
+tt0085318 razzies:7
 tt0085461 globes:9
 tt0085478 globes:10,14 bafta:0,19,22
 tt0085548 oscars:25
 tt0085549 oscars:31 globes:23,24 bafta:39
 tt0085613 bafta:7
 tt0085655 oscars:24
+tt0085672 razzies:7,24
 tt0085794 bafta:30
 tt0085859 bafta:17
+tt0085863 razzies:0,3,5,10,23,25
 tt0085933 bafta:41
 tt0085959 cannes:43
 tt0085963 cannes:48
+tt0086011 razzies:4
 tt0086022 cannes:46
 tt0086190 oscars:45 bafta:46
 tt0086197 oscars:26,30,41,42
+tt0086232 razzies:6
 tt0086312 globes:17
 tt0086372 cannes:50
+tt0086379 razzies:6
 tt0086388 oscars:17
 tt0086423 oscars:8,14 globes:9
 tt0086425 oscars:0,7,9,10,13 globes:1,13,16,18
@@ -1451,9 +1473,11 @@ tt0086619 oscars:40 globes:2,7
 tt0086879 oscars:0,7,8,13,21,29,32,41 globes:1,7,9,18 bafta:36,39,40,45
 tt0086904 cannes:67
 tt0086969 cannes:43
+tt0086987 razzies:0,3,5,10,23,24
 tt0087003 bafta:30
 tt0087019 cannes:50
 tt0087040 oscars:17
+tt0087078 razzies:24
 tt0087089 bafta:37
 tt0087144 oscars:27
 tt0087332 bafta:42
@@ -1461,20 +1485,24 @@ tt0087365 bafta:40
 tt0087469 oscars:43 bafta:46
 tt0087553 oscars:10,18,26 globes:16 bafta:0,11,19,28,36,39,43,45
 tt0087718 globes:10
+tt0087795 razzies:5
 tt0087843 bafta:37,41
 tt0087884 bafta:17 cannes:0
 tt0087892 oscars:11,30 globes:6,17,23 bafta:22
 tt0087921 oscars:9,14 globes:13
 tt0087957 oscars:40
+tt0088001 razzies:4,25
 tt0088007 oscars:45
 tt0088011 globes:2,14
 tt0088040 cannes:48
+tt0088044 razzies:5
 tt0088177 oscars:25
 tt0088184 cannes:79
 tt0088241 cannes:55
 tt0088275 oscars:24
 tt0088318 cannes:46
 tt0088332 oscars:28
+tt0088395 razzies:7
 tt0088414 oscars:31 globes:24
 tt0088650 bafta:38
 tt0088680 cannes:46
@@ -1501,10 +1529,15 @@ tt0089755 oscars:0,7,13,18,30,32,41 globes:1,16,23 bafta:28,36,45
 tt0089838 bafta:22,25,26
 tt0089841 oscars:11 globes:2,7,10,14 bafta:28
 tt0089853 globes:18 bafta:0,30
+tt0089880 razzies:0,4,10,25
 tt0089881 oscars:21 bafta:5,40
+tt0089893 razzies:24
 tt0089902 cannes:46
+tt0089927 razzies:3,4,7,23,24
 tt0089941 globes:9
+tt0089964 razzies:5
 tt0090015 bafta:38
+tt0090060 razzies:6
 tt0090203 oscars:9
 tt0090319 oscars:31 globes:24
 tt0090329 oscars:14,26 bafta:41
@@ -1521,6 +1554,8 @@ tt0090965 oscars:24
 tt0091064 oscars:29
 tt0091152 oscars:17
 tt0091167 oscars:10,11,14 globes:2 bafta:17,30
+tt0091178 razzies:7
+tt0091225 razzies:0,10,24,34
 tt0091288 bafta:0,25,28,36
 tt0091530 oscars:18 globes:18,23 bafta:25,39,41 cannes:0
 tt0091538 globes:9 bafta:19 cannes:48
@@ -1532,14 +1567,17 @@ tt0091763 oscars:0,7,26,41 globes:1,7,16 bafta:17,39
 tt0091787 oscars:28
 tt0091867 oscars:13,21,32 globes:17 bafta:0,22,26,37,43
 tt0091869 cannes:50
+tt0091934 razzies:5
 tt0092068 cannes:48
 tt0092090 cannes:88
 tt0092099 oscars:31 globes:24
+tt0092133 razzies:0,3,4,6,25
 tt0092235 oscars:25
 tt0092569 globes:13
 tt0092583 bafta:7
 tt0092593 bafta:17
 tt0092603 oscars:27 bafta:5
+tt0092644 razzies:25
 tt0092804 bafta:45
 tt0092890 oscars:31 globes:24
 tt0092929 cannes:67
@@ -1551,11 +1589,15 @@ tt0093191 cannes:46
 tt0093209 globes:2 bafta:26
 tt0093260 oscars:43
 tt0093267 cannes:60
+tt0093278 razzies:3
+tt0093300 razzies:34
 tt0093389 oscars:0,7,13,18,21,26,30,32,41 globes:1,7,18,23 bafta:0,37,40
+tt0093405 razzies:0,4,10
 tt0093431 bafta:22
 tt0093488 oscars:17
 tt0093565 oscars:9,11,14 globes:14,17
 tt0093664 cannes:48
+tt0093692 razzies:6,24
 tt0093713 oscars:27 globes:6 cannes:0
 tt0093754 cannes:43
 tt0093776 cannes:67
@@ -1566,8 +1608,10 @@ tt0093964 cannes:50
 tt0094011 cannes:0
 tt0094076 cannes:46
 tt0094119 oscars:24
+tt0094169 razzies:3
 tt0094226 oscars:10 globes:16 bafta:41
-tt0094291 oscars:8 globes:9
+tt0094291 oscars:8 globes:9 razzies:7
+tt0094321 razzies:5
 tt0094331 bafta:30
 tt0094332 bafta:46
 tt0094349 cannes:88
@@ -1575,10 +1619,13 @@ tt0094363 oscars:25
 tt0094606 oscars:11
 tt0094608 oscars:9 globes:13
 tt0094670 oscars:28
+tt0094678 razzies:5
 tt0094721 oscars:29
 tt0094737 globes:10
 tt0094747 oscars:41 globes:7 cannes:48
 tt0094819 globes:24
+tt0094824 razzies:6,25
+tt0094889 razzies:0,10
 tt0094924 cannes:50
 tt0094947 oscars:13,21,32 bafta:26,28
 tt0095159 oscars:10 bafta:19,25
@@ -1586,15 +1633,20 @@ tt0095243 globes:13,23
 tt0095274 bafta:26
 tt0095341 oscars:24
 tt0095468 cannes:88
+tt0095560 razzies:3,24
 tt0095564 globes:13
 tt0095638 oscars:30
 tt0095647 oscars:18 bafta:36,39,45
 tt0095765 oscars:27 globes:6 bafta:5,19,25,30,41 cannes:43
 tt0095953 oscars:0,7,8,14 globes:1,9
+tt0095956 razzies:4
+tt0095977 razzies:5
 tt0096018 globes:18
 tt0096028 cannes:79
+tt0096193 razzies:3
 tt0096273 oscars:17
 tt0096316 globes:16 bafta:43
+tt0096324 razzies:7
 tt0096332 bafta:28
 tt0096438 oscars:26,42,43,45 bafta:46
 tt0096463 oscars:31 globes:2,14,17,24
@@ -1614,23 +1666,30 @@ tt0097223 cannes:46
 tt0097239 oscars:0,9,13,29 globes:2,10,14 bafta:22
 tt0097322 globes:13 bafta:45
 tt0097441 oscars:10,18,41 globes:16
+tt0097481 razzies:10
 tt0097499 oscars:21 bafta:17
 tt0097509 bafta:44
 tt0097523 bafta:46
 tt0097576 oscars:42
 tt0097628 oscars:25
 tt0097635 cannes:88
+tt0097756 razzies:6
 tt0097757 oscars:30,31 globes:23,24
 tt0097848 cannes:67
 tt0097937 oscars:8,11 bafta:19,25
 tt0097940 cannes:67
+tt0097981 razzies:25
+tt0098193 razzies:5
 tt0098319 bafta:22
+tt0098369 razzies:7
+tt0098382 razzies:0,3,4
 tt0098384 globes:17
 tt0098520 cannes:43
 tt0098596 bafta:5
 tt0098635 bafta:30
 tt0098677 oscars:28
 tt0098724 cannes:0,48
+tt0098987 razzies:0,4,10
 tt0099028 oscars:24
 tt0099317 oscars:17
 tt0099334 oscars:21 globes:6 bafta:36,37,40,41 cannes:48
@@ -1639,6 +1698,8 @@ tt0099372 oscars:25
 tt0099422 oscars:29,31,32 bafta:40,43
 tt0099487 bafta:43
 tt0099653 oscars:11,14 globes:17 bafta:26
+tt0099656 razzies:0,3,5,6
+tt0099674 razzies:7,24
 tt0099685 oscars:10 bafta:0,17,28,37,39
 tt0099699 globes:2,10
 tt0099768 cannes:88
@@ -1649,6 +1710,7 @@ tt0100076 oscars:28 cannes:25
 tt0100157 oscars:9 globes:13
 tt0100405 globes:14
 tt0100470 oscars:27
+tt0100475 razzies:25
 tt0100486 oscars:8 globes:9
 tt0100557 bafta:5
 tt0100594 globes:23 bafta:36
@@ -1658,12 +1720,14 @@ tt0100802 oscars:45
 tt0100935 cannes:0
 tt0100994 globes:24
 tt0101003 cannes:79
+tt0101272 razzies:25
 tt0101410 cannes:0,46,48
 tt0101414 oscars:30,31 globes:2,23,24
 tt0101428 cannes:82
 tt0101516 oscars:21,32 globes:1
 tt0101587 oscars:10 globes:16
 tt0101605 bafta:0,17,28,39
+tt0101615 razzies:24
 tt0101640 bafta:5
 tt0101683 oscars:25
 tt0101765 cannes:50
@@ -1673,14 +1737,17 @@ tt0101889 oscars:11 globes:10,17
 tt0101902 globes:14
 tt0101912 bafta:26
 tt0102058 cannes:88
+tt0102070 razzies:0,3,10
 tt0102114 oscars:24
 tt0102138 oscars:18,26 globes:7 bafta:39,45
 tt0102175 cannes:52
+tt0102220 razzies:5,7
 tt0102392 oscars:17
 tt0102426 oscars:27
+tt0102558 razzies:6
 tt0102713 globes:9
 tt0102730 cannes:35
-tt0102798 bafta:25
+tt0102798 bafta:25 razzies:4
 tt0102926 oscars:0,7,8,9,13 globes:13 bafta:19,22
 tt0103064 oscars:29,41,42,43 bafta:45,46
 tt0103074 oscars:14 globes:18
@@ -1690,9 +1757,11 @@ tt0103639 oscars:30,31 globes:23,24,30
 tt0103791 oscars:27
 tt0103874 oscars:21,29,42
 tt0103939 bafta:19
+tt0103962 razzies:14
 tt0104036 oscars:14 bafta:13
 tt0104070 oscars:43 bafta:46
 tt0104167 oscars:25
+tt0104187 razzies:14
 tt0104237 bafta:26
 tt0104350 cannes:0,50
 tt0104361 bafta:44
@@ -1704,20 +1773,28 @@ tt0104691 oscars:41 bafta:36,40
 tt0104783 cannes:79
 tt0104908 oscars:17
 tt0104952 oscars:11
+tt0104990 razzies:14
 tt0105051 oscars:28 bafta:7 cannes:25
 tt0105089 oscars:24
 tt0105151 globes:2,10 bafta:17,28 cannes:46,48
 tt0105265 oscars:18
 tt0105309 cannes:88
 tt0105323 oscars:8 globes:1,9,18
+tt0105391 razzies:14
 tt0105438 cannes:88
+tt0105477 razzies:14
+tt0105483 razzies:14
 tt0105488 bafta:37,41,43
 tt0105695 oscars:0,7,10,26 globes:7,16 bafta:25
+tt0106220 razzies:25
 tt0106226 oscars:21 globes:17 bafta:26
 tt0106332 globes:6 bafta:5 cannes:0
 tt0106339 bafta:41
 tt0106446 oscars:17
+tt0106453 razzies:5
+tt0106471 razzies:3
 tt0106584 cannes:25
+tt0106613 razzies:4
 tt0106694 oscars:25
 tt0106961 oscars:28 bafta:7
 tt0106977 oscars:10 globes:16 bafta:45
@@ -1726,6 +1803,7 @@ tt0107096 globes:23
 tt0107157 cannes:88
 tt0107177 oscars:24
 tt0107209 cannes:82
+tt0107211 razzies:0,6,10
 tt0107290 oscars:41,42,43 bafta:9,46
 tt0107614 oscars:29 globes:2,10
 tt0107617 cannes:79
@@ -1733,47 +1811,59 @@ tt0107653 cannes:46,48
 tt0107756 bafta:40
 tt0107818 oscars:8,31 globes:9,24
 tt0107822 oscars:9,11,14 globes:13 bafta:22,37,43 cannes:0,50
+tt0107840 razzies:24
 tt0107920 cannes:88
 tt0107943 bafta:19
 tt0108052 oscars:0,7,13,18,26,30,32 globes:1,7,18 bafta:0,17,25,28,36,39,41
 tt0108056 oscars:28
 tt0108086 oscars:28
 tt0108101 bafta:13
+tt0108311 razzies:7
 tt0108551 globes:14
 tt0108598 oscars:17 bafta:44
 tt0109045 oscars:21 bafta:37,40
 tt0109306 oscars:9 globes:13
 tt0109348 oscars:11 globes:17 actor:4
+tt0109376 razzies:7
 tt0109382 cannes:46
 tt0109446 bafta:22
+tt0109456 razzies:0
 tt0109508 critics:24
 tt0109707 oscars:10,29 globes:16 actor:3
+tt0109758 razzies:7
 tt0109771 globes:6
+tt0109813 razzies:7,10
 tt0109830 oscars:0,7,8,13,26,43 globes:1,7,9 bafta:46 actor:1
 tt0109831 globes:10 bafta:0,9,17,19,26
 tt0109942 cannes:55
 tt0110081 bafta:5 cannes:48,82
 tt0110084 cannes:25
-tt0110148 bafta:36,43
+tt0110146 razzies:5
+tt0110148 bafta:36,43 razzies:33
 tt0110322 oscars:18
 tt0110326 cannes:15
 tt0110357 oscars:30,31 globes:2,23,24
 tt0110428 oscars:32 bafta:13,19,40 cannes:50
 tt0110480 oscars:24
+tt0110622 razzies:6,24
 tt0110638 actor:2
+tt0110725 razzies:3
 tt0110819 cannes:79
 tt0110877 oscars:30 critics:2 bafta:5,17,41
 tt0110912 oscars:14 globes:18 bafta:25,30 cannes:0
 tt0110932 bafta:28
 tt0110963 cannes:50,88
 tt0111149 bafta:13
+tt0111255 razzies:5,33
 tt0111257 oscars:41,42 bafta:39,45
 tt0111338 cannes:33
 tt0111339 cannes:25
+tt0111419 razzies:25
 tt0111436 oscars:25
 tt0111486 oscars:28
 tt0111503 globes:14
 tt0111579 oscars:27 cannes:82
+tt0111756 razzies:4,30
 tt0112373 oscars:24
 tt0112379 oscars:27
 tt0112384 oscars:26,41 critics:12 bafta:43,46 actor:0,3
@@ -1784,9 +1874,11 @@ tt0112637 cannes:48,95
 tt0112641 globes:13
 tt0112691 oscars:17 bafta:44
 tt0112818 oscars:9 actor:2
+tt0113101 razzies:7
 tt0113138 cannes:25
 tt0113161 globes:10
 tt0113247 cannes:46
+tt0113500 razzies:4
 tt0113501 critics:12
 tt0113627 oscars:8 globes:9 actor:1
 tt0113653 oscars:28
@@ -1801,8 +1893,10 @@ tt0114148 oscars:31,40 globes:24
 tt0114272 oscars:21,32
 tt0114279 bafta:37,43
 tt0114287 bafta:25
+tt0114345 razzies:30
 tt0114369 critics:12
 tt0114388 oscars:13 globes:1,18 critics:0,17 bafta:0,22,26 actor:4
+tt0114436 razzies:0,1,3,5,10,24,25,33
 tt0114594 critics:12
 tt0114681 globes:14 critics:9
 tt0114709 oscars:45
@@ -1811,10 +1905,15 @@ tt0114787 cannes:0
 tt0114814 oscars:10,14 critics:12 bafta:30,39
 tt0114863 cannes:82
 tt0114887 globes:23
+tt0114898 razzies:6
 tt0115561 bafta:5
+tt0115624 razzies:24
+tt0115676 razzies:4
+tt0115683 razzies:4
 tt0115685 actor:0
 tt0115751 cannes:43
 tt0115753 oscars:25
+tt0115836 razzies:4
 tt0115964 cannes:95
 tt0115988 critics:13 bafta:25
 tt0116058 oscars:28
@@ -1826,10 +1925,13 @@ tt0116329 critics:1
 tt0116409 oscars:42
 tt0116581 cannes:48
 tt0116629 oscars:43
+tt0116654 razzies:6
 tt0116695 oscars:10 globes:10 critics:12,35,36 actor:3
+tt0116731 razzies:5
 tt0116790 oscars:27 globes:6
 tt0116930 cannes:79
 tt0117057 globes:17 actor:4
+tt0117107 razzies:7
 tt0117218 oscars:29 bafta:40
 tt0117318 globes:7,18
 tt0117381 globes:16
@@ -1840,23 +1942,32 @@ tt0117589 globes:13 bafta:13,22,30 cannes:0,50
 tt0117615 critics:2
 tt0117631 oscars:8 globes:9 critics:6 bafta:19,45 actor:1
 tt0117666 oscars:13
+tt0117765 razzies:0,3,5,10,25,33
+tt0117768 razzies:4
 tt0117951 bafta:28
-tt0117998 bafta:46
+tt0117998 bafta:46 razzies:2
 tt0118020 cannes:55
 tt0118147 oscars:24 critics:24
 tt0118540 critics:24
 tt0118564 oscars:10
+tt0118577 razzies:0,6,10,24,25
+tt0118589 razzies:5
 tt0118607 critics:12
 tt0118617 critics:1
 tt0118636 critics:6
 tt0118656 cannes:89
+tt0118661 razzies:30
+tt0118688 razzies:7
 tt0118694 cannes:48
 tt0118749 globes:16
 tt0118799 oscars:8,27,30 critics:2 bafta:19 cannes:82 actor:1
 tt0118845 cannes:46
+tt0118880 razzies:28
+tt0119013 razzies:6,24,33
 tt0119080 critics:35
 tt0119116 bafta:46
 tt0119164 oscars:40 bafta:0,12,19,25 actor:0
+tt0119173 razzies:5
 tt0119217 oscars:10,14 globes:18 critics:16,37 actor:3
 tt0119280 globes:13 bafta:22,37
 tt0119349 bafta:26 cannes:55
@@ -1872,9 +1983,12 @@ tt0119654 oscars:29
 tt0119687 cannes:79
 tt0119792 bafta:13,30 cannes:50
 tt0119822 oscars:8,9 globes:2,10,14 critics:6 actor:1,2
+tt0119925 razzies:0,3,4,10,25
 tt0119942 critics:13 bafta:28 actor:4
 tt0120005 bafta:44
 tt0120112 cannes:48
+tt0120179 razzies:30
+tt0120185 razzies:5
 tt0120188 critics:37
 tt0120193 bafta:44
 tt0120255 cannes:82
@@ -1890,17 +2004,21 @@ tt0120426 cannes:22
 tt0120449 cannes:50
 tt0120494 cannes:88
 tt0120520 critics:9 bafta:36,40
+tt0120591 razzies:4
 tt0120601 critics:37 bafta:30
 tt0120623 critics:1,19
 tt0120630 critics:19
 tt0120633 actor:3
 tt0120679 oscars:29,30 globes:23 bafta:40
 tt0120684 oscars:13 globes:17 critics:6
+tt0120685 razzies:7,30
 tt0120689 critics:12,15
 tt0120706 cannes:46
 tt0120731 globes:23
 tt0120735 bafta:12
 tt0120737 oscars:18,29,30,43 critics:30,31 bafta:0,12,17,40,46 actor:3
+tt0120744 razzies:33
+tt0120749 razzies:4
 tt0120789 critics:13
 tt0120794 oscars:31 critics:19,31
 tt0120800 globes:24
@@ -1910,9 +2028,13 @@ tt0120855 oscars:31 globes:24
 tt0120857 bafta:26
 tt0120879 bafta:37 cannes:67
 tt0120889 oscars:43
+tt0120891 razzies:0,3,10,25,33
+tt0120915 razzies:6
 tt0120917 critics:31
 tt0121293 oscars:44
 tt0121453 oscars:44
+tt0121765 razzies:6,10
+tt0121766 razzies:6
 tt0121791 oscars:44
 tt0122480 cannes:50
 tt0122498 cannes:22
@@ -1931,8 +2053,11 @@ tt0129831 cannes:55
 tt0131012 cannes:43
 tt0131409 oscars:17
 tt0131581 cannes:25
+tt0132245 razzies:7
 tt0132477 critics:1
 tt0133093 oscars:26,41,42,43 bafta:45,46
+tt0133152 razzies:6,7,30
+tt0133952 razzies:4
 tt0134119 critics:30 bafta:25
 tt0134127 bafta:44
 tt0138097 oscars:0,9,11,14,21,32,40 globes:2,14,18 critics:16,37 bafta:0,25,26,39 actor:0,2
@@ -1944,9 +2069,12 @@ tt0140352 critics:6
 tt0140506 cannes:16
 tt0140888 globes:6 bafta:5
 tt0141858 oscars:25
+tt0141907 razzies:6
 tt0141926 oscars:42
 tt0141963 oscars:28
 tt0141986 critics:24
+tt0142342 razzies:4
+tt0143145 razzies:7
 tt0143914 cannes:22
 tt0144781 bafta:38
 tt0145743 bafta:1
@@ -1958,10 +2086,12 @@ tt0151691 cannes:48
 tt0154372 globes:6
 tt0154420 cannes:88
 tt0154942 cannes:1
+tt0155975 razzies:3,30
 tt0156195 cannes:84
 tt0156408 cannes:88
 tt0156794 cannes:0
 tt0156812 critics:1
+tt0156841 razzies:5
 tt0157124 cannes:107
 tt0157771 cannes:22
 tt0157828 cannes:25
@@ -1979,6 +2109,7 @@ tt0162661 oscars:32 bafta:37,43
 tt0162925 bafta:7
 tt0163425 globes:3
 tt0163568 cannes:37
+tt0165494 razzies:24
 tt0166023 bafta:38
 tt0166175 bafta:13
 tt0166924 bafta:39 cannes:46
@@ -2021,6 +2152,8 @@ tt0181875 oscars:14 globes:2,17 critics:13,16 bafta:30,45
 tt0183659 oscars:11
 tt0185014 oscars:31 globes:24 critics:13
 tt0185125 oscars:27 globes:6 critics:2 bafta:5,17 cannes:46
+tt0185183 razzies:0,1,3,4,6,7,10,17,33
+tt0185937 razzies:5
 tt0186508 critics:24
 tt0188478 bafta:44
 tt0189179 oscars:28
@@ -2079,24 +2212,29 @@ tt0216180 bafta:8
 tt0216187 bafta:47
 tt0216189 cannes:25
 tt0216205 bafta:7
+tt0216216 razzies:4,6,33
 tt0216283 bafta:44
 tt0216307 bafta:8
 tt0217505 globes:7,24 critics:6 bafta:19 actor:1
 tt0218493 cannes:16
+tt0219952 razzies:4
 tt0222675 oscars:28
 tt0223056 bafta:38
 tt0224031 bafta:38
 tt0225292 cannes:22
 tt0225624 bafta:8
 tt0229229 cannes:16
+tt0229260 razzies:30
 tt0230591 oscars:24
 tt0231934 cannes:22
 tt0232129 cannes:25
 tt0232517 cannes:22
 tt0232660 cannes:22
+tt0239395 razzies:6
 tt0239528 oscars:25
 tt0240010 cannes:19
 tt0240250 cannes:66
+tt0240515 razzies:0,3,4,10,33
 tt0240667 cannes:25
 tt0241303 actor:4
 tt0241527 critics:1
@@ -2129,6 +2267,7 @@ tt0245712 bafta:5
 tt0245718 cannes:25
 tt0245929 cannes:43
 tt0246266 cannes:88
+tt0246460 razzies:7
 tt0247179 bafta:1
 tt0247425 globes:13 critics:9
 tt0247500 bafta:44
@@ -2139,6 +2278,7 @@ tt0249462 critics:35 bafta:13,19,26
 tt0253474 oscars:7,8,13 bafta:0,17 cannes:0
 tt0253705 bafta:38
 tt0254686 cannes:43,48,50
+tt0255477 razzies:4
 tt0257044 oscars:18 bafta:36,43
 tt0257360 globes:9,18 critics:6
 tt0258761 bafta:18
@@ -2173,6 +2313,7 @@ tt0272338 cannes:46
 tt0273300 bafta:18
 tt0274428 cannes:88
 tt0274558 oscars:9 globes:1,13 bafta:22,41
+tt0275022 razzies:5,25
 tt0275669 bafta:7
 tt0277027 critics:35
 tt0279079 oscars:17 bafta:44
@@ -2191,7 +2332,9 @@ tt0284848 cannes:107
 tt0285441 cannes:79
 tt0285742 oscars:9 actor:2
 tt0287467 oscars:14 globes:6 bafta:5,30
+tt0287978 razzies:4
 tt0291172 cannes:48
+tt0291502 razzies:0,3,5,30,33
 tt0293296 cannes:25
 tt0293508 critics:35
 tt0295297 critics:1,30
@@ -2205,8 +2348,10 @@ tt0298228 critics:35
 tt0298845 critics:17
 tt0299178 oscars:25
 tt0299658 oscars:0,11,21,26,32,41 globes:2,10,14 critics:0,13,14 bafta:26,45 actor:0,2,4
+tt0299930 razzies:0,3,4,5,10,16,33
 tt0304141 bafta:12
 tt0304858 oscars:28
+tt0305357 razzies:7,30
 tt0307197 oscars:24
 tt0308495 bafta:38
 tt0308644 oscars:30 critics:1,35
@@ -2218,6 +2363,7 @@ tt0310793 oscars:24 critics:24 cannes:62
 tt0311113 oscars:18,42 bafta:17,37,43,45
 tt0311519 cannes:43,50
 tt0312004 oscars:16 critics:19 bafta:13
+tt0312528 razzies:21
 tt0313670 cannes:55
 tt0314331 bafta:25
 tt0316401 bafta:7
@@ -2237,19 +2383,26 @@ tt0318559 cannes:25
 tt0318601 cannes:22
 tt0319262 bafta:46
 tt0321262 bafta:1
+tt0322802 razzies:13
 tt0325826 cannes:105
 tt0325980 critics:1 bafta:40 actor:1
 tt0327056 oscars:8,10 globes:9,16 critics:6,12 actor:3
+tt0327554 razzies:0,3,5,10
+tt0327643 razzies:0,3,5,10
 tt0330373 bafta:43
 tt0331218 oscars:17
 tt0331370 cannes:90
+tt0331632 razzies:30
 tt0335245 cannes:88
 tt0335266 oscars:14 globes:2,10,18 bafta:19,22,39
 tt0337182 cannes:14
 tt0337741 globes:14
 tt0338013 oscars:14 bafta:30,39
 tt0338135 oscars:27 critics:2 cannes:50,55
+tt0338337 razzies:4
+tt0338459 razzies:6
 tt0338751 oscars:11,18,21,26,32 globes:1,9,23 critics:5,30 bafta:0,26,40,43 actor:4
+tt0339034 razzies:12,18
 tt0339291 oscars:29
 tt0340012 globes:14
 tt0340071 oscars:28
@@ -2265,8 +2418,10 @@ tt0352248 critics:12 actor:3
 tt0358273 oscars:9 globes:2,10,14 critics:9 bafta:22,45 actor:2
 tt0360717 oscars:41,42,43 bafta:46
 tt0360861 bafta:1
-tt0361596 critics:24 cannes:0
+tt0361596 critics:24 cannes:0 razzies:4,6,7,33
 tt0361748 oscars:10 globes:16 critics:12,14,16 bafta:25 cannes:48 actor:0,3
+tt0362120 razzies:7
+tt0362165 razzies:30
 tt0363243 cannes:25
 tt0363263 cannes:22
 tt0363303 cannes:88
@@ -2280,12 +2435,15 @@ tt0365914 bafta:18
 tt0366548 oscars:16 globes:24 bafta:1
 tt0366943 cannes:79
 tt0367594 critics:35
+tt0367652 razzies:4
+tt0367882 razzies:27
 tt0368794 globes:17
 tt0368913 globes:6
 tt0369339 bafta:36
 tt0369702 oscars:27 globes:6 critics:2
 tt0371280 cannes:101
 tt0373074 critics:2
+tt0374536 razzies:33
 tt0374583 cannes:55
 tt0375063 oscars:13 globes:2,18 critics:0,12,13,14,17 bafta:28 actor:0
 tt0375173 globes:24 critics:31
@@ -2315,6 +2473,7 @@ tt0391256 bafta:44
 tt0396515 bafta:7
 tt0396596 bafta:44
 tt0396959 oscars:25
+tt0397065 razzies:7
 tt0397535 oscars:18,21,32 globes:23 critics:30 bafta:36,37,41
 tt0400420 cannes:46
 tt0401383 globes:6,7 critics:2 bafta:28 cannes:46
@@ -2348,6 +2507,8 @@ tt0422720 oscars:21
 tt0425458 oscars:28
 tt0427327 critics:14,35
 tt0428803 oscars:24 critics:24
+tt0430304 razzies:4,29,33
+tt0430912 razzies:0,5,10,26
 tt0435761 oscars:16,31 globes:19 critics:19 bafta:1
 tt0435933 bafta:44
 tt0436697 oscars:9 globes:13,18 critics:9 bafta:0,22 actor:2
@@ -2367,6 +2528,7 @@ tt0444182 cannes:48
 tt0445620 globes:6
 tt0446755 globes:23
 tt0449059 oscars:10,14 critics:14,17,35 bafta:25,30 actor:0
+tt0449089 razzies:19
 tt0449467 oscars:30 globes:1 bafta:41 cannes:46
 tt0449573 cannes:107
 tt0449619 oscars:17
@@ -2375,19 +2537,24 @@ tt0450680 cannes:43
 tt0451279 critics:18 actor:5
 tt0451966 cannes:49
 tt0452623 critics:13
+tt0452637 razzies:3,6
 tt0454876 oscars:7,18,30,43 globes:23 critics:20,34 bafta:36,46
 tt0455590 oscars:8 globes:9 critics:6 bafta:13,19,28 actor:1
 tt0456149 cannes:107
 tt0456396 cannes:0
 tt0456658 cannes:88
+tt0457400 razzies:27
 tt0457430 oscars:18,29,32 bafta:5,37,40
 tt0458352 globes:14
 tt0459671 cannes:25
+tt0460780 razzies:3
 tt0460989 cannes:0
 tt0461770 critics:1
+tt0462244 razzies:26
 tt0463991 cannes:106
 tt0465076 cannes:25
 tt0465538 oscars:11 bafta:26
+tt0466342 razzies:7
 tt0466399 cannes:112
 tt0467406 oscars:14 critics:17,21 bafta:30
 tt0468565 oscars:27
@@ -2397,14 +2564,17 @@ tt0470277 cannes:109
 tt0470752 oscars:43 critics:29
 tt0471030 bafta:18 cannes:88
 tt0475276 bafta:17,39
+tt0477051 razzies:4,6,7
 tt0477302 critics:35
 tt0477348 oscars:0,7,10,13 globes:16,18 critics:0,5,12 bafta:17,25,36 actor:0,3
 tt0478304 critics:20 cannes:0
 tt0480025 bafta:13
+tt0486640 razzies:3
 tt0488905 cannes:48
 tt0491747 globes:13 critics:9 actor:2
 tt0491795 oscars:25
 tt0493390 bafta:7
+tt0493405 razzies:11
 tt0497116 oscars:24,31 critics:24
 tt0497465 oscars:11 globes:2 bafta:26
 tt0498380 oscars:42 globes:6 critics:2
@@ -2423,22 +2593,27 @@ tt0793528 bafta:8
 tt0793531 bafta:7
 tt0793570 bafta:7
 tt0793589 bafta:8
+tt0795421 razzies:6
 tt0796366 oscars:29 actor:5
 tt0799991 cannes:51
 tt0800964 cannes:22
 tt0800966 cannes:25
 tt0803029 cannes:50
+tt0804492 razzies:5,33
 tt0806968 bafta:8
 tt0807247 bafta:1
 tt0807721 cannes:79
 tt0808417 cannes:88
 tt0809407 cannes:79
 tt0810819 oscars:11 critics:13 actor:4
+tt0810913 razzies:0,3,4,5,6,7,9,10,27,33
 tt0810954 cannes:107
+tt0811138 razzies:0,4,10
 tt0813547 oscars:27
 tt0815092 cannes:112
 tt0816692 oscars:43 critics:29 bafta:46
 tt0817225 cannes:50
+tt0817230 razzies:4,7
 tt0819769 bafta:44
 tt0820971 oscars:28
 tt0841925 cannes:88
@@ -2452,9 +2627,13 @@ tt0865364 cannes:39
 tt0870984 cannes:50
 tt0878804 oscars:9 globes:13 critics:9 actor:2
 tt0880502 cannes:55
+tt0881891 razzies:5,33
+tt0884726 razzies:6
+tt0884732 razzies:7
 tt0887912 oscars:0,7,14,26,41,42 critics:0,5 bafta:0,17,30,36,39,45
 tt0887969 cannes:25
 tt0892255 cannes:48
+tt0897361 razzies:0,3,5,10,20,29,33
 tt0907657 oscars:31 critics:31
 tt0910970 oscars:16 globes:19 critics:19 bafta:1
 tt0913425 critics:2
@@ -2463,15 +2642,21 @@ tt0918927 critics:9 actor:2
 tt0929425 cannes:43
 tt0929632 oscars:11,13 globes:17 critics:13 bafta:26 actor:4
 tt0933357 oscars:17
+tt0938283 razzies:0,3,6,10,22
 tt0938341 cannes:112
 tt0942385 critics:21
 tt0947798 oscars:9 globes:13 critics:9 bafta:22 actor:2
+tt0954947 razzies:7
 tt0959337 globes:13
 tt0962736 oscars:21 critics:22 bafta:37,40
+tt0963194 razzies:7
 tt0964517 oscars:10,11 globes:16,17 critics:12,13,14 actor:3,4
 tt0970179 oscars:18,32,41,42,43 globes:7 critics:4 bafta:43,45
+tt0970462 razzies:3
+tt0970866 razzies:7
 tt0976051 oscars:9 globes:17 critics:13 bafta:22 actor:4
 tt0983193 globes:19
+tt0985694 razzies:7
 tt0986233 bafta:18 cannes:79
 tt0988045 globes:10
 tt0993846 globes:10 critics:7
@@ -2494,7 +2679,9 @@ tt1037228 cannes:99
 tt1042424 cannes:109
 tt1045658 oscars:9 globes:14 critics:7,10,14,21 bafta:28 actor:2
 tt1045670 globes:14
+tt1046173 razzies:7
 tt1049413 oscars:16,30 globes:19,23 critics:19,30 bafta:1,41
+tt1055369 razzies:0,3,10
 tt1065073 oscars:11 globes:1,7,17 critics:0,5,13,35 bafta:0,17,26 actor:4
 tt1068646 cannes:0
 tt1068649 bafta:5
@@ -2507,8 +2694,10 @@ tt1084950 critics:9
 tt1091191 critics:8,18 actor:5
 tt1095091 bafta:7
 tt1100089 cannes:46
+tt1103153 razzies:4
 tt1112840 cannes:14
 tt1113829 critics:24
+tt1114677 razzies:6
 tt1118511 bafta:44
 tt1119646 globes:2 critics:21
 tt1125849 globes:9,24 critics:31 bafta:19
@@ -2532,14 +2721,20 @@ tt1193138 globes:18 critics:15 bafta:28
 tt1201607 critics:26,32 bafta:46 actor:5
 tt1204340 bafta:18
 tt1204342 oscars:31 critics:31
+tt1206885 razzies:28,31
 tt1210166 critics:15
+tt1210819 razzies:31
 tt1213641 oscars:43 globes:23 critics:25,30
 tt1217209 oscars:16 globes:19 bafta:1
+tt1229827 razzies:4
+tt1232200 razzies:4,10
 tt1232776 bafta:13 cannes:88
 tt1232785 cannes:22
 tt1233381 cannes:46
 tt1235166 bafta:5 cannes:43
 tt1244592 cannes:25
+tt1255919 razzies:0,3,6,31
+tt1261945 razzies:5,8,27
 tt1262426 oscars:21,32 globes:26 critics:5,22,28 bafta:37,43
 tt1263670 oscars:8,31 globes:9,24 critics:6,31 actor:1
 tt1276104 critics:29
@@ -2548,13 +2743,17 @@ tt1280548 oscars:28
 tt1282140 critics:21
 tt1285016 oscars:13,26,30 globes:1,7,18,23 critics:0,5,15,30 bafta:17,28,39
 tt1287878 cannes:55
+tt1291150 razzies:7
 tt1302006 critics:14
 tt1305806 oscars:27
+tt1308728 razzies:5
 tt1311090 bafta:7
 tt1312221 oscars:21,29,32 critics:12,22,26,28 bafta:37,40,43
 tt1313104 oscars:24 critics:24
 tt1315981 bafta:19
 tt1318514 critics:34
+tt1325004 razzies:6
+tt1333125 razzies:0,3,10
 tt1337051 cannes:101
 tt1340107 oscars:27 globes:6
 tt1340123 cannes:79
@@ -2580,15 +2779,18 @@ tt1424432 bafta:38,39
 tt1426378 cannes:112
 tt1431045 critics:7,21
 tt1435460 cannes:25
+tt1440129 razzies:7
 tt1445520 cannes:55
 tt1451762 cannes:46
 tt1452626 cannes:107
 tt1454029 oscars:11 globes:17 critics:9,13,14 bafta:26 actor:0,2,4
 tt1454468 oscars:7,18,26,30,41,42,43 globes:7 critics:5,11,20,25,29,30,34 bafta:13,17,36,41,45,46
+tt1469304 razzies:15
 tt1478338 critics:21
 tt1485796 globes:24
 tt1488589 oscars:16 globes:19 critics:19 bafta:1
 tt1490017 critics:19 bafta:1
+tt1502712 razzies:0,3,31
 tt1504320 oscars:0,7,8,14 globes:9 critics:6,16 bafta:0,13,19,25,26,30,41 actor:0,1
 tt1509636 cannes:48
 tt1517092 bafta:7
@@ -2606,6 +2808,7 @@ tt1542344 critics:31
 tt1543539 oscars:25
 tt1560747 critics:12
 tt1563725 oscars:17
+tt1564367 razzies:3,4
 tt1566648 critics:24
 tt1568346 oscars:26 critics:25
 tt1568911 critics:20
@@ -2614,6 +2817,8 @@ tt1588895 cannes:0
 tt1596363 oscars:13 critics:7,15,21 bafta:28
 tt1602620 oscars:27 globes:6 critics:2 bafta:5,22 cannes:0
 tt1605783 oscars:14 globes:18 critics:16
+tt1608290 razzies:7
+tt1617661 razzies:6
 tt1619029 critics:9,22,26 bafta:37
 tt1624397 cannes:22
 tt1630029 oscars:43 critics:34 bafta:46
@@ -2626,17 +2831,21 @@ tt1645089 oscars:24
 tt1646118 cannes:101
 tt1646971 globes:19
 tt1650048 cannes:51
+tt1655389 razzies:0,10
 tt1655420 globes:14
 tt1655442 oscars:0,7,8,21,30 globes:2,10,23 critics:0,5,22,30 bafta:0,17,19,30,36,37,41 cannes:48 actor:1
 tt1660302 cannes:51
 tt1661420 cannes:88
 tt1663202 oscars:7,8,18 globes:1,7,9 critics:6,20 bafta:0,17,19,36,45 actor:1
 tt1669698 oscars:17
+tt1673434 razzies:0,3,5,6,9,31,33
 tt1684562 actor:5
 tt1694573 bafta:7
 tt1707386 oscars:11,29,41 globes:2,10,17 critics:13 bafta:26,40,43,45 actor:4
+tt1723808 razzies:6
 tt1725828 bafta:44
 tt1727824 oscars:8,26,41,42 globes:1,9 bafta:19,45 actor:1
+tt1735898 razzies:5
 tt1745960 oscars:41 critics:20 actor:5
 tt1754078 cannes:79
 tt1754367 cannes:46
@@ -2652,7 +2861,9 @@ tt1798709 oscars:14 globes:18 critics:16
 tt1800241 globes:2,14,17 critics:10,14,21,26 bafta:26,30,40 actor:0
 tt1806942 cannes:20
 tt1809398 actor:5
+tt1815862 razzies:4,6,32
 tt1821549 cannes:48
+tt1823664 razzies:31
 tt1825683 oscars:21,30,32 critics:22,28,34 bafta:46 actor:0,5
 tt1827487 cannes:43
 tt1827512 cannes:43
@@ -2670,6 +2881,7 @@ tt1942051 cannes:25
 tt1943839 bafta:44
 tt1950186 oscars:26,42 bafta:39
 tt1950304 bafta:7
+tt1956620 razzies:5
 tt1964446 bafta:44
 tt1966604 bafta:18
 tt1979320 bafta:39
@@ -2684,6 +2896,7 @@ tt2041425 cannes:25
 tt2042568 cannes:43
 tt2042583 cannes:115
 tt2066051 oscars:31 globes:10,24 critics:31
+tt2070862 razzies:7
 tt2076871 bafta:18
 tt2080374 globes:17,18 bafta:26
 tt2084970 oscars:13
@@ -2691,6 +2904,7 @@ tt2088735 oscars:28
 tt2096673 oscars:16 globes:19 critics:19 bafta:1
 tt2103281 critics:34
 tt2106476 cannes:48
+tt2109248 razzies:3,6
 tt2119532 oscars:26,41 critics:8,18 bafta:39 actor:5
 tt2121382 critics:2 cannes:101
 tt2123210 oscars:25
@@ -2701,6 +2915,8 @@ tt2149702 bafta:7
 tt2172584 cannes:50
 tt2179136 oscars:42 critics:8
 tt2201259 oscars:28
+tt2203939 razzies:5
+tt2239832 razzies:6
 tt2240219 bafta:38
 tt2245084 oscars:16
 tt2258281 cannes:50,55
@@ -2709,9 +2925,12 @@ tt2278388 oscars:21,29,30,32 globes:2 critics:4,21,22 bafta:30,37,40,41,43
 tt2278871 critics:2,35 cannes:0
 tt2294629 oscars:16,31 globes:19 critics:19,31 bafta:1
 tt2304771 globes:24
+tt2322441 razzies:0,4,5,10,32
 tt2331143 cannes:88
+tt2333784 razzies:6
 tt2334649 cannes:41
 tt2334873 oscars:9 globes:13 critics:9 bafta:22 actor:2
+tt2345759 razzies:4
 tt2358891 oscars:27 globes:6 bafta:5
 tt2368749 cannes:107
 tt2369281 cannes:25
@@ -2734,6 +2953,7 @@ tt2543164 oscars:42 critics:15,29 bafta:45
 tt2562232 oscars:0,7,14,18 globes:10,18 critics:6,7,14,16,20,25,30 bafta:36 actor:0
 tt2582802 oscars:10,26,41 globes:16 critics:12 bafta:25,39,45 actor:3
 tt2584384 oscars:13 critics:35 bafta:28
+tt2609758 razzies:5
 tt2671706 oscars:11 globes:17 critics:13 bafta:26 actor:1,4
 tt2718492 oscars:27 bafta:5
 tt2731348 bafta:38
@@ -2741,6 +2961,7 @@ tt2758880 cannes:0
 tt2762506 cannes:88
 tt2780146 bafta:7
 tt2802154 globes:6 cannes:55
+tt2814362 razzies:11
 tt2820852 critics:31
 tt2844798 cannes:107
 tt2852376 cannes:46
@@ -2757,6 +2978,8 @@ tt2948356 oscars:16 globes:19 critics:19
 tt2948372 oscars:16,30 globes:19,23 critics:30 bafta:1,41
 tt2949338 bafta:7
 tt2953050 oscars:16 globes:19 bafta:1
+tt2974918 razzies:7
+tt2975590 razzies:6,10,31,32
 tt2980516 oscars:8 globes:9,23 bafta:13,19,28 actor:1
 tt3011894 bafta:5
 tt3034436 oscars:44
@@ -2775,6 +2998,7 @@ tt3228774 oscars:21 critics:22 bafta:37
 tt3244512 cannes:49
 tt3244652 bafta:44
 tt3281548 oscars:21 critics:15 bafta:37
+tt3291150 razzies:6,7
 tt3296658 cannes:107
 tt3316960 oscars:9 globes:13 critics:9 bafta:22 actor:2
 tt3346410 oscars:28
@@ -2788,10 +3012,12 @@ tt3497650 cannes:16
 tt3508840 cannes:46
 tt3521126 globes:10 critics:7
 tt3553976 cannes:47
+tt3554046 razzies:4,31,32
 tt3581652 oscars:11 globes:2,14,17 critics:13,25 bafta:26,27 actor:4
 tt3610188 bafta:44
 tt3612232 bafta:7
 tt3612616 cannes:88
+tt3658772 razzies:11
 tt3659388 globes:2,10
 tt3660370 cannes:54,79
 tt3666024 cannes:113
@@ -2799,7 +3025,7 @@ tt3672606 cannes:25
 tt3674140 cannes:113
 tt3682448 oscars:10 bafta:25
 tt3689498 oscars:17
-tt3704428 globes:9 critics:26 bafta:19,27,37,40
+tt3704428 globes:9 critics:26 bafta:19,27,37,40 razzies:6,32
 tt3716530 globes:6,13 critics:2
 tt3721936 cannes:88
 tt3741834 bafta:25,28
@@ -2809,6 +3035,7 @@ tt3808342 oscars:27 globes:6 critics:2 bafta:5 cannes:43
 tt3829254 oscars:17
 tt3850496 cannes:55
 tt3890160 critics:25 bafta:39
+tt4009460 razzies:0,4,10,32
 tt4016934 bafta:5
 tt4034228 oscars:8,14 globes:9 critics:6,16,35 bafta:19,30
 tt4044364 oscars:24 bafta:38
@@ -2820,12 +3047,15 @@ tt4273292 bafta:18
 tt4302938 bafta:1
 tt4316758 cannes:35,39
 tt4428814 cannes:48
+tt4465564 razzies:7,31
+tt4477536 razzies:10
 tt4515684 cannes:115
 tt4516050 cannes:25
 tt4550098 globes:16
 tt4554344 bafta:44
 tt4555426 oscars:8,29 globes:9 critics:6,26 bafta:19,40 actor:1
 tt4571288 oscars:28
+tt4593060 razzies:31
 tt4593108 cannes:101
 tt4603226 bafta:38
 tt4633694 oscars:16 globes:19 critics:19 bafta:1
@@ -2843,6 +3073,7 @@ tt4772188 oscars:16 globes:19
 tt4795680 bafta:7
 tt4817576 oscars:28
 tt4846340 actor:0
+tt4877122 razzies:0,3,10,32
 tt4912910 critics:18
 tt4925292 globes:2,14
 tt4936450 cannes:46
@@ -2856,9 +3087,11 @@ tt5040012 critics:20
 tt5052448 oscars:14 critics:16,29
 tt5083738 oscars:9 globes:14 critics:10,14 bafta:13,22,26,30,37,40,43
 tt5095260 oscars:25
+tt5108870 razzies:4,7
 tt5117428 critics:31
 tt5144072 oscars:25
 tt5168192 bafta:13 cannes:0
+tt5179598 razzies:11
 tt5182856 cannes:101
 tt5186714 oscars:27 cannes:48,55
 tt5275892 oscars:24
@@ -2873,10 +3106,14 @@ tt5592248 cannes:46
 tt5593606 bafta:7
 tt5598160 cannes:79
 tt5613056 oscars:17
+tt5619332 razzies:5
 tt5628302 bafta:18
 tt5638094 cannes:50
 tt5639354 oscars:27
+tt5646136 razzies:0,3,4,5
 tt5649144 critics:35
+tt5657846 razzies:6
+tt5697572 razzies:0,3,6,7,10,32
 tt5699202 cannes:25
 tt5715874 cannes:55
 tt5723272 globes:6 critics:2 cannes:50
@@ -2892,8 +3129,10 @@ tt6073176 oscars:25
 tt6135348 cannes:43
 tt6155172 oscars:7,18,27 globes:6,7 critics:0,2,5,20 bafta:0,5,17,36
 tt6186970 oscars:28
+tt6208148 razzies:6,32
 tt6212516 oscars:44
 tt6213284 bafta:18
+tt6217804 razzies:5
 tt6217926 cannes:46
 tt6263850 critics:21
 tt6266538 oscars:29 globes:10 critics:6,7,26 bafta:39
@@ -2909,6 +3148,7 @@ tt6543652 cannes:46
 tt6587046 oscars:16 globes:19 bafta:1
 tt6644200 critics:29 actor:4
 tt6652232 bafta:44
+tt6673612 razzies:31
 tt6710474 oscars:0,7,9,10,11,14,26 globes:14,16 critics:0,5,12,16,25 bafta:39 actor:0,2,3,4
 tt6723592 oscars:43 critics:34 bafta:46
 tt6725014 globes:6
@@ -2923,6 +3163,7 @@ tt6949578 cannes:39
 tt6966692 oscars:0,10,14 globes:2,16,18 critics:12 bafta:25 actor:3
 tt7003952 cannes:25
 tt7014006 critics:35
+tt7052494 razzies:4
 tt7125860 oscars:11 globes:17 critics:13,15
 tt7126948 actor:5
 tt7129636 oscars:17
@@ -2934,10 +3175,13 @@ tt7322224 cannes:0
 tt7332306 oscars:28
 tt7349662 oscars:13 bafta:28 cannes:43
 tt7378922 bafta:38
+tt7541720 razzies:3,5,7
 tt7549996 oscars:9 globes:13 critics:9 bafta:22 actor:2
 tt7653254 oscars:11 globes:17 critics:13 bafta:26 actor:4
 tt7775622 oscars:24 bafta:38
+tt7869070 razzies:4
 tt7955048 cannes:70
+tt7976208 razzies:5
 tt7979580 critics:19
 tt8075192 cannes:0
 tt8075496 oscars:17
@@ -2960,9 +3204,11 @@ tt8475674 bafta:44
 tt8508734 bafta:18
 tt8521718 globes:13
 tt8526872 critics:21,22
+tt8564902 razzies:4,32
 tt8579674 oscars:18,41,43 globes:1,7 critics:5,20,25 bafta:0,13,17,36,43,45,46
 tt8591606 cannes:39
 tt8613070 cannes:55
+tt8632862 razzies:4,7,32
 tt8637428 globes:14
 tt8637440 cannes:99
 tt8721424 globes:10
@@ -2991,6 +3237,7 @@ tt9784798 oscars:10,31 globes:16 critics:12 bafta:25 actor:3
 tt9812474 cannes:110
 tt9893250 globes:14
 tt10115562 cannes:98
+tt10128846 razzies:3,6
 tt10155342 cannes:99
 tt10199586 cannes:43
 tt10199590 cannes:88
@@ -3015,8 +3262,12 @@ tt10633456 oscars:11 globes:6 critics:2,35 bafta:26 actor:4
 tt10640346 globes:23 critics:28 bafta:43
 tt10692788 bafta:22
 tt10696784 bafta:18
+tt10886166 razzies:10
 tt10944760 cannes:0
+tt11057302 razzies:0,5,10
+tt11214590 razzies:6
 tt11271038 critics:21 bafta:30
+tt11315808 razzies:31,32
 tt11422728 oscars:24
 tt11474480 bafta:7
 tt11563598 actor:1
@@ -3033,11 +3284,13 @@ tt12477480 cannes:46
 tt12494638 cannes:88
 tt12594020 cannes:25
 tt12789558 oscars:14 globes:18 critics:14,16,35 bafta:13
+tt12885272 razzies:0,3,5,7,10
 tt12888462 oscars:24 bafta:38
 tt13006574 cannes:54
 tt13021784 cannes:25
 tt13056052 cannes:48
-tt13143964 globes:2,10 critics:13
+tt13143964 globes:2,10 critics:13 razzies:6,32
+tt13186306 razzies:0,3,4,10,31
 tt13231544 cannes:50
 tt13283710 bafta:44
 tt13472984 oscars:28
@@ -3045,6 +3298,7 @@ tt13669038 oscars:13 critics:15
 tt13694628 cannes:48
 tt13827606 cannes:108
 tt13833688 oscars:8,29 critics:6 actor:1
+tt13989524 razzies:0,4
 tt14039582 oscars:27 globes:6 critics:2 bafta:5 cannes:55
 tt14203994 bafta:44
 tt14205554 oscars:16,31 globes:19,24 critics:19,31
@@ -3058,12 +3312,15 @@ tt14641542 cannes:88
 tt14775666 cannes:107
 tt14775784 cannes:101
 tt14849194 oscars:11 globes:10,17 critics:6,13,35 bafta:26,27 actor:4
+tt14875820 razzies:5
 tt14905854 oscars:9 globes:1,13 critics:9 bafta:13,22 actor:2
+tt14914430 razzies:4,7
 tt14961016 oscars:27 globes:13
 tt14994868 cannes:25
 tt15239678 oscars:41,43 critics:34 bafta:45,46
 tt15301048 globes:6
 tt15307068 cannes:47
+tt15331186 razzies:3
 tt15398776 oscars:0,7,8,10,18,26,30 globes:1,7,9,16,23 critics:0,5,12,14,20,25,30,34 bafta:0,17,19,25,36,39,41 actor:0,1,3
 tt15437986 cannes:98
 tt15452062 cannes:55
@@ -3083,6 +3340,7 @@ tt18550140 cannes:50
 tt18559464 critics:35
 tt19296334 cannes:35
 tt19296428 cannes:35
+tt19623240 razzies:0,3,10,31,32
 tt19652910 cannes:88
 tt19719862 cannes:107
 tt19719940 cannes:99
@@ -3099,6 +3357,7 @@ tt21027780 cannes:88
 tt21086802 cannes:103
 tt21097228 globes:10
 tt21188986 cannes:88
+tt21317634 razzies:5
 tt21823606 oscars:10 globes:16 critics:12,21 bafta:25,30 actor:3
 tt22237964 cannes:107
 tt22408160 cannes:48
@@ -3109,7 +3368,9 @@ tt23561236 oscars:13 critics:15 bafta:28
 tt23628262 oscars:25
 tt23736044 cannes:55
 tt24082438 oscars:24 bafta:38
+tt24850708 razzies:7
 tt25750836 cannes:101
+tt26439204 razzies:4
 tt26440800 bafta:7
 tt26443597 bafta:1
 tt26581740 oscars:11 critics:13 actor:4
@@ -3145,6 +3406,8 @@ tt30144839 oscars:0,7,10,12,13,26 globes:2,7,17,18 critics:0,5,15 bafta:0,17,25,
 tt30953759 oscars:24
 tt31193180 oscars:8,14,18,30 globes:23,26 critics:14,16,30,35 bafta:26,30,41 actor:0,1
 tt31514146 bafta:19,27
+tt31956123 razzies:6
+tt32001482 razzies:6
 tt32083311 cannes:47
 tt32086034 cannes:114
 tt32086046 cannes:98,101
