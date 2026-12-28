@@ -25,12 +25,16 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 ### Actor pages
 
+![The Roles card with true completion, and hover labels for a performance and a narrator](images/actor-pages.png)
+
 - **Role filter.** A **Roles** card in the right column shows, fades or hides films where the actor appears as themselves, as a narrator, or in archive footage. Hosting and films with no role listed each have their own setting. Click a count to see only those films, along with your progress for that group.
 - **True completion.** See how much of an actor's work you have watched, counting performances only.
 - **Poster buttons.** Hover over a poster to count a film as a performance or take it out. Your choices always win and can be undone.
 - **Hover label.** Point at a poster and the character is front and center. The color shows how the film is counted: green for a performance, orange for self, narrator or archive, purple for host or presenter, and blue for no role listed.
 
 ### Browsing
+
+![The list filters, the official lists and a random film pick](images/browsing.png)
 
 - **List filters.** Filter any list by country, language, runtime and theme from a card in its right column, together with Letterboxd's own filters, and pick a random film from what is left. The settings can hide any of Letterboxd's own list filters you don't use.
   - *Why does Runtime load for a while and then reload the page?* Letterboxd can sort a list by length, but it has no filter for it, so Oddlatch has to work out which films fit. Sorted by shortest or longest first, that takes a few quick lookups. With any other sort, those films are spread all over the list, so Oddlatch goes through its pages and gathers them. Then it reloads the page once, because Letterboxd only draws its posters while a page is loading.
@@ -41,6 +45,8 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 ### Film pages
 
+![Parasite with its age, Criterion number, award wins, list of Oscars and length in hours and minutes](images/film-pages.png)
+
 - **Award wins.** See how many Oscars, Golden Globes, Critics' Choice, BAFTA, Cannes and Actor Awards a film won, and its Razzies for the worst films, under its poster. Point at an icon to see what for, with a top prize in gold. New winners are downloaded once a week in awards season (January to June) and once a month after that, and [the sources are listed here](data/awards-sources.md).
 - **Criterion spine number.** See a film's number in the Criterion Collection, under its poster. Films that only come in a box set show the number of the set. Click it to open the film on criterion.com. The list comes from Wikidata, and new numbers are downloaded once a week.
 - **Film length.** See the length in hours and minutes. Choose in the settings whether it is always there or appears when you point at it.
@@ -48,17 +54,25 @@ Oddlatch is not in the Firefox store yet, so for now you load it by hand. It tak
 
 ### Header
 
+![Film suggestions while typing "alien" in the search bar](images/search.png)
+
 - **Search suggestions.** See matching films as you type in the search bar at the top, and go straight to the one you want.
 
 ### Network
+
+![People who follow you back on a Following page](images/network.png)
 
 - **Follows you.** See who follows you back, right beside their follower counts on Following and Followers pages.
 
 ### Writing
 
+![The text toolbar above the review box](images/writing.png)
+
 - **Text toolbar.** Format reviews, list descriptions and list notes with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview them before you save.
 
 ## Settings
+
+![The settings panel with a switch for each feature](images/settings.png)
 
 Click the Oddlatch icon at the top of Letterboxd to slide the settings in from the right. Changes show right away without a refresh. You can hide the icon and use the Oddlatch button in the browser toolbar instead.
 
