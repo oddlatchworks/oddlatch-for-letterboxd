@@ -1,0 +1,18 @@
+/* Awards get a box each, three to a row, below the other icons. */
+.oddlatch-awards { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; flex: 0 0 100%; max-width: 206px; margin: 10px auto 0; } /* The same gap as above the cake. */
+.oddlatch-awards .oddlatch-mark {
+  box-sizing: border-box; flex: 0 0 60px; height: 34px; margin: 0; justify-content: center; align-items: center; gap: 5px;
+  border: 1px solid #456; border-radius: 8px; color: #def; font-size: 13px; cursor: default;
+}
+.oddlatch-awards .oddlatch-mark:is(:hover, :focus-visible) { border-color: #9ab; color: #fff; }
+.oddlatch-award-actor svg path { fill-rule: evenodd; } /* Cuts out the eyes and mouths of the masks. */
+/* Each icon has the color of the real award. */
+.oddlatch-award-oscars svg { fill: #f8bc00; }
+.oddlatch-award-globes svg { fill: #e3ab2b; }
+.oddlatch-award-critics svg { fill: #e4e8ec; }
+.oddlatch-award-bafta svg { fill: #c89000; }
+.oddlatch-award-cannes svg { fill: #ffd84d; }
+.oddlatch-award-actor svg { fill: #6fae9a; }
+.oddlatch-award-tip { text-align: left; }
+.oddlatch-award-tip :is(b, span) { display: block; }
+.oddlatch-award-tip .oddlatch-award-top { color: #ffd54a; }
