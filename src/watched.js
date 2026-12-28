@@ -50,10 +50,9 @@ var OddlatchWatched = (() => {
     return slugs;
   }
 
-  // Asks Letterboxd which of these films or people something is true for, the same way
-  // its own pages do. `field` is what to ask about, and `answer` is where the reply lists them.
-  async function ask(field, ids, answer) {
-    const found = new Set();
+  // Asks Letterboxd about these films or people, the same way its own pages do. `field` is what to
+  // ask about. `read` gets each reply, and can return true when there is no need to go on.
+  async function lookUp(field, ids, read) {
     for (let start = 0; start < ids.length; start += BATCH) {
       const plain = {
         method: 'POST',
@@ -67,11 +66,33 @@ var OddlatchWatched = (() => {
         : fetch(url, plain));
       if (!response.ok) throw new Error(`The lookup answered ${response.status}`);
       const reply = JSON.parse(await response.text());
-      const matches = reply[answer] ?? []; // Letterboxd leaves the list out when nothing matches.
-      if (!reply.result || !Array.isArray(matches)) throw new Error('The lookup gave an unexpected answer');
-      matches.forEach((id) => found.add(id));
+      const list = (name) => {
+        const matches = reply[name] ?? []; // Letterboxd leaves a list out when nothing matches.
+        if (!reply.result || !Array.isArray(matches)) throw new Error('The lookup gave an unexpected answer');
+        return matches;
+      };
+      if (read(list)) break;
     }
+  }
+  // Which of them something is true for. `answer` is where the reply lists them.
+  async function ask(field, ids, answer) {
+    const found = new Set();
+    await lookUp(field, ids, (list) => { list(answer).forEach((id) => found.add(id)); });
     return found;
+  }
+  // Your ratings, from 1 to 10 half stars, and what you watched. Stops once it has found
+  // `enough` watched films.
+  async function ratingsOf(ids, enough = Infinity) {
+    const watched = new Set();
+    const ratings = new Map();
+    await lookUp('productions', ids, (list) => {
+      list('watched').forEach((id) => watched.add(id));
+      for (const { uid, rating } of list('ratings')) {
+        if (Number.isInteger(rating) && rating >= 1 && rating <= 10) ratings.set(uid, rating);
+      }
+      return watched.size >= enough;
+    });
+    return { ratings, watched };
   }
   // Takes and returns ids such as "film:2702".
   const whichWatched = (ids) => ask('productions', ids, 'watched');
@@ -156,5 +177,5 @@ var OddlatchWatched = (() => {
     return { read };
   }
 
-  return { track, loadText, loadPage, username, ask, whichWatched, savedFilms };
+  return { track, loadText, loadPage, username, ask, whichWatched, ratingsOf, savedFilms };
 })();

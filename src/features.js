@@ -5,7 +5,7 @@ var OddlatchFeatures = (() => {
   // After an update, open pages still hold what the last version added, and none of it works
   // any more. This script runs first, so it clears that away.
   const ADDED = ['browse', 'card', 'collection', 'editor', 'editor-preview', 'follows', 'header',
-    'marks', 'note', 'pages', 'panel', 'picker', 'runtime', 'search', 'switch'];
+    'marks', 'note', 'pages', 'panel', 'picker', 'ratings', 'runtime', 'search', 'switch'];
   document.querySelectorAll(ADDED.map((name) => `.oddlatch-${name}`).join()).forEach((element) => element.remove());
 
   const LIST = [
@@ -32,6 +32,8 @@ var OddlatchFeatures = (() => {
     { id: 'filmLength', group: 'Film pages', name: 'Film length',
       about: 'See a film\'s length in hours and minutes, beside it or when you point at it.',
       choice: { id: 'filmLengthStyle', options: [['always', 'Always there'], ['hover', 'On hover']] } },
+    { id: 'yourRatings', group: 'Cast and crew pages', name: 'Your ratings',
+      about: 'See a chart of how you rated a person\'s films, with your average. On actor pages it follows the role filter. Needs you to be signed in.' },
     { id: 'anniversary', group: 'Film pages', name: 'Release anniversary',
       about: 'See how many years ago a film came out, under its poster. The cake changes color for big anniversaries and glows on the day.' },
     { id: 'awards', group: 'Film pages', name: 'Award wins',

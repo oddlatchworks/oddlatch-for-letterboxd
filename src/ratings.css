@@ -1,0 +1,21 @@
+.oddlatch-ratings {
+  clear: both; box-sizing: border-box; margin: 20px 0; padding: 12px;
+  border: 1px solid #303840; border-radius: 3px; color: #9ab; font-size: 13px; line-height: 20px; text-align: left;
+}
+.oddlatch-ratings .oddlatch-ratings-title {
+  display: flex; justify-content: space-between; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid #303840;
+  color: #9ab; font-size: 11px; font-weight: 400; line-height: 16px; letter-spacing: .075em; text-transform: uppercase;
+}
+.oddlatch-ratings-chart { display: flex; align-items: flex-end; gap: 12px; }
+.oddlatch-ratings .oddlatch-ratings-bars { display: flex; flex: 1; gap: 1px; height: 56px; margin: 0; padding: 0; list-style: none; }
+.oddlatch-ratings-bars > li { position: relative; display: flex; flex: 1; align-items: flex-end; margin: 0; padding: 0; }
+.oddlatch-ratings-bar { display: block; width: 100%; height: 100%; border-radius: 2px 2px 0 0; background: #678; transition: height .3s; }
+.oddlatch-ratings-bars > .-empty > .oddlatch-ratings-bar { height: 1px; border-radius: 0; background: #456; }
+.oddlatch-ratings-bars > li:hover > .oddlatch-ratings-bar { background: #00e054; }
+/* Read out by screen readers. The line under the chart shows the same words when you point at a bar. */
+.oddlatch-ratings-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.oddlatch-ratings-average { flex: none; color: #00e054; line-height: 24px; white-space: nowrap; }
+.oddlatch-ratings-average[hidden] { display: none; }
+.oddlatch-ratings-average strong { margin-right: 2px; color: #def; font-size: 24px; font-weight: 300; }
+.oddlatch-ratings .oddlatch-ratings-note { min-height: 16px; margin: 6px 0 0; color: #9ab; font-size: 11px; line-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .oddlatch-ratings-bar { transition: none; } }

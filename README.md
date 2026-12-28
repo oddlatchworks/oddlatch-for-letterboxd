@@ -63,6 +63,10 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 - **Official lists.** The **Rating** menu on the Films page gets more of Letterboxd's official top lists: most fans, highest heart rate, and the best by decade, director, format and genre. Each official list also gets a card in the right column with all of them, so you can go straight from one to the next.
 - **Random film.** Pick a random film on your watchlist, on lists, and on cast and crew pages, and see its poster right there. Choose from all films, only unwatched ones, or only ones you have watched. Your own watchlist just has the button. On actor pages it sticks to performances.
 
+### Cast and crew pages
+
+- **Your ratings.** A chart of how you rated the films of an actor, director or anyone else in the cast or crew, with your average. On actor pages it follows the role filter, so documentaries and archive footage don't skew it.
+
 ### Film pages
 
 ![Parasite with its age, Criterion number, award wins, list of Oscars and length in hours and minutes](images/film-pages.png)
