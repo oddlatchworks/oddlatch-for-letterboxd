@@ -1,0 +1,283 @@
+name: Update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > /tmp/p.patch <<'E'
+          diff --git a/PRIVACY.md b/PRIVACY.md
+          --- a/PRIVACY.md
+          +++ b/PRIVACY.md
+          @@ -8,3 +8,3 @@ Everything below is saved in your browser's extension storage and never sent any
+           
+          -- Your settings, including which features are on
+          +- Your settings, including which features are on and your list size limits
+           - Films you moved in or out of performances
+          @@ -41,2 +41,2 @@ Oddlatch does not contact any other website.
+           - **Storage:** saves the items listed above.
+          -- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+          +- **Access to letterboxd.com:** adds the Oddlatch icon and settings to every page, adds the Roles card to actor pages, adds links to the Rating menu on the Films page and to official lists, adds the filter card to lists and watchlists, adds the list size card to pages of lists, colors the IMDb and TMDB links on film, cast and crew pages, adds the random film button to watchlists, lists, and cast and crew pages, adds the follows you label to Following and Followers pages, adds the text toolbar to reviews, comments, list descriptions and list notes, adds suggestions to the search bar, and reads roles, the film length, the release date and the IMDb link on film pages. What you write in these boxes is never saved or sent by Oddlatch.
+          diff --git a/README.md b/README.md
+          --- a/README.md
+          +++ b/README.md
+          @@ -60,2 +60,3 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
+             - *Why only one country, language or theme at a time?* That is all Letterboxd accepts.
+          +- **List size.** Hide lists with more films than you want on popular lists, search results and other pages of lists, so "every film ever made" stays out of the way. You can set a minimum too. Your limits are kept, and your own lists always stay.
+           - **Official lists.** The **Rating** menu on the Films page gets more of Letterboxd's official top lists: most fans, highest heart rate, and the best by decade, director, format and genre. Each official list also gets a card in the right column with all of them, so you can go straight from one to the next.
+          @@ -89,3 +90,3 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
+           
+          -- **Text toolbar.** Format reviews, list descriptions and list notes with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview them before you save.
+          +- **Text toolbar.** Format reviews, comments, list descriptions and list notes with buttons for bold, italic, links and quotes, or with Ctrl+B, Ctrl+I and Ctrl+K. Preview them before you save.
+           
+          diff --git a/src/editor.js b/src/editor.js
+          --- a/src/editor.js
+          +++ b/src/editor.js
+          @@ -1,5 +1,5 @@
+          -// Adds formatting buttons and a preview to the boxes for reviews, list descriptions and list notes.
+          +// Adds formatting buttons and a preview to the boxes for reviews, comments, list descriptions and list notes.
+           (async () => {
+             const NOTE = 'dialog textarea[name="note"]';
+          -  const BOXES = `textarea#frm-review, textarea.reviewfield, textarea#frm-list-description, textarea.notes-field, ${NOTE}`;
+          +  const BOXES = `textarea#frm-review, textarea.reviewfield, textarea#frm-list-description, textarea.notes-field, textarea[name="comment"], ${NOTE}`;
+             const ALLOWED = ['A', 'B', 'BLOCKQUOTE', 'EM', 'I', 'STRONG'];
+          @@ -208,2 +208,6 @@
+               box.addEventListener('keydown', shortcut);
+          +    // Posting a comment empties its box and keeps it on the page, so an old preview would stay.
+          +    const { form } = box;
+          +    const posted = () => showPreview(false);
+          +    form?.addEventListener('submit', posted);
+           
+          @@ -218,2 +222,3 @@
+                   box.removeEventListener('keydown', shortcut);
+          +        form?.removeEventListener('submit', posted);
+                   bar.remove();
+          diff --git a/src/features.js b/src/features.js
+          --- a/src/features.js
+          +++ b/src/features.js
+          @@ -21,2 +21,4 @@ var OddlatchFeatures = (() => {
+                 about: 'Filter any list or watchlist by country, language, runtime and theme, in a card in its right column. Works together with Letterboxd\'s own filters. Letterboxd has no filter for runtime, so Oddlatch finds those films itself. On a long list that can take half a minute, and the page reloads once to show them.' },
+          +    { id: 'listSize', group: 'Browsing', name: 'List size',
+          +      about: 'Hide lists that are too long or too short on pages that show many lists, such as popular lists and search results. Your limits are kept until you change them, and your own lists always stay.' },
+               { id: 'ratingLists', group: 'Browsing', name: 'Official lists',
+          @@ -54,3 +56,3 @@ var OddlatchFeatures = (() => {
+               { id: 'textToolbar', group: 'Writing', name: 'Text toolbar',
+          -      about: 'Format reviews, list descriptions and list notes with buttons for bold, italic, links and quotes, and preview them before you save.' },
+          +      about: 'Format reviews, comments, list descriptions and list notes with buttons for bold, italic, links and quotes, and preview them before you save.' },
+             ];
+          diff --git a/src/manifest.json b/src/manifest.json
+          --- a/src/manifest.json
+          +++ b/src/manifest.json
+          @@ -3,3 +3,3 @@
+             "name": "Oddlatch for Letterboxd",
+          -  "version": "0.26.1",
+          +  "version": "0.28.1",
+             "description": "See what an actor actually performed in. Filters \"Self\" and archive footage credits on Letterboxd actor pages.",
+          @@ -137,2 +137,18 @@
+               },
+          +    {
+          +      "matches": [
+          +        "https://letterboxd.com/lists/*",
+          +        "https://letterboxd.com/*/lists/*",
+          +        "https://letterboxd.com/search/*"
+          +      ],
+          +      "js": [
+          +        "sizes.js"
+          +      ],
+          +      "css": [
+          +        "actor.css",
+          +        "filters.css",
+          +        "sizes.css"
+          +      ],
+          +      "run_at": "document_idle"
+          +    },
+               {
+          diff --git a/src/sizes.css b/src/sizes.css
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/sizes.css
+          @@ -0,0 +1,11 @@
+          +/* The card itself looks like "Filter this list". */
+          +.oddlatch-sizes-fields { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+          +.oddlatch-sizes-fields label { display: block; flex: 1; min-width: 0; margin: 0; color: #9ab; font-size: 12px; line-height: 18px; }
+          +.oddlatch-sizes-fields > span { align-self: end; padding: 6px 0; line-height: 18px; }
+          +.oddlatch-filters.oddlatch-sizes input { margin-top: 2px; text-align: center; }
+          +.oddlatch-card.oddlatch-sizes .oddlatch-clear { margin: 2px 0 0 -6px; font-size: 12px; }
+          +/* 230px for the right column and 50px between, like Letterboxd's own. */
+          +@media (min-width: 960px) {
+          +  .oddlatch-sizes-beside { float: left !important; box-sizing: border-box; width: calc(100% - 280px) !important; }
+          +  .oddlatch-sizes-beside .list-summary { min-width: 0; overflow-wrap: anywhere; }
+          +}
+          diff --git a/src/sizes.js b/src/sizes.js
+          new file mode 100644
+          --- /dev/null
+          +++ b/src/sizes.js
+          @@ -0,0 +1,150 @@
+          +// "List size" on pages that show many lists: hides the ones with more or fewer films than you want.
+          +// Your limits are kept, so they work on every page of lists until you clear them.
+          +(async () => {
+          +  const LISTS = 'article.list-summary';
+          +  const COUNT = /^\s*(\d[\d,.]*)\s*films?\s*$/i;
+          +  const api = globalThis.browser ?? globalThis.chrome;
+          +  const { make } = OddlatchSettings;
+          +
+          +  // Your own lists are never hidden.
+          +  const [owner] = location.pathname.split('/').filter(Boolean);
+          +  if (owner?.toLowerCase() === OddlatchWatched.username()?.toLowerCase()) return;
+          +
+          +  // How many films a list has, or null if it doesn't say. A list can also be called "100 films".
+          +  function sizeOf(list) {
+          +    for (const part of list.querySelectorAll('*')) {
+          +      if (part.children.length || part.closest('h1, h2, h3, h4, .posterlist, .body-text')) continue;
+          +      const count = part.textContent.match(COUNT)?.[1];
+          +      if (count) return Number(count.replace(/\D/g, ''));
+          +    }
+          +    return null;
+          +  }
+          +
+          +  // The row around a list, unless it holds other lists too.
+          +  function rowOf(list) {
+          +    const row = list.closest('.listitem, .search-result');
+          +    return row && row.querySelectorAll(LISTS).length === 1 ? row : list;
+          +  }
+          +
+          +  let limits = { from: null, to: null };
+          +  let on = false;
+          +  let peek = false; // Shows the hidden lists on this page only.
+          +  const card = make('section', 'oddlatch-card oddlatch-filters oddlatch-sizes');
+          +  card.setAttribute('aria-label', 'List size');
+          +  const field = (key, name) => {
+          +    const label = make('label', '', name);
+          +    const input = make('input', 'oddlatch-filter-input');
+          +    input.type = 'text';
+          +    input.inputMode = 'numeric';
+          +    input.maxLength = 6;
+          +    input.placeholder = 'Any';
+          +    input.addEventListener('keydown', (event) => event.stopPropagation()); // Letterboxd has shortcuts on some keys.
+          +    input.addEventListener('input', () => {
+          +      input.value = input.value.replace(/\D/g, '');
+          +      limits[key] = Number(input.value) || null;
+          +      peek = false;
+          +      apply();
+          +      save();
+          +    });
+          +    label.append(input);
+          +    return { label, input };
+          +  };
+          +  const to = field('to', 'At most');
+          +  const from = field('from', 'At least');
+          +  const fields = make('div', 'oddlatch-sizes-fields');
+          +  fields.append(from.label, to.label, make('span', '', 'films'));
+          +  const note = make('p', 'oddlatch-filter-note');
+          +  note.setAttribute('role', 'status');
+          +  const show = make('button', 'oddlatch-clear', 'Show them');
+          +  show.type = 'button';
+          +  show.addEventListener('click', () => {
+          +    peek = !peek;
+          +    apply();
+          +  });
+          +  card.append(make('h3', 'oddlatch-title', 'List size'), fields, note, show);
+          +
+          +  let timer;
+          +  function save() {
+          +    clearTimeout(timer);
+          +    timer = setTimeout(() => {
+          +      api.storage.local.set({ listSize: limits })
+          +        .catch((error) => console.warn('Oddlatch could not save the list size:', error));
+          +    }, 300);
+          +  }
+          +
+          +  function apply() {
+          +    const lists = [...document.querySelectorAll(LISTS)];
+          +    let out = 0;
+          +    for (const list of lists) {
+          +      const size = sizeOf(list);
+          +      const wrong = on && size !== null && ((limits.from && size < limits.from) || (limits.to && size > limits.to));
+          +      if (wrong) out += 1;
+          +      rowOf(list).classList.toggle('oddlatch-out', Boolean(wrong) && !peek);
+          +    }
+          +    const backwards = limits.from && limits.to && limits.from > limits.to;
+          +    note.textContent = backwards ? 'At least is more than At most, so nothing fits.'
+          +      : out ? `${out} of ${lists.length} lists on this page ${out === 1 ? 'doesn’t' : 'don’t'} fit.`
+          +        : limits.from || limits.to ? 'Every list on this page fits.' : '';
+          +    show.hidden = !out;
+          +    show.textContent = peek ? 'Hide them' : 'Show them';
+          +  }
+          +
+          +  // Some pages give the lists the full width, which pushes the right column below them. This makes
+          +  // room for it, as on Letterboxd's other pages. sizes.css has the widths.
+          +  let column = null;
+          +  function makeRoom(side) {
+          +    const lists = document.querySelector(LISTS);
+          +    column = [...side.parentElement.children].find((part) => part !== side && part.contains(lists));
+          +    const below = column && side.getBoundingClientRect().top >= column.getBoundingClientRect().bottom - 1;
+          +    if (below) column.classList.add('oddlatch-sizes-beside');
+          +  }
+          +
+          +  function place() {
+          +    const first = document.querySelector(LISTS);
+          +    if (!on || !first) {
+          +      card.remove();
+          +      column?.classList.remove('oddlatch-sizes-beside');
+          +      return;
+          +    }
+          +    if (card.isConnected) return;
+          +    const side = document.querySelector('aside.sidebar') ?? document.querySelector('.sidebar');
+          +    if (side) {
+          +      // Below Letterboxd's own panel, like Oddlatch's other cards.
+          +      if (side.firstElementChild) side.firstElementChild.after(card);
+          +      else side.append(card);
+          +      makeRoom(side);
+          +    } else rowOf(first).parentElement.before(card);
+          +  }
+          +
+          +  const fill = (saved) => {
+          +    limits = { from: saved?.from || null, to: saved?.to || null };
+          +    from.input.value = limits.from ?? '';
+          +    to.input.value = limits.to ?? '';
+          +  };
+          +  const start = ({ listSize }) => {
+          +    on = listSize;
+          +    place();
+          +    apply();
+          +    page.disconnect();
+          +    if (on) page.observe(document.querySelector('#content') ?? document.body, { childList: true, subtree: true });
+          +  };
+          +  // Another tab may change the limits. The box you are typing in is left alone.
+          +  api.storage.onChanged.addListener((changes, area) => {
+          +    if (area !== 'local' || !changes.listSize || card.contains(document.activeElement)) return;
+          +    fill(changes.listSize.newValue);
+          +    apply();
+          +  });
+          +  // Search results arrive after the page does, and can be replaced without a new page.
+          +  let wait;
+          +  const page = new MutationObserver((changes) => {
+          +    if (changes.every(({ target }) => card.contains(target))) return;
+          +    clearTimeout(wait);
+          +    wait = setTimeout(() => {
+          +      place();
+          +      apply();
+          +    }, 50);
+          +  });
+          +  fill((await api.storage.local.get('listSize')).listSize);
+          +  OddlatchFeatures.watch(start);
+          +  start(await OddlatchFeatures.load());
+          +})().catch((error) => console.warn('Oddlatch could not add the list size filter:', error));
+          E
+          git apply --index --whitespace=nowarn /tmp/p.patch
+          sha256sum -c <<'E'
+          f6f1d74053a48a17aa22672ec586312462521515ac0ab0a4a2784e4772ca9bf0  PRIVACY.md
+          0b23175441a452bede0d9d5834ab53329b8c38ba648e35fa817651a165088eed  README.md
+          d0c96113b32131675edea75dbb2c3ba32c34ae2eeaa5abe0ed74a8cc3892777d  src/editor.js
+          fa950d8226d8403b898008614219cac7a0393c61eb75d9ead3564066c191a49b  src/features.js
+          d5e85ed63fd1a62b796ec7c884e15e24c43cae4e49df85c31cd0d530e14a58cc  src/manifest.json
+          e08a7fc06e152dcfabf86eeb04f5858b4790571a3a51976ad3009ee14c877bea  src/sizes.css
+          fb4152451d930a81f9f87911e621cbf01e43ab15a4c65e40d64b5ffc5162273e  src/sizes.js
+          E
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Oddlatch 0.28.1: list size filter and text toolbar on comments'
+          git push
