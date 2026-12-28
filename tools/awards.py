@@ -43,10 +43,11 @@ def wikipedia(titles, **parameters):
 def clean(text):
     text = re.sub(r'<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>', '', text, flags=re.S)
     text = re.sub(r'\[\[(File|Image):(\[\[.*?\]\]|[^\[\]])*\]\]', '', text)
+    text = re.sub(r'\{\{award category\|[^|{}]*\|([^{}]*)\}\}', r'\n@@\1\n', text, flags=re.I)
     text = re.sub(r'\{\{(?:nowrap|nobold|small|no wrap|nobreak)\|((?:[^{}]|\{\{[^{}]*\}\})*)\}\}', r'\1', text, flags=re.I)
     for _ in range(4):
         text = re.sub(r'\{\{[^{}]*\}\}', '', text)
-    return re.sub(r'<br\s*/?>', '\n', text, flags=re.I)
+    return re.sub(r'<br\s*/?>', ' / ', text, flags=re.I)
 
 
 def plain(text):
@@ -72,6 +73,8 @@ def winners(text):
             headers, column, in_header, table = [], 0, False, True
         elif line.startswith('|}'):
             table = False
+        elif line.startswith('@@'):  # A category named inside the winner's cell.
+            category = plain(line[2:])
         elif line.startswith('|-'):
             column, in_header = 0, False
         elif table and line.startswith('!'):
@@ -86,7 +89,7 @@ def winners(text):
                     yield section, category, cell(part)
         elif re.match(r"\*+\s*'''[^\[\]']*'''\s*:?\s*$", line):  # "Best Actor:" with the winner on the next line.
             category = plain(line.lstrip('*'))
-        elif line.startswith('*') and (table and "'''" in line or not table and category):
+        elif table and "'''" in line or line.startswith('*') and not table and category:
             yield section, category, line.lstrip('* ')
 
 
