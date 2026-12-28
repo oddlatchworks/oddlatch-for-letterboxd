@@ -1,6 +1,7 @@
-// Adds formatting buttons and a preview to Letterboxd's review box.
+// Adds formatting buttons and a preview to the boxes for reviews, list descriptions and list notes.
 (async () => {
-  const BOXES = 'textarea#frm-review, textarea.reviewfield';
+  const NOTE = 'dialog textarea[name="note"]';
+  const BOXES = `textarea#frm-review, textarea.reviewfield, textarea#frm-list-description, textarea.notes-field, ${NOTE}`;
   const ALLOWED = ['A', 'B', 'BLOCKQUOTE', 'EM', 'I', 'STRONG'];
   const make = OddlatchSettings.make;
   const editors = new Map();
@@ -58,7 +59,7 @@
     }
   }
 
-  // Rebuilds the review from only the tags Letterboxd allows. Nothing else is copied over.
+  // Rebuilds the text from only the tags Letterboxd allows. Nothing else is copied over.
   function render(text) {
     const page = new DOMParser().parseFromString(text, 'text/html');
     const copy = (from, into) => {
@@ -144,7 +145,7 @@
       replace(box, target.from, target.to, `${open}${text}</a>`);
       box.setSelectionRange(target.from + open.length, target.from + open.length + text.length);
     }
-    // Enter would otherwise save the review, and Escape would close the whole pop-up.
+    // Enter would otherwise save the form, and Escape would close the whole pop-up.
     field.addEventListener('keydown', (event) => {
       event.stopPropagation();
       if (event.key !== 'Enter' && event.key !== 'Escape') return;
@@ -169,7 +170,8 @@
     preview.hidden = true;
     preview.tabIndex = 0;
     preview.setAttribute('role', 'region');
-    preview.setAttribute('aria-label', 'Review preview');
+    preview.setAttribute('aria-label', 'Preview');
+    preview.classList.toggle('oddlatch-editor-light', box.matches(NOTE));
     const look = button(tools, 'Preview', '', '', () => showPreview(preview.hidden));
     look.classList.add('oddlatch-editor-look');
     look.setAttribute('aria-pressed', 'false');
@@ -190,7 +192,7 @@
       look.textContent = on ? 'Edit' : 'Preview';
       look.setAttribute('aria-pressed', String(on));
     }
-    // Goes back to writing once the pop-up closes, so the next review never opens on an old preview.
+    // Goes back to writing once the pop-up closes, so the next one never opens on an old preview.
     const closing = new ResizeObserver(() => {
       if (!preview.hidden && !preview.offsetParent) showPreview(false);
     });
@@ -221,7 +223,21 @@
   }
 
   let on = false;
-  // The review box is only on the page while its pop-up is open, so this checks as things change.
+  // Letterboxd finishes building the list page after it loads. Anything added before that could be
+  // thrown away, so this waits for it, but not for more than a few seconds.
+  const seen = new WeakMap();
+  let timer = 0;
+  function ready(box) {
+    const form = box.closest('.list-editor form');
+    if (!form || form.classList.contains('-initial-hydration-complete')) return true;
+    if (!seen.has(form)) seen.set(form, Date.now());
+    if (Date.now() - seen.get(form) > 4000) return true;
+    clearTimeout(timer);
+    timer = setTimeout(check, 250);
+    return false;
+  }
+
+  // Pop-ups only put their box on the page while they are open, so this checks as things change.
   function check() {
     for (const [box, editor] of editors) {
       if (on && box.isConnected && editor.bar.nextSibling === box) continue;
@@ -229,7 +245,7 @@
       editors.delete(box);
     }
     if (!on) return;
-    for (const box of document.querySelectorAll(BOXES)) if (!editors.has(box)) add(box);
+    for (const box of document.querySelectorAll(BOXES)) if (!editors.has(box) && ready(box)) add(box);
   }
   const page = new MutationObserver(check);
 
