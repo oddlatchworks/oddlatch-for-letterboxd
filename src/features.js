@@ -28,7 +28,7 @@ var OddlatchFeatures = (() => {
     { id: 'anniversary', group: 'Film pages', name: 'Release anniversary',
       about: 'See how many years ago a film came out, under its poster. The cake changes color for big anniversaries and glows on the day.' },
     { id: 'criterion', group: 'Film pages', name: 'Criterion spine number',
-      about: 'See a film\'s number in the Criterion Collection, under its poster. Click it to open the film on criterion.com.' },
+      about: 'See a film\'s number in the Criterion Collection, under its poster. Click it to open the film on criterion.com. New numbers are downloaded once a week.' },
     { id: 'menu', group: 'Header', name: 'Oddlatch icon',
       about: 'Show the Oddlatch icon at the top of Letterboxd. When it is off, open these settings with the Oddlatch button in the browser toolbar.' },
     { id: 'searchSuggestions', group: 'Header', name: 'Search suggestions',
