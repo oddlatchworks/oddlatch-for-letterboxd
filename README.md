@@ -43,7 +43,7 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 
 ### Actor pages
 
-![The Roles card with true completion, and hover labels for a performance and a narrator](images/actor-pages.png)
+![The Roles card with true completion and runtime left, and hover labels for a performance and a narrator](images/actor-pages.png)
 
 - **Role filter.** A **Roles** card in the right column shows, fades or hides films where the actor appears as themselves, as a narrator, or in archive footage. Hosting and films with no role listed each have their own setting. Click a count to see only those films, along with your progress for that group.
 - **True completion.** See how much of an actor's work you have watched, counting performances only.
@@ -53,6 +53,10 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 ### Browsing
 
 ![The list filters, the official lists and a random film pick](images/browsing.png)
+
+![Collections with their progress, the finished ones faded](images/collections.png)
+
+![The List size card on a page of popular lists, hiding lists over 150 films](images/list-size.png)
 
 - **List filters.** Filter any list or watchlist by country, language, runtime and theme from a card in its right column, together with Letterboxd's own filters, and pick a random film from what is left. The settings can hide any of Letterboxd's own list filters you don't use.
   - *Why does Runtime load for a while and then reload the page?* Letterboxd can sort a list by length, but it has no filter for it, so Oddlatch has to work out which films fit. Sorted by shortest or longest first, that takes a few quick lookups. With any other sort, those films are spread all over the list, so Oddlatch goes through its pages and gathers them. Then it reloads the page once, because Letterboxd only draws its posters while a page is loading.
@@ -64,6 +68,8 @@ Oddlatch is not in the browser stores yet, so for now you load it by hand. It ta
 - **Random film.** Pick a random film on your watchlist, on lists, and on cast and crew pages, and see its poster right there. Choose from all films, only unwatched ones, or only ones you have watched. Your own watchlist just has the button. On actor pages it sticks to performances.
 
 ### Cast and crew pages
+
+![The runtime left card and a chart of your ratings](images/cast-and-crew.png)
 
 - **Runtime left.** Click **Add up runtime left** to see how many hours it would take to watch the rest of a person's films. On actor pages it follows the role filter, so it counts performances only.
   - *Why is it a button, and why is it slow?* Letterboxd only gives a film's length one film at a time. To go easy on it, Oddlatch looks up about two a second, only when you ask, and stops if Letterboxd wants it to slow down. For someone with 200 films, that takes a couple of minutes the first time. Lengths are kept, so films are never looked up twice, and you can stop and continue later.
