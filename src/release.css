@@ -4,8 +4,10 @@
 .oddlatch-marks .oddlatch-mark:hover { color: #9ab; }
 .oddlatch-marks .oddlatch-mark:focus-visible { outline: 2px solid #9ab; outline-offset: 2px; }
 .oddlatch-mark svg { display: block; width: 14px; height: 12px; fill: #9ab; }
-.oddlatch-mark .oddlatch-tip { left: 50%; transform: translateX(-50%); }
-.oddlatch-mark .oddlatch-tip::after { left: calc(50% - 5px); }
+.oddlatch-mark .oddlatch-tip { position: fixed; inset: auto; margin: 0; border: 0; overflow: visible; opacity: 1; visibility: visible; }
+.oddlatch-mark .oddlatch-tip:not(:popover-open) { display: none; }
+.oddlatch-mark .oddlatch-tip::after { left: var(--oddlatch-arrow); }
+.oddlatch-mark .oddlatch-tip-below::after { top: auto; bottom: 100%; border: 5px solid transparent; border-top: 0; border-bottom-color: #2c3440; }
 
 /* Big anniversaries have a color all year. The day itself glows. */
 .oddlatch-new { --oddlatch-cake: #00e054; }
