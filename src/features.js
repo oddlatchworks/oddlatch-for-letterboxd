@@ -36,7 +36,7 @@ var OddlatchFeatures = (() => {
     { id: 'followsYou', group: 'Network', name: 'Follows you',
       about: 'See who follows you back on Following and Followers pages. Needs you to be signed in.' },
     { id: 'textToolbar', group: 'Writing', name: 'Text toolbar',
-      about: 'Format your reviews with buttons for bold, italic, links and quotes, and preview them before you save.' },
+      about: 'Format reviews, list descriptions and list notes with buttons for bold, italic, links and quotes, and preview them before you save.' },
   ];
 
   const api = globalThis.browser ?? globalThis.chrome;
