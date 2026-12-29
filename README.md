@@ -123,6 +123,19 @@ Click the Oddlatch icon at the top of Letterboxd to slide the settings in from t
 
 A character who is only called "Narrator", like the lead in Fight Club, still counts as a performance. If Oddlatch gets another one wrong, the button on the poster fixes it.
 
+## Roadmap
+
+Ideas for future versions. The order can change, and there are no dates.
+
+- **Hide ratings until you've watched.** Keep a film's average and its ratings chart out of sight until you have seen it.
+- **Thoughtful reviews first.** Set a minimum length, so one-line jokes don't crowd out the reviews you want to read. Your friends' reviews always stay.
+- **Review rescue.** Get your text back if the page closes or crashes while you are writing.
+- **Not interested.** Hide films you never want to see from lists and browsing pages.
+- **Search inside lists and tags.** Find a film in a long list without scrolling through it.
+- **A smoother Runtime filter.** Apply it without reloading the page.
+
+Have an idea? [Open an issue](https://github.com/oddlatchworks/oddlatch-for-letterboxd/issues).
+
 ## Privacy
 
 Oddlatch has no server, no analytics and no ads. Your settings and choices stay in your browser. See [PRIVACY.md](PRIVACY.md) for the details, including what it may load from Letterboxd and GitHub.
