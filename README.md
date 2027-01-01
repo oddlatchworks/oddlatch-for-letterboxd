@@ -149,6 +149,7 @@ Ideas for future versions. The order can change, and there are no dates.
 - **Clickable ratings chart.** Click a bar in the chart of your ratings on cast and crew pages to see the films you gave that rating.
 - **Friends' average.** See the average rating from the people you follow on film pages.
 - **Search from anywhere.** Highlight a film title on any website and right-click to find it on Letterboxd, or right-click an IMDb link to go straight to the film.
+- **Ratings from other sites.** See a film's IMDb, Rotten Tomatoes and Metacritic scores under its Letterboxd rating. Optional, and off until you turn it on.
 
 Have an idea? [Open an issue](https://github.com/oddlatchworks/oddlatch-for-letterboxd/issues).
 
