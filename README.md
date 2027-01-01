@@ -145,6 +145,7 @@ Ideas for future versions. The order can change, and there are no dates.
 - **A smoother Runtime filter.** Apply it without reloading the page.
 - **People in search suggestions.** Find actors, directors and other cast and crew as you type in the search bar, not only films.
 - **Filter by list.** Pick a few lists and see which films on your watchlist, or among your watched films, are on them, and which are on the most.
+- **Watchlist notes.** Add a private note to a film, so you remember why it's on your watchlist.
 
 Have an idea? [Open an issue](https://github.com/oddlatchworks/oddlatch-for-letterboxd/issues).
 
