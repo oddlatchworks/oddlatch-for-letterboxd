@@ -1,0 +1,27 @@
+name: Update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > /tmp/p.patch <<'E'
+          diff --git a/README.md b/README.md
+          --- a/README.md
+          +++ b/README.md
+          @@ -146,2 +146,3 @@ Ideas for future versions. The order can change, and there are no dates.
+           - **People in search suggestions.** Find actors, directors and other cast and crew as you type in the search bar, not only films.
+          +- **Filter by list.** Pick a few lists and see which films on your watchlist, or among your watched films, are on them, and which are on the most.
+           
+          E
+          git apply --index --whitespace=nowarn /tmp/p.patch
+          sha256sum -c <<'E'
+          2c119eb58650ee94d13d7429568e13f327cb73d74027c289beca65a85c3905ed  README.md
+          E
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add filter by list to the roadmap'
+          git push
