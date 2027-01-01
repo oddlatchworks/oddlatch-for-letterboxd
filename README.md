@@ -135,20 +135,28 @@ A character who is only called "Narrator", like the lead in Fight Club, still co
 
 ## Roadmap
 
-Ideas for future versions. The order can change, and there are no dates.
+Ideas for future versions, grouped by how much work they take. The order can change, and there are no dates.
+
+### Small touches
 
 - **Hide ratings until you've watched.** Keep a film's average and its ratings chart out of sight until you have seen it.
 - **Thoughtful reviews first.** Set a minimum length, so one-line jokes don't crowd out the reviews you want to read. Your friends' reviews always stay.
-- **Review rescue.** Get your text back if the page closes or crashes while you are writing.
-- **Not interested.** Hide films you never want to see from lists and browsing pages.
-- **Search inside lists and tags.** Find a film in a long list without scrolling through it.
-- **A smoother Runtime filter.** Apply it without reloading the page.
-- **People in search suggestions.** Find actors, directors and other cast and crew as you type in the search bar, not only films.
-- **Filter by list.** Pick a few lists and see which films on your watchlist, or among your watched films, are on them, and which are on the most.
-- **Watchlist notes.** Add a private note to a film, so you remember why it's on your watchlist.
 - **Clickable ratings chart.** Click a bar in the chart of your ratings on cast and crew pages to see the films you gave that rating.
-- **Friends' average.** See the average rating from the people you follow on film pages.
+- **A smoother Runtime filter.** Apply it without reloading the page.
 - **Search from anywhere.** Highlight a film title on any website and right-click to find it on Letterboxd, or right-click an IMDb link to go straight to the film.
+
+### New features
+
+- **People in search suggestions.** Find actors, directors and other cast and crew as you type in the search bar, not only films.
+- **Search inside lists and tags.** Find a film in a long list without scrolling through it.
+- **Friends' average.** See the average rating from the people you follow on film pages.
+- **Not interested.** Hide films you never want to see from lists and browsing pages.
+
+### Bigger projects
+
+- **Review rescue.** Get your text back if the page closes or crashes while you are writing.
+- **Watchlist notes.** Add a private note to a film, so you remember why it's on your watchlist.
+- **Filter by list.** Pick a few lists and see which films on your watchlist, or among your watched films, are on them, and which are on the most.
 - **Ratings from other sites.** See a film's IMDb, Rotten Tomatoes and Metacritic scores under its Letterboxd rating. Optional, and off until you turn it on.
 
 Have an idea? [Open an issue](https://github.com/oddlatchworks/oddlatch-for-letterboxd/issues).
