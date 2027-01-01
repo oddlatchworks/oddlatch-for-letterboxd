@@ -1,0 +1,48 @@
+name: Update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > /tmp/p.patch <<'E'
+          diff --git a/README.md b/README.md
+          --- a/README.md
+          +++ b/README.md
+          @@ -10,3 +10,13 @@ Oddlatch works in Firefox, Chrome, Edge and Brave.
+           
+          -Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you load it by hand. It takes about a minute, on a computer.
+          +- **Firefox:** [get Oddlatch from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/oddlatch-for-letterboxd/)
+          +- **Chrome, Edge or Brave:** [get Oddlatch from the Chrome Web Store](https://chromewebstore.google.com/detail/oddlatch-for-letterboxd/bkcmpaaijhmcaicdiioblehdmcomkeml). Edge may ask you to allow extensions from other stores first.
+          +
+          +Then open [Letterboxd](https://letterboxd.com). The Oddlatch icon is in the menu at the top. New versions install by themselves.
+          +
+          +You need a computer with Firefox 142 or newer, or Chrome, Edge or Brave 121 or newer.
+          +
+          +<details>
+          +<summary><b>Install it by hand instead</b></summary>
+          +
+          +If you loaded Oddlatch by hand before, remove that copy when you install it from a store, so you don't have it twice.
+           
+          @@ -25,3 +35,2 @@ Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you
+           - If the browser says the manifest file is missing, choose the folder that has `manifest.json` directly inside it.
+          -- You need version 121 or newer.
+           
+          @@ -39,3 +48,4 @@ Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you
+           - If Firefox says the file "does not contain a valid manifest", you have the source code from the green **Code** button. Use the link in step 1 instead.
+          -- You need Firefox 142 or newer.
+          +
+          +</details>
+           
+          E
+          git apply --index --whitespace=nowarn /tmp/p.patch
+          sha256sum -c <<'E'
+          ff7877939b2d2a3142f1d754d349b9d48ecd9d0e3b88163ab7b1d596abad438e  README.md
+          E
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Link to the Firefox and Chrome stores'
+          git push
