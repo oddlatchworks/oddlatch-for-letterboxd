@@ -146,6 +146,8 @@ Ideas for future versions. The order can change, and there are no dates.
 - **People in search suggestions.** Find actors, directors and other cast and crew as you type in the search bar, not only films.
 - **Filter by list.** Pick a few lists and see which films on your watchlist, or among your watched films, are on them, and which are on the most.
 - **Watchlist notes.** Add a private note to a film, so you remember why it's on your watchlist.
+- **Clickable ratings chart.** Click a bar in the chart of your ratings on cast and crew pages to see the films you gave that rating.
+- **Friends' average.** See the average rating from the people you follow on film pages.
 
 Have an idea? [Open an issue](https://github.com/oddlatchworks/oddlatch-for-letterboxd/issues).
 
