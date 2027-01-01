@@ -1,0 +1,27 @@
+name: Update
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          cat > /tmp/p.patch <<'E'
+          diff --git a/README.md b/README.md
+          --- a/README.md
+          +++ b/README.md
+          @@ -147,2 +147,3 @@ Ideas for future versions. The order can change, and there are no dates.
+           - **Filter by list.** Pick a few lists and see which films on your watchlist, or among your watched films, are on them, and which are on the most.
+          +- **Watchlist notes.** Add a private note to a film, so you remember why it's on your watchlist.
+           
+          E
+          git apply --index --whitespace=nowarn /tmp/p.patch
+          sha256sum -c <<'E'
+          28537f0fb5cad3a646b208c168d006549a3e2e7e6388e056ec4247297916655a  README.md
+          E
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add watchlist notes to the roadmap'
+          git push
