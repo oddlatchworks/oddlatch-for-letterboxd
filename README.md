@@ -143,6 +143,7 @@ Ideas for future versions. The order can change, and there are no dates.
 - **Not interested.** Hide films you never want to see from lists and browsing pages.
 - **Search inside lists and tags.** Find a film in a long list without scrolling through it.
 - **A smoother Runtime filter.** Apply it without reloading the page.
+- **People in search suggestions.** Find actors, directors and other cast and crew as you type in the search bar, not only films.
 
 Have an idea? [Open an issue](https://github.com/oddlatchworks/oddlatch-for-letterboxd/issues).
 
