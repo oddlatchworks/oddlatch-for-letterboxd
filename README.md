@@ -8,7 +8,17 @@ Oddlatch works in Firefox, Chrome, Edge and Brave.
 
 ## Install
 
-Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you load it by hand. It takes about a minute, on a computer.
+- **Firefox:** [get Oddlatch from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/oddlatch-for-letterboxd/)
+- **Chrome, Edge or Brave:** [get Oddlatch from the Chrome Web Store](https://chromewebstore.google.com/detail/oddlatch-for-letterboxd/bkcmpaaijhmcaicdiioblehdmcomkeml). Edge may ask you to allow extensions from other stores first.
+
+Then open [Letterboxd](https://letterboxd.com). The Oddlatch icon is in the menu at the top. New versions install by themselves.
+
+You need a computer with Firefox 142 or newer, or Chrome, Edge or Brave 121 or newer.
+
+<details>
+<summary><b>Install it by hand instead</b></summary>
+
+If you loaded Oddlatch by hand before, remove that copy when you install it from a store, so you don't have it twice.
 
 ### Chrome, Edge or Brave
 
@@ -23,7 +33,6 @@ Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you 
 - Oddlatch stays installed when you close the browser. If you move or delete the folder, it stops working.
 - To update, download the zip again, replace the files in the folder with the new ones, and click the reload arrow on the Oddlatch card in `chrome://extensions`. Your settings are kept.
 - If the browser says the manifest file is missing, choose the folder that has `manifest.json` directly inside it.
-- You need version 121 or newer.
 
 ### Firefox
 
@@ -37,7 +46,8 @@ Oddlatch is on its way to the Firefox and Chrome stores. Until it is there, you 
 - Firefox removes add-ons loaded this way when it closes. To get Oddlatch back, repeat steps 2 and 3.
 - To update, download the zip again and repeat the steps.
 - If Firefox says the file "does not contain a valid manifest", you have the source code from the green **Code** button. Use the link in step 1 instead.
-- You need Firefox 142 or newer.
+
+</details>
 
 ## Features
 
